@@ -1,0 +1,12 @@
+05:46:14 | INFO  | __init__.py | JAX version 0.10.0 available.
+05:46:15 | INFO  | atomic_chec~| [atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)
+05:46:15 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+05:46:17 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+<site-packages>/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+<site-packages>/gymnasium/spaces/box.py:424: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+<repo>/fmjepa/diag_compound.py:82: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  zg = enc(torch.from_numpy(np.ascontiguousarray(data.pix[t + GOAL:t + GOAL + 1])))[0]
+LC_lewm_lam020_20k     K1 CEM plan         AR err h1..5     5.8     7.9    13.8    25.5    35.1 | TF err     5.8     3.8     4.2     5.0     7.3 | pred goal   51.2   32.4   14.5    6.2    1.1 | true goal   50.3   24.1   32.9   24.7   34.1
+LC_lewm_lam020_20k     K1 dataset actions  AR err h1..5     4.3     7.3     7.1    16.7    36.7 | TF err     4.3     4.3     4.8     5.9     6.3 | pred goal   71.4   60.6   54.2   40.0   37.6 | true goal   69.5   33.5   16.0    8.4    1.1

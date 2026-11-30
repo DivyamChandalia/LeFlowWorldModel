@@ -1,0 +1,18 @@
+19:47:09 | INFO  | __init__.py | JAX version 0.10.0 available.
+19:47:11 | INFO  | atomic_chec~| [atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)
+19:47:11 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+19:47:13 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+19:47:13 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+19:47:15 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+19:47:15 | INFO  | __init__.py | No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+LeWM n1                CEM plan scored better than expert 0.90 | CEM plan enters teleport 0.50 | expert enters 1.00
+LeWM n1                  goal sq. dist at plan end, median PREDICTED vs ACTUAL: CEM plan 6 vs 308 | expert 174 vs 313; actual: CEM plan closer than expert in 0.40
+flow K1                CEM plan scored better than expert 1.00 | CEM plan enters teleport 0.00 | expert enters 1.00
+flow K1                  goal sq. dist at plan end, median PREDICTED vs ACTUAL: CEM plan 16 vs 258 | expert 159 vs 254; actual: CEM plan closer than expert in 0.40
+flow K8 n4 soft40      CEM plan scored better than expert 1.00 | CEM plan enters teleport 0.30 | expert enters 1.00
+flow K8 n4 soft40        goal sq. dist at plan end, median PREDICTED vs ACTUAL: CEM plan 107 vs 265 | expert 260 vs 247; actual: CEM plan closer than expert in 0.40
+LeWM n1                expert rank percentile: median 0.01  mean 0.15  frac episodes expert in top 10% 0.70  beats median 0.90
+flow K1                expert rank percentile: median 0.04  mean 0.15  frac episodes expert in top 10% 0.60  beats median 0.90
+flow K8 n4 raw         expert rank percentile: median 0.23  mean 0.27  frac episodes expert in top 10% 0.40  beats median 0.90
+flow K8 n4 soft140     expert rank percentile: median 0.24  mean 0.24  frac episodes expert in top 10% 0.40  beats median 0.90
+flow K8 n4 soft40      expert rank percentile: median 0.12  mean 0.18  frac episodes expert in top 10% 0.40  beats median 0.90

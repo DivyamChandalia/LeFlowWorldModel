@@ -1,0 +1,5 @@
+04:30:03 | INFO  | __init__.py | JAX version 0.10.0 available.
+04:30:05 | INFO  | atomic_chec~| [atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)
+04:30:05 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+params 13.95M
+FINAL probe agent 0.70 block 0.88 angle 0.00 | effrank 5.6 encNoise 0.000 | ES 0.617 spread 3.072 meanCR 0.83 | h1: cr 1.59 agentR2 0.66(cp 0.72 shA 0.64) blockR2 0.79 aS 1.29x cS 15.64x | h3: cr 1.13 agentR2 0.60(cp 0.70 shA 0.54) blockR2 0.68 aS 1.42x cS 5.33x | h5: cr 0.81 agentR2 0.55(cp 0.63 shA 0.45) blockR2 0.58 aS 1.52x cS 3.51x

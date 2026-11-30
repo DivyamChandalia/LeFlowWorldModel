@@ -1,0 +1,8 @@
+00:14:22 | INFO  | __init__.py | JAX version 0.10.0 available.
+00:14:24 | INFO  | atomic_chec~| [atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)
+00:14:24 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+TDF_min9_lam037 teleport n= 251 ES 0.500  valid 0.65 cover 2.21/3  d_mean 9.25  (probe err on true target 0.75)
+TDF_min9_lam037 ordinary n= 512 ES 0.130
+00:14:38 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+T58_lam037 teleport n= 251 ES 0.466  valid 0.71 cover 2.27/3  d_mean 9.34  (probe err on true target 0.50)
+T58_lam037 ordinary n= 512 ES 0.119

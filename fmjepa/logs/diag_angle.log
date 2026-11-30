@@ -1,0 +1,10 @@
+23:39:51 | INFO  | __init__.py | JAX version 0.10.0 available.
+23:39:52 | INFO  | atomic_chec~| [atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)
+23:39:52 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+ANGLE LC_lewm_lam020_20k       ridge R2 -0.019 circ_err 76.8deg | rbf R2 -0.019 circ_err 78.8deg
+23:39:59 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+ANGLE LC_lewm_lam020_20k_s1    ridge R2 0.018 circ_err 72.3deg | rbf R2 -0.011 circ_err 77.6deg
+23:40:04 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+ANGLE LC_flow_lam025_20k       ridge R2 -0.025 circ_err 80.2deg | rbf R2 0.013 circ_err 74.5deg
+23:40:10 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+ANGLE DF_min9_lam025_20k       ridge R2 -0.003 circ_err 75.6deg | rbf R2 0.004 circ_err 76.9deg

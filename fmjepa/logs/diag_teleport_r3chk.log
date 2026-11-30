@@ -1,0 +1,27 @@
+01:34:46 | INFO  | __init__.py | JAX version 0.10.0 available.
+01:34:47 | INFO  | atomic_chec~| [atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)
+01:34:47 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+T58_lam015 teleport EXTRA probe_err 2.892  ES_xy 0.632  exit_sep(between/within) 3.99  exit_acc_probe 1.00  n_exit [94, 55, 102]
+T58_lam015 teleport n= 251 ES 0.446  valid 0.10 cover 0.59/3  d_mean 10.77  (probe err on true target 2.89)
+T58_lam015 ordinary EXTRA probe_err 0.890  ES_xy 2.941
+T58_lam015 ordinary n= 512 ES 0.103
+01:35:02 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+TR_flow_lam02 teleport EXTRA probe_err 1.287  ES_xy 0.575  exit_sep(between/within) 3.30  exit_acc_probe 1.00  n_exit [94, 55, 102]
+TR_flow_lam02 teleport n= 251 ES 0.477  valid 0.14 cover 0.96/3  d_mean 11.48  (probe err on true target 1.29)
+TR_flow_lam02 ordinary EXTRA probe_err 0.647  ES_xy 1.805
+TR_flow_lam02 ordinary n= 512 ES 0.100
+01:35:15 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+T58_lam037 teleport EXTRA probe_err 0.501  ES_xy 0.507  exit_sep(between/within) 3.09  exit_acc_probe 1.00  n_exit [94, 55, 102]
+T58_lam037 teleport n= 251 ES 0.466  valid 0.71 cover 2.27/3  d_mean 9.44  (probe err on true target 0.50)
+T58_lam037 ordinary EXTRA probe_err 0.461  ES_xy 1.492
+T58_lam037 ordinary n= 512 ES 0.119
+01:35:27 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+TR_flow_lam05 teleport EXTRA probe_err 0.412  ES_xy 0.516  exit_sep(between/within) 3.15  exit_acc_probe 1.00  n_exit [94, 55, 102]
+TR_flow_lam05 teleport n= 251 ES 0.464  valid 0.70 cover 2.27/3  d_mean 9.43  (probe err on true target 0.41)
+TR_flow_lam05 ordinary EXTRA probe_err 0.447  ES_xy 1.457
+TR_flow_lam05 ordinary n= 512 ES 0.119
+01:35:39 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+TR_flow_lam09 teleport EXTRA probe_err 0.354  ES_xy 0.504  exit_sep(between/within) 2.98  exit_acc_probe 1.00  n_exit [94, 55, 102]
+TR_flow_lam09 teleport n= 251 ES 0.469  valid 0.79 cover 2.44/3  d_mean 9.20  (probe err on true target 0.35)
+TR_flow_lam09 ordinary EXTRA probe_err 0.429  ES_xy 1.455
+TR_flow_lam09 ordinary n= 512 ES 0.131

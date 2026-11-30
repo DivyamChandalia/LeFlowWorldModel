@@ -1,0 +1,5 @@
+20:53:32 | INFO  | __init__.py | JAX version 0.10.0 available.
+20:53:34 | INFO  | atomic_chec~| [atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)
+20:53:34 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+== TR_lewm_lam037
+  det                h1 0.02  h2 0.01  h3 0.01  h4 0.01  h5 0.01

@@ -1,0 +1,2 @@
+This checkout holds the archived results the paper figures are drawn from.
+experiments/evaluate.sh refuses to run here; run it in a copy (see the top of that script).

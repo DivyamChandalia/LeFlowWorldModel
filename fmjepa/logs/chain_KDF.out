@@ -1,0 +1,5 @@
+K 1: TDF_min9_lam037 teleport n= 251 ES 0.551 valid 0.00 cover 0.07/3 d_mean 9.12 (probe err on true target 0.75)
+K 2: TDF_min9_lam037 teleport n= 251 ES 0.488 valid 0.25 cover 1.64/3 d_mean 9.24 (probe err on true target 0.75)
+K 4: TDF_min9_lam037 teleport n= 251 ES 0.477 valid 0.60 cover 2.45/3 d_mean 9.41 (probe err on true target 0.75)
+K 8: TDF_min9_lam037 teleport n= 251 ES 0.490 valid 0.70 cover 2.45/3 d_mean 8.83 (probe err on true target 0.75)
+KDF done 02:52:31

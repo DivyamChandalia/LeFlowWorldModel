@@ -1,0 +1,16 @@
+23:02:32 | INFO  | __init__.py | JAX version 0.10.0 available.
+23:02:34 | INFO  | atomic_chec~| [atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)
+23:02:34 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+== TDF_min9_lam037
+  sample K=1 (mean) tau_ctx=1.0 h1 0.07  h2 0.09  h3 0.11  h4 0.12  h5 0.13
+  sample K=4 tau_ctx=1.0 h1 0.05  h2 0.04  h3 0.03  h4 0.03  h5 0.04
+  sample K=16 tau_ctx=1.0 h1 0.05  h2 0.04  h3 0.04  h4 0.04  h5 0.04
+  mean of 8, K=4 tau_ctx=1.0 h1 0.03  h2 0.03  h3 0.03  h4 0.03  h5 0.03
+  mean of 8, K=16 tau_ctx=1.0 h1 0.03  h2 0.04  h3 0.04  h4 0.03  h5 0.04
+23:02:57 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+== T58_lam037
+  sample K=1 (mean)  h1 0.05  h2 0.06  h3 0.06  h4 0.06  h5 0.07
+  sample K=4         h1 0.03  h2 0.03  h3 0.03  h4 0.03  h5 0.04
+  sample K=16        h1 0.04  h2 0.03  h3 0.03  h4 0.03  h5 0.04
+  mean of 8, K=4     h1 0.02  h2 0.03  h3 0.03  h4 0.03  h5 0.03
+  mean of 8, K=16    h1 0.03  h2 0.03  h3 0.03  h4 0.03  h5 0.03

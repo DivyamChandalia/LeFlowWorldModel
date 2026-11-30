@@ -1,0 +1,997 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{enumitem}
+\newtheorem{observation}{Remark}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\setcounter{dbltopnumber}{2}\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric,backgrounds}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\definecolor{cLeWM}{HTML}{2A78D6}
+\definecolor{cFlow}{HTML}{EB6834}
+\definecolor{cDF}{HTML}{1BAF7A}
+\definecolor{cSC}{HTML}{EDA100}
+\definecolor{inkII}{HTML}{52514E}
+\definecolor{muted}{HTML}{898781}
+\definecolor{soft}{HTML}{F0EFEC}
+
+% run-in \paragraph headings without IEEEtran's a), b) numbering
+\setcounter{secnumdepth}{3}
+\newcommand{\sg}{\operatorname{sg}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\SIGReg}{\textnormal{SIGReg}}
+
+\title{Training Self-Supervised Flow-Matching World Models with \SIGReg: Collapse Modes, a Recipe, Branching,
+and Endpoint Optimism in Planning}
+\author{\IEEEauthorblockN{Divyam Chandalia}
+\IEEEauthorblockA{Preprint draft, November 2026}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Joint-embedding predictive world models (JEPAs) trained end-to-end from pixels can be kept from collapsing by a single
+regulariser, \SIGReg, as LeWorldModel (LeWM) showed, but their deterministic predictors regress to the conditional mean
+in latent space, which can fall between the possible outcomes. We replace the predictor with a conditional
+flow-matching model trained jointly with the encoder under \SIGReg. This combination fails in ways the logged losses do
+not reveal: we describe three representation failures (global collapse, content-free latents and poor landing precision) and a
+BatchNorm evaluation artefact, with a diagnostic for each, and arrive at a recipe: a sequence-flow predictor with
+x-prediction, logit-normal noise levels and, on Push-T, diffusion forcing. In a small-scale study (112\,px, one 4\,GB
+GPU), the flow model represents branching futures on a stochastic teleport maze, where 71\% of its samples decode to
+within 2 maze units of a real exit (70\% and 52\% for two training seeds with post-jump actions masked) and LeWM's
+prediction never does, while on Push-T its planning success is not distinguishable from that of a LeWM trained at a
+near-matched \SIGReg{} weight (clustered at 10--11\%) and its decoded rollout errors are similar (point estimates, one
+training seed). For the models
+we analysed, CEM's chosen plans have, in median, low predicted but high executed goal costs, and within CEM's final
+candidate pools the predicted cost ranks the executed cost only weakly. We discuss trajectory-level flows with chunked actors as a direction
+for turning branching predictions into better control.
+\end{abstract}
+
+\begin{IEEEkeywords}
+world models, joint-embedding predictive architectures, flow matching, self-supervised learning, representation collapse,
+model-based planning
+\end{IEEEkeywords}
+
+% =====================================================================================================================
+\section{Introduction}
+\label{sec:intro}
+
+World models let an agent evaluate actions before taking them \cite{ha2018worldmodels,hafner2020dreamer,hafner2025dreamerv3}.
+Joint-embedding predictive architectures (JEPAs) \cite{lecun2022path,assran2023ijepa} learn such models without
+reconstructing pixels. An encoder maps observations to latents, a predictor maps a latent history and an action to the next
+latent, and planning optimises actions so that the predicted latent reaches a goal embedding \cite{zhou2024dinowm}. The
+difficulty is representation collapse: a constant encoder predicts itself perfectly. LeWorldModel (LeWM)
+\cite{maes2026lewm} resolves this with \SIGReg{} \cite{balestriero2025lejepa}, a sliced normality test that pushes the
+batch of latents towards an isotropic Gaussian. With that one regulariser a small ViT encoder and transformer predictor
+train end-to-end from pixels and plan Push-T \cite{florence2021ibc,chi2023diffusionpolicy} with the cross-entropy method
+(CEM) \cite{rubinstein1999cem}.
+
+\paragraph{Motivation: the mean of the futures is not a future} LeWM's predictor is trained with mean-squared error, so its
+optimum is the \emph{conditional mean} of the next latent. That is harmless when the context determines the next latent. In a
+stochastic environment the mean can fall between the outcomes. \Cref{fig:teaser} shows a maze with a teleporter that sends the agent to one of three
+exits at random. At the population optimum of squared error, a predictor outputs the average over exits, which need not be any reachable
+state; LeWM's predictions in \cref{fig:teaser} land between exits, in walls, near the teleporter or elsewhere in the maze; none decodes to within 2 maze units of an exit. A generative predictor can instead sample \emph{which} exit, and a planner can then score an
+action by how it fares across the futures it may lead to.
+
+Conditional flow matching \cite{lipman2023flow,liu2023rectified} is the natural candidate: simple to train, fast to sample,
+and already used in robot policies \cite{black2024pi0}. Concurrent work already combines it with JEPA world models:
+EpicWorldModel \cite{feng2026epicwm} trains a flow-matching predictor jointly with a \SIGReg{}-regularised encoder and uses
+the spread of its samples as an exploration bonus in CEM, and Flow-JEPA \cite{huo2026flowjepa} generates whole latent
+trajectories, with a frozen pretrained encoder on Push-T. Our contribution is complementary: a failure analysis of the
+joint, from-scratch regime. In our experiments that regime repeatedly reached solutions with a low loss that were useless,
+in several different ways. This paper is a practical account of those failure modes, of the diagnostics that tell
+them apart, and of the recipe that avoided them, together with measurements of compounding rollout error and of the endpoint
+optimism of planned actions.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/tele_samples.pdf}
+  \caption{Where predicted teleport outcomes land, decoded to maze position by a linear probe, for validation windows in
+  which the agent enters a teleporter (dashed circles). (a) Real landings (one of three exits, chosen at random), the probe applied
+  to the seq-flow encoder's ($\lambda=0.037$) latent of the real landing frame, and the position before the teleport. Exit B is a sealed cell: it cannot be
+  walked into, but the teleporter can deliver the agent there. (b) Seq-flow samples (16 per window, $K{=}16$): 71\% decode to within 2 maze units of an exit, spread over all three exits.
+  (c) LeWM's deterministic prediction ($\lambda=0.037$, the weight seq-flow uses) is never a valid exit: it stays at the
+  teleporter (no jump, 15\%), falls between exits (4\%), inside walls (30\%) or elsewhere (51\%). Colours mark the landing category; seq-flow and LeWM are single
+  training runs (10k steps). Data: OGBench visual PointMaze-teleport \cite{park2025ogbench}.}
+  \label{fig:teaser}
+\end{figure*}
+
+This paper makes three contributions:
+\begin{itemize}[leftmargin=*, itemsep=2pt, topsep=3pt, parsep=0pt]
+  \item A \textbf{taxonomy of three representation failures and one evaluation artefact} for flow-matching JEPAs trained
+        with \SIGReg, each with the diagnostic that exposes it and remarks, with explicit assumptions, on when
+        it occurs (\cref{sec:collapse,sec:debug}).
+  \item A \textbf{recipe} (\cref{sec:recipe}): a sequence-flow predictor with x-prediction, logit-normal noise levels and
+        diffusion forcing \cite{chen2024diffusionforcing}, with the \SIGReg{} weight set per environment, and measurements
+        of how the number of flow integration steps trades rollout error against branching (\cref{sec:exp}).
+  \item A \textbf{comparison with a near-matched LeWM} on both environments: the flow model branches where no tested LeWM prediction decodes to a valid exit,
+        is not distinguishable from it in planning on near-deterministic Push-T (with similar decoded rollout errors, one training seed), and shares its planning failure mode, in which CEM's chosen plans have
+        low predicted but high executed goal costs (\cref{sec:exp,sec:exploit}). This motivates imagination training
+        with trajectory-level flows and chunked actors (\cref{sec:future}).
+\end{itemize}
+
+% =====================================================================================================================
+\section{Background and related work}
+\label{sec:background}
+
+\paragraph{LeWM} An encoder $E_\phi$ (ViT-tiny \cite{dosovitskiy2021vit} with a BatchNorm projector) maps a frame $o_t$ to
+$z_t\in\mathbb{R}^{192}$. A causal transformer predictor $P_\theta$ maps the latent history $z_{t-H+1:t}$ and the action
+chunks $a_{t-H+1:t}$ to $\hat z_{t+1}$. Training minimises
+\begin{equation}
+  \mathcal{L} = \E\,\lVert \hat z_{t+1} - z_{t+1}\rVert^2 + \lambda\,\SIGReg(\{z\}),
+  \label{eq:lewm}
+\end{equation}
+with the gradient flowing into the target $z_{t+1}$ (no stop-gradient and no EMA teacher). \SIGReg{}
+\cite{balestriero2025lejepa} projects the batch of latents onto random directions and applies the Epps--Pulley normality
+test \cite{epps1983test} to each projection. Planning runs CEM over action sequences, minimising
+$\lVert \hat z_{t+h} - z_g\rVert^2$ to a goal embedding $z_g$.
+
+\paragraph{Flow matching} A conditional flow learns to transport noise $\eta\sim\mathcal{N}(0,I)$ to data $x$ along
+$x_s=(1-s)\eta+s\,x$, $s\in[0,1]$ \cite{lipman2023flow,liu2023rectified}. We use the x-prediction parameterisation
+\cite{li2025jit,karras2022edm}: the network outputs $\hat x(x_s,s\mid c)$ and is trained with
+$\lVert \hat x - x\rVert^2$. Sampling integrates the implied velocity with $K$ Euler steps. Noise levels are drawn from a
+logit-normal distribution \cite{esser2024sd3}.
+
+\paragraph{Diffusion forcing and history noising} Diffusion forcing \cite{chen2024diffusionforcing} trains a
+sequence model with an independent noise level per frame and denoises all of them; related conditioning-noise
+augmentation is used in game-engine diffusion models \cite{valevski2024gamengen}. Both aim at making autoregressive rollouts robust to the model's own imperfect history, the exposure bias also targeted by scheduled sampling \cite{bengio2015scheduled}.
+
+\paragraph{Stochastic and generative world models} Stochastic latent dynamics models (PlaNet/RSSM
+\cite{hafner2019planet}), stochastic video predictors \cite{babaeizadeh2018sv2p,denton2018svg} and generative world models
+in pixel or token space \cite{micheli2023iris,alonso2024diamond} all represent uncertainty about the next observation.
+Diffuser \cite{janner2022diffuser} generates whole trajectories for planning; EpicWorldModel and Flow-JEPA are
+discussed in \cref{sec:intro}; both report gains over LeWM at larger scale, whereas at our scale we find no distinguishable
+difference on Push-T against a LeWM at a near-matched \SIGReg{} weight. Diffusion models used as world models include DIAMOND
+\cite{alonso2024diamond}, GameNGen \cite{valevski2024gamengen} and Navigation World Models \cite{bar2025nwm}, the last
+planned with CEM. Latent planning with frozen pretrained encoders includes DINO-WM \cite{zhou2024dinowm}, V-JEPA 2
+\cite{assran2025vjepa2} and PLDM \cite{sobal2025pldm}; we instead train the encoder end-to-end, where REPA-E
+\cite{leng2025repae} shows that a naive end-to-end diffusion loss can degrade the latent space, related to our R1. Recent
+analyses of LeJEPA and LeWM \cite{klindt2026lejepawm,liu2026tcsigreg,zhu2026spectral} study when \SIGReg-trained
+latents keep the world's state, and which physical properties they miss; the latter is relevant to our block-angle
+result. For stochastic OGBench teleports, \cite{bae2026pathmirages} studies branch-aware planning. On the
+representation side, non-contrastive objectives such as VICReg \cite{bardes2022vicreg} constrain batch
+statistics in the same spirit as \SIGReg, their collapse dynamics have been analysed in
+\cite{tian2021understanding,jing2022dimensional}, and effective rank is used as a collapse metric in
+\cite{garrido2023rankme}.
+
+\paragraph{Model exploitation} Planners and policies optimised against a learned model find inputs where it is wrong
+\cite{chua2018pets,janner2019mbpo}, and a better model likelihood need not mean better control
+\cite{lambert2020objective}. Optimising over a noisy estimate biases the chosen
+option's estimate upwards, the optimiser's curse \cite{smith2006optimizerscurse}. Ensembles \cite{chua2018pets},
+pessimism in offline model-based RL \cite{yu2020mopo,kidambi2020morel}, short model rollouts \cite{janner2019mbpo} and
+value functions \cite{hansen2024tdmpc2} are standard mitigations. Closest to our endpoint analysis,
+\cite{jia2026searchscoring} executes planner candidates in visual world models to separate search from scoring
+failures. We measure the endpoint optimism of CEM's plans for JEPA planning in
+\cref{sec:exploit}.
+
+% =====================================================================================================================
+\section{The sequence-flow predictor}
+\label{sec:model}
+
+\Cref{fig:arch} shows the model. We keep LeWM's encoder unchanged and replace its predictor with a single
+flow-matching transformer, the \emph{seq-flow} head. There is no deterministic predictor in front of the flow.
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.85\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize, >={Latex[length=2mm]},
+  box/.style={draw=inkII, rounded corners=2pt, minimum height=6mm, inner sep=3pt, align=center, fill=white},
+  tok/.style={draw=inkII, rounded corners=1.5pt, minimum width=7mm, minimum height=6mm, fill=soft},
+  qtok/.style={tok, fill=cDF!25, draw=cDF!80!black}]
+  % encoder column
+  \node[box] (o1) at (0,2.4) {$o_{t-2}$};
+  \node[box] (o2) at (0,1.6) {$o_{t-1}$};
+  \node[box] (o3) at (0,0.8) {$o_{t}$};
+  \node[box, minimum height=26mm, minimum width=13mm, fill=cLeWM!10, draw=cLeWM] (enc) at (1.55,1.6) {ViT\\ +BN\\ proj.\\ $E_\phi$};
+  \foreach \i in {1,2,3} \draw[->] (o\i) -- (o\i -| enc.west);
+  % DF noising
+  \node[box, fill=cDF!8, draw=cDF, minimum width=34mm, inner sep=4pt] (df) at (3.95,1.6) {diffusion forcing (optional)\\[1pt] $\tilde z_j=\tau_j z_j+(1-\tau_j)\epsilon_j$\\[1pt] $\tau_j\sim\mathcal{U}(0.9,1)$};
+  \draw[->] (enc) -- (df);
+  % sequence
+  \node[tok] (h1) at (6.75,1.6) {$\tilde z_{t-2}$};
+  \node[tok, right=1.5mm of h1] (h2) {$\tilde z_{t-1}$};
+  \node[tok, right=1.5mm of h2] (h3) {$\tilde z_{t}$};
+  \node[qtok, right=3mm of h3] (q) {$x_s$};
+  \draw[->] (df) -- (h1);
+  \node[box, fit=(h1)(q), inner sep=3mm, draw=cFlow, dashed, fill=none] (seq) {};
+  \node[font=\scriptsize, text=inkII, anchor=south west] at (seq.north west) {causal self-attention, 6 layers (seq-flow $F_\theta$)};
+  \node[font=\scriptsize, text=inkII, anchor=north west] at (seq.south west) {history token $j$: $\tilde z_j+E(a_j)$, shared AdaLN; query: AdaLN on $(a_t,s)$};
+  % noise input
+  \node[box] (eta) at (10.6,3.35) {$x_s=(1-s)\eta+s\,\sg(z_{t+1})$};
+  \draw[->] (eta) -- (q);
+  % output
+  \node[box, fill=cDF!10, draw=cDF] (out) at (11.9,1.6) {$\hat x=\hat z_{t+1}$};
+  \draw[->] (seq.east |- q) -- (out);
+  % loss
+  \node[box, fill=soft, align=left, inner sep=4pt] (loss) at (6.6,-0.75) {$\mathcal{L}=\E_{s,\eta}\lVert \hat x(x_s,s\mid\cdot)-z_{t+1}\rVert^2+\lambda\,\SIGReg(z)$, \ target with gradient};
+  \draw[->, muted] (out.south) |- (loss.east);
+  \draw[->, muted] (enc.south) |- (loss);
+\end{tikzpicture}}
+\caption{Seq-flow predictor. The encoder is LeWM's. History latents (lightly noised by diffusion forcing during training, on Push-T only)
+and the noisy query $x_s=(1-s)\eta+s\,\sg(z_{t+1})$ form one causal token sequence. Each history token is its latent plus its embedded action chunk, with a shared
+AdaLN conditioner; the query is AdaLN-conditioned on the current action chunk and the flow time. The query's output is an x-prediction of $z_{t+1}$. At inference the history is clean
+($\tau=1$); $K{=}1$ approximates the conditional mean, and more Euler steps give branching samples (\cref{fig:keffect}).}
+\label{fig:arch}
+\end{figure*}
+
+\paragraph{Architecture} The token sequence is $[\tilde z_{t-H+1},\dots,\tilde z_t,\,x_s]$ with $H=3$. History token $j$
+is its latent plus the embedding of its action chunk $a_j$, the actions executed between frames $j$ and $j{+}1$ (the
+five simulator actions spanned by one model step: frameskip 5, so one model step is 5 simulator steps and a 5-block plan
+is 25 simulator steps); all history tokens share one AdaLN conditioner at the clean level. With diffusion forcing the
+history latent is noised to level $\tau_j$ and a learned embedding of $\tau_j$ is added to the token. The query token is
+AdaLN-conditioned on the current action chunk $a_t$ (also added to $z_t$, by design: it is the action whose outcome is
+predicted) and the flow time $s$. Six causal self-attention layers
+(width 256) produce an x-prediction for the query. The whole model has 14.0\,M parameters, against 18.0\,M for LeWM,
+whose predictor is a larger action-conditioned transformer.
+
+\paragraph{Training} For each window we draw $s\sim\mathrm{logit}\text{-}\mathcal{N}(-0.5,1)$ and
+$\eta\sim\mathcal N(0,I)$ per sample, and minimise
+\begin{equation}
+  \mathcal{L}=\E_{s,\eta}\,\lVert F_\theta(x_s,s\mid \tilde z_{\le t},a_{\le t}) - z_{t+1}\rVert^2 + \lambda\,\SIGReg(\{z\}),
+  \label{eq:ours}
+\end{equation}
+with $x_s=(1-s)\eta+s\,\sg(z_{t+1})$. As in LeWM, the regression target $z_{t+1}$ is \emph{not} stop-gradiented. The
+path point is stop-gradiented in all reported runs except the velocity-loss run of R1 and the ablation in
+Appendix~\ref{sec:ablations}.
+
+\paragraph{Inference} With x-prediction, one Euler step from $s=0$ returns $F_\theta(\eta,0\mid\cdot)\approx
+\E[z_{t+1}\mid\text{context}]$, an approximation of the conditional mean in a single network evaluation ($K{=}1$). More
+Euler steps produce samples; which $K$ to use depends on the environment (\cref{fig:keffect}).
+
+% =====================================================================================================================
+\section{Collapse modes}
+\label{sec:collapse}
+
+We call \emph{collapse} any failure of training on \cref{eq:ours} that the logged loss values do not flag. \Cref{tab:collapse}
+lists the three representation failures and the evaluation artefact we observed. R1--R3 are observed on seq-flow itself in runs that change the loss or the \SIGReg{}
+weight of the recipe (\cref{fig:r1}; the R2 runs are shorter than their reference); A is an evaluation artefact. We hypothesise that the representation modes lie mainly on one axis, the balance between the predictive pull on the
+encoder and \SIGReg{} (R3 at small and R2 at large $\lambda$, \cref{fig:lambda}); that R1 is the limit of weak regularisation
+is a further hypothesis, which our separation measurements neither support nor rule out.
+
+\begin{table*}[t]
+\centering\small
+\caption{Failure modes observed when training flow-matching JEPAs with \SIGReg. R = representation collapse,
+A = evaluation artefact. ``Signature'' is the diagnostic that exposes the mode (Appendix~\ref{sec:debug}).}
+\label{tab:collapse}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}llL{2.7cm}L{3.2cm}L{3.8cm}L{2.8cm}@{}}
+\toprule
+& Mode & What degenerates & Signature & Demonstration (seq-flow) & Fix \\
+\midrule
+R1 & Global collapse & $z\approx$ const & latent std $\to0$, \SIGReg{} saturated & seq-flow, velocity loss: std $0.30\to0.07$ by step 200, 0.04 at 2k (x-prediction: 0.92) (\cref{fig:r1}a,b) & stop-gradient path and enough $\lambda$ (velocity loss with stop-gradient: no R1, but poor prediction) \\
+R2 & Content-free & low \SIGReg{} statistic, but weak measured grounding in the state and actions & state probe low; copy ratio $>1$ & seq-flow at $\lambda{=}0.5$ / 2: probe $R^2$ 0.09/0.16 and 0.13/0.20 (agent/block; 0.74/0.92 at 0.025), copy ratio 1.28 / 1.22 (\cref{fig:r1}c,d) & enough predictive pull ($\lambda$ not too large) \\
+R3 & Poor landing precision & poor branching and poor recovery of the true outcome (for seq-flow at low $\lambda$ a general loss of
+positional precision, strongest at landings; LeWM shows a separate pattern, exit compression) & teleport valid fraction low; probe error on the \emph{true} outcome high & seq-flow at $\lambda{=}0.015$: valid 0.10, true-landing probe error 2.89 (0.71 and 0.50 at 0.037); LeWM ($\lambda=0.037$): probe error 2.64 (\cref{fig:results}a) & enough \SIGReg{} ($\lambda$ not too small) \\
+A & BatchNorm artefact & eval-mode latents wrong & probe drops only in eval mode & early runs without BN recalibration & recalibrate BN statistics with only the BN layers in train mode \cite{wu2021rethinking} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+
+The following four observations are arguments under stated idealisations, not theorems; we use them to organise the
+evidence.
+
+\begin{observation}[\SIGReg{} constrains only the marginal]\label{obs:marginal}
+The population \SIGReg{} penalty is a functional of the marginal distribution of $z$ alone, so it is minimised by any
+encoder whose latents are distributed as $\mathcal N(0,I)$, including one whose $z$ depends on the frame in a
+dynamics-irrelevant way (R2).
+\end{observation}
+\noindent\emph{Consequence.} \SIGReg{} alone does not prevent R2; grounding must come from the predictive objective
+or other constraints, and whether the predictive pressure suffices is an empirical question.
+
+\begin{observation}[Heavy-tailed per-sample weights]\label{obs:weights}
+Our velocity loss converts the network's x-prediction into a velocity, $\hat v=(\hat x-x_s)/\max(1-s,0.05)$, and
+regresses it on $z'-\eta$; in the forward pass where the clamp is inactive this multiplies each sample's x-error by $(1-s)^{-2}$; where it is active the residual
+is $(\hat x-z')/d+[(1-s)/d-1](z'-\eta)$ with $d=0.05$ (the encoder gradients additionally depend on whether $x_s$ is
+detached). Under a logit-normal
+$s\sim\mathrm{logit}\text{-}\mathcal N(\mu,\sigma^2)$ its expectation is finite,
+$\E[(1-s)^{-2}]=\E[(1+e^{u})^2]$ with $u\sim\mathcal N(\mu,\sigma^2)$, and without the clamp the per-sample weight is unbounded; with it, it is capped at 400 but still heavy-tailed.
+One might expect rare samples near $s=1$ to act as a large, noisy increase of the predictive weight relative to
+$\lambda$, i.e.\ an effectively much smaller $\lambda$, and so to cause R1. The controls (Appendix~\ref{sec:supp}) do not support this.
+\end{observation}
+\noindent\emph{Evidence} (details in Appendix~\ref{sec:supp}). On seq-flow the velocity form collapses by step 200, the
+x-prediction form does not; with the path detached the velocity loss does not collapse but predicts poorly with either
+noise distribution (and with uniform $s$ carries almost no state),
+while x-prediction at the mean-matched $\lambda=0.0045$ does collapse. In our runs, global collapse came with the
+gradient through the path point or a too-small $\lambda$, not with the heavy-tailed weights as such.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/collapse_modes.pdf}
+\caption{The representation collapse modes R1--R3 of \cref{tab:collapse}, observed on seq-flow in runs that change the
+loss or the \SIGReg{} weight of the recipe.
+(a, b) R1: with the velocity loss ($(1{-}s)^{-2}$ weights, capped by the clamp $1{-}s\ge0.05$; $s$ uniform; gradient
+also through the path point) the latents collapse by step 200 and
+the \SIGReg{} statistic saturates; the recipe's x-prediction loss (logit-normal $s$, stop-gradient path) avoided collapse in this comparison ($\lambda=0.025$, Push-T). (c, d) R2 (a screen): with
+much larger \SIGReg{} weights ($\lambda=0.5$ and 2 at 2k steps; reference $\lambda=0.025$ at 4k) the \SIGReg{} statistic stays low but the state probes are weak ($R^2\le0.2$), the
+one-step prediction is worse than copying the last latent (ratio $>1$), and shuffling the actions barely changes its
+error (action-shuffle ratio $\approx1$). These are observed failure signatures of short runs; a low probe score alone would not suffice
+(compare the Push-T angle, \cref{sec:exp}). (e) Teleport, R3: probed landing positions of seq-flow samples at $\lambda=0.015$
+($K{=}8$, 16 per window, 251 teleport windows), coloured by category. Only 10\% decode to within 2 maze units of an
+exit, the rest falling between and away from exits; the reference model at $\lambda=0.037$ ($K{=}16$) is
+\cref{fig:teaser}b, with 71\% (at matched $K{=}16$: 14\% at $\lambda=0.02$). The encoder-level evidence is the
+true-landing probe error, 2.89 at 0.015 against 0.50 at 0.037. One training run each.}
+\label{fig:r1}
+\end{figure*}
+
+\begin{observation}[The regression-target gradient pulls outcomes towards their posterior mean]\label{obs:merge}
+Assume the predictor is optimal, $F^\star(x_s,s\mid c)=\E[z'\mid x_s,s,c]=:m$, and consider only the gradient that reaches
+the encoder through the regression target $z'$ (holding the predictor output $m$, including its dependence on the noisy query and on the context $c$, fixed). This component is
+\begin{equation}
+  \nabla_\phi\mathcal L_\text{pred}\big|_{\text{target}} = 2\,\E\big[(z'-m)\cdot\partial z'/\partial\phi\big],
+\end{equation}
+the semi-gradient of the posterior variance $\E\lVert z'-m\rVert^2$: its negative per-target derivative (the descent
+direction) points towards the posterior mean, although the resulting update of the shared encoder can move individual embeddings differently. At
+$s\to0$, $m=\E[z'\mid c]$, the mean over the possible \emph{outcomes}; as $s\to1$, $m\to z'$ and the component vanishes.
+\end{observation}
+\noindent\emph{Scope.} The encoder's total update also includes the gradient through the history (context) latents, the
+effect of a sub-optimal predictor and \SIGReg, so the observation describes a pressure, not a guaranteed outcome. It is
+consistent with what we observe (R3 at small $\lambda$, \cref{fig:lambda}a). Three implications follow, each holding in
+expectation under the same assumptions. (a) An expressive predictor does not remove this component; whether the history path or \SIGReg{} offsets it is an
+empirical question, so we treat the net effect on the encoder as a hypothesis. (b) LeWM's deterministic MSE corresponds
+to $s\equiv0$, where the query carries no information about the outcome and the posterior uncertainty is largest. (c)
+Under the idealised noise model, probability mass near $s=0$ (as in a logit-normal with negative mean) raises the
+posterior uncertainty of the queries; whether this enlarges the encoder update, and shifts the best $\lambda$, is not
+established by the argument.
+
+\begin{observation}[Global loss rescaling under Adam is a change of $\lambda$]\label{obs:adam}
+Since $k\mathcal L_\text{pred}+\lambda R=k(\mathcal L_\text{pred}+(\lambda/k)R)$, and Adam \cite{kingma2015adam} is
+invariant to a global rescaling of the loss up to its $\epsilon$ term and gradient clipping, multiplying $\mathcal
+L_\text{pred}$ by a constant $k$ is approximately equivalent to dividing $\lambda$ by $k$. The predictor's parameters see only
+$\mathcal L_\text{pred}$, so under Adam its scale matters to them only through these same terms. This is a known property of scale-invariant optimisers; deviations come from $\epsilon$, clipping and other
+scale-dependent operations, and it does not cover weights that vary across samples or auxiliary losses with different
+gradient directions, such as $(1-s)^{-2}$ in
+Remark~\ref{obs:weights}.
+\end{observation}
+\noindent\emph{Consequence.} For a constant multiplier, the equivalent-$\lambda$ run is the right control. For a
+reweighted or auxiliary loss no equivalent $\lambda$ need exist, so it should be compared against a run whose $\lambda$ is
+matched by a stated gradient-scale statistic (Appendix~\ref{sec:debug}).
+
+\paragraph{The $\lambda$ trade-off} Remarks~\ref{obs:marginal} and~\ref{obs:merge} put R2 and R3 at the two ends of
+one knob. On teleport (\cref{fig:lambda}a), seq-flow at $\lambda=0.015$ lands only 10\% of its samples on a real exit,
+against 71\% at $0.037$. At $K{=}16$ the valid fraction is 14\%, 71\%, 70\% and 79\% at $\lambda=0.02$, 0.037, 0.05 and 0.09 (the 0.015 point uses
+$K{=}8$), with the probe error on the true landing falling from 0.50 to 0.35 maze units between 0.037 and 0.09. Below that
+range the encoder degrades in general rather than merging the outcomes specifically: at $\lambda=0.015$ the probe error
+rises on ordinary frames too (0.89 against 0.46 maze units) and most on landings (2.89 against 0.50), while the exits
+are no closer together (between/within-exit distance ratio 3.99 against 3.09). For seq-flow, R3 is therefore better read
+as a loss of positional precision that is strongest at the landings; LeWM's encoder, by contrast, does place the exits
+closer together (1.94). On Push-T (\cref{fig:lambda}b, 4k
+training steps, one run per $\lambda$), seq-flow's next-latent error is lowest at $\lambda=0.015$ (0.72 of the copy
+baseline) and rises on both sides: to 1.59 at 0.0075, where the effective rank drops to 5.6, and to 0.97 at 0.037,
+above 1 for the R2 runs at 0.5 and 2. LeWM's error rises steadily with $\lambda$ (0.43 to 0.79). A 4k-step planning screen over $\lambda$ was inconclusive (Appendix~\ref{sec:supp}). The two environments were assessed with different criteria, so we treat $\lambda$ as a per-environment
+hyperparameter: for Push-T we carry forward $\lambda=0.025$ from that screen (0.015 scored highest, within the spread). For teleport we selected $\lambda=0.037$, the first tested value with
+branching restored, by the branching metrics; teleport planning was inconclusive for our goal set (\cref{sec:exp}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/lambda_phase.pdf}
+\caption{The two sides of the \SIGReg{} weight, observed in different settings (that one weight trades them off
+within an environment is our hypothesis): poor landing precision (R3) on teleport at 10k steps, weaker grounding at large
+$\lambda$ on Push-T (\cref{fig:r1}c,d, 2k steps). (a) Teleport: valid fraction, i.e.\ the fraction of sampled next-step
+landings whose probe-decoded position lies within 2 maze units of one of the three exits, as a function of $\lambda$ (seq-flow,
+$K{=}16$; $K{=}8$ at 0.015; 16 samples per window, 251 teleport windows, 10k training steps, one run per $\lambda$).
+LeWM's deterministic prediction is never valid at any tested $\lambda$; seq-flow + DF was trained only at
+$\lambda=0.037$ (65\%). (b) Push-T next-latent prediction error against $\lambda$: one-step MSE divided by that of copying the last
+latent, in each model's own latent space (1 = no better than copying; lower is better). Lines: 4k-step runs. Hollow
+squares: seq-flow at $\lambda=0.5$ and 2 (2k steps; R2, \cref{fig:r1}c,d). Hollow stars: the 20k-step models of
+\cref{fig:results}c at the $\lambda$ they were trained with (LeWM 0.02, seq-flow and seq-flow + DF 0.025), one per training
+seed. Within the 4k-step sweep, seq-flow's error is lowest at $\lambda=0.015$ and higher on both sides, and the 2k-step R2
+runs are worse than copying; LeWM's error rises with $\lambda$. At 20k steps LeWM (0.41--0.50) is comparable to or below the flow
+models (0.51--0.52, and 0.49--0.53 with DF); all LeWM points in this panel (the 4k sweep and both stars) are training-time
+evaluations made before the reproducibility fix (Appendix~\ref{sec:debug}). All points are training-time evaluations, which score seq-flow with one
+$K{=}4$ sample; this inflates its error relative to the $K{=}1$ prediction of \cref{fig:rollout}.
+Push-T planning success over the same 4k sweep is in Appendix~\ref{sec:supp}.}
+\label{fig:lambda}
+\end{figure*}
+
+\paragraph{A} The BatchNorm artefact shows as evaluation metrics far worse than the same model gives in training mode,
+early in a run; recomputing the statistics on a few training batches before evaluation removed the discrepancy in our
+runs. Our proposed explanation is that running statistics lag a drifting encoder \cite{wu2021rethinking}.
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{figs/results.pdf}
+\caption{Main results. (a) Linear-probe error, in maze units, on the encoder's latent of the \emph{real} post-teleport
+frame (251 teleport windows, 10k-step teleport models, all at $\lambda=0.037$): LeWM's representation recovers the landing coordinates less well. (b) Copy-normalised energy score of
+the predicted next latent on the same windows (flow models: $K{=}16$, 16 samples; LeWM: its single deterministic prediction; lower is better), a per-model diagnostic: each
+score is in that model's own latent space, so the cross-model comparison is the shared-coordinate score in the text. (c) Push-T planning success, two trained models each (LeWM at $\lambda=0.02$): bars are the mean over the eight
+planning runs, dots the individual runs (filled: training seed 0, hollow:
+seed 1; each run is 50 starts sampled from the held-out episode pool, \cref{sec:exp}).}
+\label{fig:results}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figs/rollout.pdf}
+\caption{Multi-step rollout error relative to copying the last latent (lower is better), on validation windows, 20k
+training steps on Push-T and 10k on teleport. Solid lines with filled markers: each transition predicted with one Euler
+update ($K{=}1$; LeWM is deterministic, at $\lambda=0.02$ on Push-T and 0.037 on teleport). Dashed lines with hollow markers: each transition one sample from four Euler
+updates ($K{=}4$). On teleport most windows contain no jump, so every
+model stays far below the copy baseline; the branching windows are evaluated in \cref{fig:teaser,fig:results}.}
+\label{fig:rollout}
+\end{figure*}
+\section{The recipe}
+\label{sec:recipe}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Recipe for training a self-supervised flow-matching world model with \SIGReg.}
+\label{tab:recipe}
+\begin{tabular}{@{}L{2.2cm}L{5.4cm}@{}}
+\toprule
+Choice & Setting (reason) \\
+\midrule
+Predictor & seq-flow (sequence flow transformer, \cref{sec:model}) \\
+Parameterisation & x-prediction (in our velocity runs, R1 appeared only without the stop-gradient, and with it the
+velocity form predicted poorly; Obs.~\ref{obs:weights}) \\
+Path point & stop-gradient on $x_s$; target with gradient (\emph{necessary} on Push-T, Appendix~\ref{sec:ablations}) \\
+Noise levels $s$ & logit-normal$(-0.5,1)$ (a \emph{default}: uniform is no worse at 20k) \\
+History & light history noising, $\tau\sim\mathcal U(0.9,1)$ (a \emph{default} on Push-T: lower drift, no planning gain;
+not on teleport, \cref{fig:rollout}b) \\
+\SIGReg{} weight & per environment (R2/R3): Push-T 0.025 (from a short, inconclusive screen); teleport 0.037, chosen by branching metrics (0.05--0.09 equally good or better, \cref{fig:lambda}a) \\
+Evaluation & recalibrate BN statistics first, with only the BN layers in train mode (dropout off; A and Appendix~\ref{sec:debug}) \\
+Inference & one-step prediction ($K{=}1$) on Push-T; $K{=}16$ for the reported branching samples ($K{\ge}8$ suffices) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The evidence for each row is summarised here and detailed in Appendix~\ref{sec:ablations}: history noising lowers Push-T
+rollout drift, with no clear planning change observed, and hurts teleport; letting the gradient through the path point degrades
+Push-T prediction at every tested $\lambda$; and logit-normal noise levels are a default that uniform levels match at
+20k steps.
+
+
+\section{Experiments}
+\label{sec:exp}
+
+
+
+\paragraph{Setup} \emph{Push-T}: 500 episodes (50.5k frames) collected by a random policy acting near the block
+(stable-worldmodel's collection policy), at $112\times112$ px, frameskip 5, history 3. Planning follows LeWM's protocol
+with a 3-frame history: CEM with 300 samples, 30 iterations and the top 30, horizon 5 action blocks (the whole 5-block plan is executed before
+replanning, so a 50-step episode uses two plans), a goal 25
+environment steps ahead in a held-out episode, a budget of 50 steps and 50 episodes per planning seed; success means that, at any
+executed step within the budget, the Euclidean norm of the concatenated agent and block position errors is below 20
+simulator units (4\% of the arena width) and the circular block-angle error is below $20^\circ$. We call the rate of this closed-loop procedure \emph{planning success}. In \cref{sec:exploit} we also execute a single CEM plan of 5 blocks (25 steps) open-loop, without replanning, and call its rate \emph{single-plan success}. Start and goal states come only from the 50
+episodes held out from training, and every model is evaluated on the same starts. LeWM is trained on the same data with the same encoder, steps (20k)
+and optimiser (AdamW, learning rate $5\times10^{-5}$, batch 128), with its paper's predictor. LeWM's published weight is
+$\lambda=0.09$; we train it at $\lambda=0.02$, the 4k-sweep value nearest seq-flow's 0.025, so that the two predictors
+are compared at a near-matched \SIGReg{} weight (at 0.09 its rollout error is much higher, \cref{fig:lambda}b). Like
+the flow models it has two training seeds. On teleport LeWM uses $\lambda=0.037$, the same weight as seq-flow. On teleport the planner uses the same CEM (300 samples, 30 iterations, top 30, horizon 5 blocks) and replans every
+two blocks. \emph{Teleport}: OGBench visual PointMaze-teleport-navigate
+\cite{park2025ogbench} (noisy-expert navigation data), rendered at 64 px with an agent-tracking camera and upsampled to
+112 px; 10k training steps for every model. Rollout metrics use 512 held-out validation windows; teleport branching metrics use the
+251 validation windows in which the agent enters a teleporter, selected separately from the 512. All training runs use one seed unless stated; branching metrics use 16 samples per window, and the $\lambda$ sweep uses
+4k-step Push-T models (two planning seeds) and 10k-step teleport models. For planning success we report paired, episode-clustered bootstrap intervals (a binomial 95\% interval over a model's 400 trials would
+be about $\pm3$ points at 10\%, optimistic because episodes repeat across planning seeds). All runs used a single 4\,GB laptop GPU.
+
+\paragraph{Prediction quality} \Cref{fig:rollout} reports the multi-step copy ratio. On Push-T, with the one-step
+prediction ($K{=}1$, a single noise draw), seq-flow reaches 0.57 at $h=5$ and seq-flow + DF 0.49, against 0.53 for LeWM
+(each in its own latent space); LeWM's ratio depends strongly on $\lambda$ (at its published 0.09, a 20k-step LeWM reached 0.77
+at $h=5$ under the same protocol in an evaluation made before the fix of Appendix~\ref{sec:debug}, and the 4k-step one-step error rises from 0.43 to 0.79 over $\lambda\in[0.01,0.18]$,
+\cref{fig:lambda}b). On teleport most windows contain no jump, every model stays far below the copy baseline (at most
+0.13, for the one-step prediction of seq-flow + DF), and LeWM has the lowest copy ratio on the validation windows
+(0.01). The flow's advantage there is on the branching windows (\cref{fig:teaser,fig:results}), not on average error;
+one possible contributor to LeWM's low average error is that its landing latents are less separated
+(\cref{fig:results}a), which makes them easier to predict. The choice of $K$ is analysed below (\cref{fig:keffect}).
+
+Because the copy ratio is measured in each model's own latent space and the spaces differ (effective rank about 28 for
+LeWM, 19--25 for the seq-flow models), we also decode the rollouts into simulator coordinates (agent and block
+position, as a percentage of the arena width) with an RBF kernel-ridge probe fitted on training frames, which can also
+recover position information that is not linearly accessible. Applied to the true latents it
+already errs by about 12\% on the agent and 7\% on the block. At $h=5$ (50 held-out windows; copying the last true state:
+block 10.5\%, agent 23.1\%) the decoded block error is 9.2\% for LeWM, 9.4\% for seq-flow and 8.7\% with DF, and the
+agent error 12.4\%, 12.6\% and 11.9\%. Over 18 steps (\cref{fig:longroll}; 90 simulator steps with the dataset's actions)
+the flow models drift less in their own latent spaces (1.19 and 1.08 of the latent variance against 1.31), but the
+decoded positions are similar in this evaluation: block 25.4\%, 25.3\% and 24.0\%, agent 20.9\%, 20.7\% and 20.9\% (copying: block 30.5\%).
+All three under-predict how far the block moves (true mean net displacement 30.5\% of the arena width) by 14, 14 and 15
+percentage points (95\% CIs 9--19, 9--19 and 11--20). On Push-T the flow predictor and a near-matched LeWM thus have similar decoded rollout error;
+diffusion forcing gives lower latent drift and a slight block advantage over LeWM (0.5 points at $h=5$, 1.3 at $h=18$;
+paired episode-bootstrap 95\% intervals $-0.4$ to $1.4$ and $-0.9$ to $3.5$ points, one training seed).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/longroll.pdf}
+\caption{Long-horizon open-loop rollouts against the simulator on Push-T: 50 windows from 50 held-out episodes (all
+eligible windows), 3 true history frames, then 18 model steps of 5 simulator steps with the dataset's actions; 20k-step
+models. Seq-flow models use the one-step prediction ($K{=}1$) with 8 noise draws per window; LeWM ($\lambda=0.02$) is deterministic. Curves
+average draws within windows and weight episodes equally; ribbons and intervals are pointwise 95\% percentile intervals
+from 10{,}000 episode bootstrap resamples shared across models. (a) Latent error relative to the total latent variance,
+in each model's own latent space. (b, c) Error of the block and agent position decoded from each model's predicted latents by its own RBF
+kernel-ridge probe (fitted on training frames), against the simulator's true position (the same ground truth for every model), as a percentage of the arena width; dotted: copying the last true state. (d) Predicted minus true net block displacement at $h=18$, paired within windows: 0 means zero
+mean signed displacement error and closer to 0 is better (this measures aggregate bias, not per-window accuracy); negative values mean the model under-predicts the block's motion.}
+\label{fig:longroll}
+\end{figure*}
+
+\paragraph{Branching} On teleport, 71\% of seq-flow's samples are valid and 65\% with DF
+(\cref{fig:teaser,fig:lambda}a,\cref{fig:keffect}c); LeWM's deterministic prediction never is (\cref{fig:teaser}). Three
+checks qualify this. (i) Chance: positions of random dataset frames are within 2 maze units of an exit 42.5\% of the
+time, because trajectories spend much time near the exits; the probe applied to each encoder's \emph{real} landing frames
+reaches 100\% for seq-flow but only 32\% for LeWM, so LeWM's 0\% partly reflects its representation. (ii) The samples
+branch \emph{within} a context (Fig.~\ref{fig:teaser}, $K{=}16$): in 85\% of windows the 16 samples hit at least two exits (114 of 251
+windows all three), with the valid samples spread 41/18/42\% over the exits against true landing shares 37.5/21.9/40.6\% (94/55/102
+windows); in this unmasked run exit B (the sealed cell) is under-sampled, while with post-jump actions masked the valid
+samples spread 29/35/36\%, so exit B is no longer under-sampled. (iii) Leakage: the conditioning action chunk spans the jump and in
+80\% of windows contains actions chosen after landing (they predict the exit slightly better than chance, 48\% against
+41\%). Setting them to zero (the mean of the normalised actions) leaves the valid fraction at 70\% ($K{=}16$), with 90\% of
+windows on at least two exits, and lowers the share of valid samples on the window's true exit (averaged over windows with
+a valid sample) from 44.8\% to 33.9\% (45.9\% to 33.5\% in a paired $K{=}8$ comparison), close to the 32.9\% expected
+if exit labels were assigned independently of the outcome: the branching persists after masking.
+(iv) Seeds: at $K{=}16$ with post-jump actions masked, the two seq-flow training seeds give 70\% and 52\% valid samples
+(windows on at least two exits: 90\% and 70\%; probe error on the true landing 0.50 and 0.56 maze units), and LeWM gives
+0\% for both (probe error 2.64 and 2.29).
+
+\paragraph{Predictor or encoder?} To separate the two, we froze each trained encoder, cached its latents, and fitted
+three small heads on training windows (jump windows oversampled to a quarter of each batch, post-jump actions masked as
+above): a deterministic MLP (MSE), a three-component Gaussian mixture, and a conditional flow ($K{=}8$), and evaluated them
+on the 251 masked validation windows, drawing 16 samples where stochastic (a diagnostic only; all reported models train
+the encoder end to end). On seq-flow's latents the valid fraction is 0.4\% with the deterministic head, 45\% with the
+mixture and 64\% with the flow, and 98\% of windows get samples on at least two exits with the flow. On LeWM's latents
+the same heads give 0.4\%, 6.5\% and 28\% (24\% of windows on two or more exits). In this diagnostic both the head and the
+encoder affect the observed validity: a deterministic head does not branch on either encoder (0.4\% on both), and both stochastic heads have lower
+validity on LeWM's latents (for reference, the ridge readout of the \emph{true} landing latents is valid for 32\% of LeWM's landings
+against 100\% of seq-flow's). This does not establish what causes the encoder difference. For the stochastic heads the
+valid samples fall on the true exit about a third of the time (25--33\%).
+
+\paragraph{The number of Euler steps $K$} $K$ trades the sharpness of a one-step
+prediction against the diversity of samples; we report its effect separately for each metric (\cref{fig:keffect}). On
+near-deterministic Push-T, sampling with more steps increased the rollout MSE in our runs: the 5-step
+rollout error grows from 0.57 at $K{=}1$ to 0.68 at $K{=}4$ and 0.77 at $K{=}16$ for seq-flow (0.49, 0.61, 0.71 with DF),
+and for one seq-flow + DF checkpoint (training seed 0; in the Push-T CEM runs the flow noise is a fixed common draw
+per planning seed, shared across candidates and steps), planning with $K{=}4$ samples gave 7.5\% against 10.5\% over
+four planning seeds. On teleport the order reverses. $K{=}1$ is a one-step prediction from a pure-noise query ($s{=}0$, an endpoint training never samples exactly), which at the population optimum would be the conditional mean and
+in practice averages over the exits and is also less accurate on the validation windows as a whole; with
+$K{=}4$ the 5-step error falls from 0.07 to 0.04 for seq-flow and from 0.13 to 0.04 with DF and stays there at
+$K{=}16$; valid samples appear at $K{=}2$ and the valid fraction levels off by
+$K{=}8$ (with DF: 0, 25, 60, 70 and 65\% at $K=1$ to 16). In these two
+environments we therefore use $K{=}1$ on Push-T and $K{=}16$ on teleport ($K{=}8$ already gives the plateau); the extra cost is linear in $K$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/k_effect.pdf}
+\caption{Impact of the number of Euler steps $K$. (a, b) 5-step rollout error relative to copying the last latent, with
+one sample per window, on Push-T (20k steps) and teleport (10k steps, the 512 validation windows, mostly without a jump); LeWM (dashed) is deterministic.
+On these models, more steps raised the Push-T rollout error and lowered the teleport rollout error. (c) Teleport valid fraction against $K$ (seq-flow and
+seq-flow + DF, $\lambda=0.037$, 16 samples per window, 251 teleport windows): $K{=}1$ almost never lands on an exit. (d) Push-T planning
+success of one seq-flow + DF checkpoint (training seed 0) scoring each CEM candidate with the $K{=}1$ mean or with one $K{=}4$ sampled rollout (four
+planning runs of 50 held-out episodes).}
+\label{fig:keffect}
+\end{figure*}
+
+\paragraph{Representation} The difference is not only in the predictor. At the same $\lambda=0.037$, a linear probe on
+the encoder's latent of the \emph{real} landing frame recovers the true position with an error of 2.64 maze units for
+LeWM, against 0.50 for seq-flow (\cref{fig:results}a). In LeWM's encoder the exits are less separated (partially
+compressed together), an exit-compression pattern that Remark~\ref{obs:merge}(b) suggests for deterministic MSE, distinct from
+seq-flow's low-$\lambda$ failure (whose exits separate further). The gap
+persists across $\lambda$: LeWM's error is 3.87 at 0.02 (seq-flow 1.29) and 2.28 at LeWM's default 0.09 (seq-flow
+0.35), and its prediction is never a valid exit at any tested weight (all three re-run with the fixed evaluation of Appendix~\ref{sec:debug}). Within each model, the copy-normalised energy score (energy score divided by the mean distance of the last observed
+latent from the target) of the predicted next latent is 0.466 for seq-flow ($K{=}16$, 16 samples), 0.500 with DF and 0.653 for
+LeWM (one deterministic prediction) (\cref{fig:results}b); these
+are in separately learned latent spaces and serve as per-model diagnostics. Three controls address the cross-model
+comparison. (i) On ordinary frames (no jump) the same probe errs by 0.67 maze units for LeWM against 0.46 for seq-flow:
+LeWM's encoder is somewhat less precise in general, but the gap on teleport landings (2.64 against 0.50) is far larger.
+(ii) Measured in shared maze coordinates against the simulator's true landing position, after decoding each model's
+predictions through its own probe and dividing by the mean distance from the previous observed position to the true
+landing (the copy baseline's error; so the score is a ratio, not maze units), the energy score at teleport cells is
+0.88 for LeWM against 0.51 for seq-flow, and on ordinary windows 1.75 against 1.49 ($K{=}16$ for seq-flow; with the post-jump actions masked, 0.93 against 0.63 at teleport cells). (iii) A probe still identifies which
+exit a landing frame belongs to on both encoders (accuracy 1.00), but the exits are less separated in LeWM's latent
+(between/within-exit distance ratio 1.94 against 3.09): LeWM's landing latents are relatively less separated and its
+landing coordinates less linearly recoverable, but the exit identity is not erased.
+
+\paragraph{Push-T block orientation is weakly encoded at our scale} Agent and block positions are decoded well
+from every Push-T encoder (linear $R^2$ 0.78--0.85 and 0.93--0.94). The block \emph{angle} is not: on validation frames,
+probes fitted on training frames give $R^2$ between $-0.03$ and $0.02$ for both LeWM seeds, seq-flow and seq-flow + DF,
+with a ridge or an RBF-kernel probe alike, and a mean circular error of $72$--$80^\circ$, close to the $90^\circ$ of
+guessing. Two checks argue against gross angle imbalance and label mismatch: every $30^\circ$ bin holds 7--10\% of the
+training frames, and on the frames we examined the angle estimated from the rendered T agrees with the label. The official
+LeWM checkpoint (full dataset, 224\,px, about 155k steps) encodes angle much more strongly on the same 112\,px probe split: ridge $R^2=0.52$ and MLP $R^2=0.60$ (mean of three MLP fits). Our working hypothesis is therefore one of data and training scale. With 500
+episodes and 4k--20k steps, the models lean on positions, which change in almost every window, and largely ignore
+orientation, which changes slowly at the model's time step (median $0.9^\circ$ per step, $15.6^\circ$ over five steps).
+\SIGReg{} constrains only the marginal (Remark~\ref{obs:marginal}), so it does not force the encoder to keep it. This hypothesis is
+untested: the official checkpoint differs in data volume, training length and training resolution at once. Masking
+the most recent frames of a five-frame history, so that the predictor must bridge larger rotations, did not recover
+angle in a 4k-step pair (circular error $74^\circ$ against $75^\circ$) and worsened short-horizon prediction. Since
+Push-T success requires the block angle within $20^\circ$, weak angle encoding is a likely contributor to the planning
+results below.
+
+
+
+\paragraph{Planning} With two training seeds per model and four planning seeds each (400 trials on 50 held-out
+episodes), Push-T planning success is 10.0\% for LeWM (training seed 0: 14, 10, 2, 6\%; seed 1: 18, 8, 6, 16\%),
+10.25\% for seq-flow (14, 10, 4, 10\%; 20, 10, 8, 6\%) and 11.0\% for seq-flow + DF (14, 12, 6, 10\%; 18, 14, 6, 8\%)
+(\cref{fig:results}c). Single runs range from 2 to 20\%, and paired over the same 400 starts with an episode-clustered bootstrap the
+differences are $+0.3$ (95\% CI $-3.9$ to $+4.5$) points for seq-flow and $+1.0$ ($-3.0$ to $+5.2$) for seq-flow + DF
+against LeWM, conditioning on the two observed training seeds: not distinguishable. Relaxing the criterion to position only (dropping the angle condition) changes little
+(training seed 0: LeWM 9.5\%, seq-flow 10.5\% and seq-flow + DF 11.0\%, against 8.0\%, 9.5\% and 10.5\% with the angle), so the planner also fails on position,
+not only on the poorly encoded angle. Re-running the plans we checked (planning seed 42 of LeWM's first training seed, twice, and all four
+planning seeds of each flow model's first training seed) with the same seeds reproduced them exactly (Appendix~\ref{sec:debug}). For
+reference, on the same starts and budget, doing nothing succeeds in 1.5\% and uniformly random actions in 5.0\%, so all
+three models plan only about twice as often as uniformly random actions (2.0--2.2$\times$). We do not draw conclusions from teleport planning: in our evaluation one of the three exits is a sealed
+cell that holds about one goal in five, and a walking path to the goal (without the teleporter) within the budget exists
+for only about one goal in five, so success is rare for every model. In a direct test, scenario scoring did not improve the observed success. We built 50 goals that require the
+teleporter from 36 recorded jumps in 24 held-out episodes (start a few steps before the jump, goal shortly after the
+landing; a feasibility replay of the recorded actions, conditioned on reaching the required exit, reaches all 50). The
+planner itself faces random landings, with a landing schedule paired across planners (were every trial to enter once,
+its first landing would match the required exit on 15 of 50 starts; observed first jumps to the required exit were 3, 3, 4,
+3 and 2 of 50 for the five planners), a 40-step budget and replanning every two action blocks. Success is 4 of 50 for LeWM, 2 of 50 for seq-flow with the one-step prediction and with
+one $K{=}4$ sample, and 1 of 50 when CEM scores each candidate by the mean or the CVaR (the worst quarter, i.e.\ two of the eight) over
+eight $K{=}4$ samples. At fixed
+$K{=}4$, scenario scoring changed the entry rate (14 entries with one sample, 19 with the mean and 6 with the CVaR over
+eight), while observed success stayed at one or two of 50 across the flow variants; this test does not establish why scenario
+scoring brought no observed gain.
+
+
+% =====================================================================================================================
+
+\section{Endpoint optimism and rollout error}
+\label{sec:exploit}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/exploit_slope.pdf}
+\caption{Endpoint optimism on Push-T (per planning seed, 50 starts drawn from the 50 held-out episodes and shared across models; four planning seeds
+$\times$ two training seeds = 400 trials per model). Each thin line is one trial; its left end is the squared latent distance to the goal that the model \emph{predicts} at the end of a plan of 5
+action blocks (25 environment steps), its right end the distance of the frame the simulator \emph{actually} reached when
+that plan was executed open-loop. Bold lines are medians (values printed; one decimal below 1). Coloured: CEM's plan; grey: the dataset's own
+actions, whose replay succeeds in 96.5\% of the start states (94--98\% per planning seed; measured without a model, in a
+freshly reset simulator per trial). In median, CEM's plans are predicted near the goal and executed far from it, and the
+dataset actions the reverse; individual trials vary in both directions. Distances are in each model's own latent space, and each panel pools two separately trained encoders (per-seed medians in Appendix~\ref{sec:supp}; log axis; values below
+0.3 drawn at 0.3). Titles give the open-loop single-plan success of CEM's plan (mean over the runs) and of the dataset actions (96.5\%, from
+a separate model-free replay; the grey traces come from each checkpoint's own endpoint diagnostic); this differs from the closed-loop planning success of \cref{fig:results}c.}
+\label{fig:exploit}
+\end{figure*}
+
+We ran the planner, executed its plan open-loop in the simulator from the same state, and compared the model's
+\emph{predicted} latent distance to the goal at the end of the plan with the \emph{actual} distance of the re-encoded
+frame it reached. As a reference we did the same for the dataset's own actions, replayed from the recorded start state (positions
+and agent velocity; the block's velocity is not part of the recorded state, so the replay reproduces the goal frame
+only approximately)
+(\cref{fig:exploit}; 50 held-out episodes, four planning seeds and two training seeds, 400 trials per model). For
+LeWM, CEM's plans are predicted to end at a median squared latent distance of 1.2 from the goal but actually end at 58;
+the dataset actions are predicted at 46 and actually end at 1.0. Both seq-flow models show the same gap (CEM: predicted
+2.6 and 1.9, actual 61 and 64; dataset actions: predicted 57 and 44, actual 0.7). Single-plan success is 41, 31 and 35 of 400 trials (10.25\%, 7.75\% and 8.75\%) for CEM's plans against 96.5\% for the dataset actions (with replanning, planning success is 10.0--11.0\%, \cref{fig:results}c; the two are separate CEM runs, and with
+single-run spreads of up to 14 points their order can reverse for a model, as for LeWM here). CEM's plan scored better than the dataset actions in 1197 of 1200 trials (the dataset actions were
+not among its candidates; CEM optimises the score over about nine thousand sampled sequences); the informative quantity is the gap between predicted
+and actual distance, whose medians shift in opposite directions for the two: CEM's plans end far worse than predicted,
+the dataset actions far better. A 10-episode teleport check showed the same pattern (Appendix~\ref{sec:supp}).
+
+\paragraph{Compounding error, tested} Is CEM's optimism caused by actions whose single transitions the model
+predicts badly, or by error that accumulates when the model feeds back its own predictions? We executed CEM's plan and
+the dataset actions for 30 starts (drawn with replacement from the 50 held-out episodes, planning seed 42) and compared
+the model's predictions with the encoded simulator frames in two ways (\cref{fig:compound}): \emph{teacher-forced},
+where the history is refreshed with the true encoded frames before each step, and \emph{autoregressive}, where the
+model feeds back its own predictions as CEM does. The teacher-forced error stays small for CEM's plans and the dataset
+actions alike (medians 0.01--0.05 of the total latent variance, estimated on the long-rollout validation windows, at every
+horizon), so in median CEM's transitions are predicted about as well one step at a time as the data's. The median autoregressive error rises 6--18-fold from $h=1$ to $h=5$ for both kinds of sequence (at $h=5$,
+0.24 of the latent variance for LeWM's CEM plans against 0.25 for the dataset actions, 0.28 against 0.28 for seq-flow
+and 0.23 against 0.24 for seq-flow + DF; medians, each divided by that model's total latent variance). Both sequences drift a lot, and about equally.
+
+
+
+\paragraph{Candidate-level test} To see whether CEM selects candidates for their model error, we kept CEM's whole
+final pool (300 action sequences) for 30 starts (23 distinct held-out episodes, planning seed 42) and executed every
+candidate open-loop in the simulator. Within a pool, the predicted terminal cost ranks the actual cost only weakly: the
+median per-start Spearman correlation is $0.10$ for LeWM, $0.08$ for seq-flow (29 of 30 pools defined; one has constant
+ranks) and $0.03$ for seq-flow + DF. The top-ranked candidates show little systematic excess optimism (actual minus
+predicted cost) over the rest of the pool: for LeWM 40
+for the top candidate against 39 for the rest, for seq-flow 49 against 56, with DF 32 against 40, and median paired
+differences within $\pm1.5$ for the top 1, 10 and 30 (largest: LeWM top-1, $+1.4$). In median, the whole final pool is optimistic. A candidate with lower actual cost than
+the plan CEM returns (the mean of the final 30 elites, which need not be in the pool) exists in 29--30 of 30 starts. At
+least one candidate reaches the goal in 11, 9 and 10 of 30 starts, against 2, 4 and 4 for the best-scoring candidate.
+Within the final pool we therefore see weak rank correlation and little systematic excess optimism of the top-ranked
+candidates; this does not establish what makes the returned mean optimistic. Selection across earlier CEM iterations, which moves
+the sampling distribution towards low predicted cost, may still contribute; we did not test it.
+The goal metric itself is a further limit. Re-encoding each executed candidate's final frame, the \emph{realized} terminal
+latent distance to the goal ranks the physical outcome only weakly: median per-start Spearman $-0.06$, 0.17 and 0.04 with
+the \emph{minimum} goal margin over the 25 simulator steps (the task's success criterion, success at any step), and 0.20,
+0.29 and 0.34 with the \emph{terminal} margin. Choosing the candidate with the lowest realized latent cost, which no model
+error affects, succeeds under the any-step criterion in only 5, 5 and 6 of 30 starts, against 9--11 starts in which some
+candidate succeeds; judged at the final step on both sides, the lowest-realized-cost candidate reaches the goal in 3, 4 and
+2 of 30 starts against 7, 5 and 3 in which some candidate does. Which part of the gap comes from the timing of the
+criterion, the encoder or the distance function, our test does not separate. At our scale, scoring by squared
+latent goal distance, not only prediction error, limits CEM; this is consistent with the weak block-angle encoding.
+Diffusion forcing lowers the median autoregressive error at $h=5$
+(0.23 against 0.28 of the latent variance for CEM's plans, \cref{fig:compound}) but leaves the optimism of the selected plans in place.
+
+
+
+% =====================================================================================================================
+
+\section{Limitations}
+\label{sec:limits}
+
+\paragraph{Compute} Every experiment ran on a single 4 GB laptop GPU (RTX~3050). That forced $112$ px inputs (against
+224 in LeWM), activation checkpointing, and 2k--20k training steps (against LeWM's 10 epochs, about 155k steps at its
+data scale). As a result: (i) most ablations are single-seed screens; only the main planning comparison, the $K$ comparison,
+the larger-search check, the endpoint analysis and the 20k noise-level comparison have four planning seeds, and single planning runs of the same model differ by up to 14 points (e.g.\ 6--20\% for seq-flow, training seed 1), so differences of a few points (e.g.\ 7.5
+against 10.5\%) are not resolvable; in particular the Push-T comparison between LeWM and the flow models means
+``not distinguishable'', not ``equal''. (ii) $\lambda$ was tuned on short runs, and its optimum may move with full training; $\lambda$, $K$ and the
+recipe were also chosen on the same held-out windows and episodes we report, without a separate validation split, so
+those choices are mildly optimistic for our own models. (iii) Branching inference costs several predictor evaluations per transition (8--32 for $K{=}8$ with one to four
+sampled scenarios in the early teleport checks, 4--32 for $K{=}4$ with one to eight in the teleport-required test), which limited the size of the scenario-planning sweeps.
+
+\paragraph{Representation coverage} Push-T block orientation is weakly encoded by every encoder we trained
+(\cref{sec:exp}). Representation claims in this paper are therefore specific: better on teleport landing positions,
+similar on Push-T positions, and not established for Push-T angle.
+
+\paragraph{Scope} We study two environments. Only one is stochastic, and its stochasticity is structured (three exits).
+Our dataset is far smaller than LeWM's, and a paper-scale comparison at 224 px is left to future work.
+
+% =====================================================================================================================
+\section{Future work}
+\label{sec:future}
+
+\begin{figure}[!tb]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize, >={Latex[length=1.8mm]},
+  st/.style={circle, draw=inkII, minimum size=6.5mm, inner sep=0pt, fill=soft},
+  act/.style={rounded corners=1.5pt, draw=cFlow, fill=cFlow!12, minimum width=6mm, minimum height=5mm, inner sep=1pt},
+  blk/.style={rounded corners=2pt, draw=cDF, fill=cDF!12, minimum height=8mm, align=center}]
+  \node[font=\footnotesize\bfseries, anchor=west] at (-0.4,1.35) {(a) autoregressive imagination};
+  \node[st] (z0) at (0,0) {$z_t$};
+  \foreach \i/\p in {1/0,2/1,3/2,4/3} {
+    \node[st] (z\i) at (1.6*\i,0) {$\hat z_{\i}$};
+    \node[act] (a\i) at (1.6*\i-0.8,0.75) {$a$};
+    \draw[->, inkII] (z\p) -- (z\i);
+    \draw[->, cFlow] (a\i) -- ($(z\p)!0.5!(z\i)$);
+    \draw[->, cFlow, dashed] (z\p) to[bend left=10] (a\i);
+  }
+  \draw[<-, red!70!black, thick] (0.2,-0.55) -- node[below, font=\scriptsize, text=red!60!black]
+   {long gradient paths: products of transition Jacobians over the rollout; can be ill-conditioned as $T$ grows} (6.4,-0.55);
+  \begin{scope}[yshift=-2.6cm]
+  \node[font=\footnotesize\bfseries, anchor=west] at (-0.4,1.35) {(b) trajectory flow + chunked actor};
+  \node[st] (y0) at (0,0) {$z_t$};
+  \node[act, minimum width=22mm, minimum height=6mm] (pi) at (2.2,0.95) {actor $\pi(z_t,z_g)$: $a_{t:t+T-1}$};
+  \node[blk, minimum width=30mm] (traj) at (4.6,0) {joint flow\\ $\hat z_{t+1:t+T}$ (one sample, $K$ evaluations)};
+  \draw[->, inkII] (y0) -- (traj);
+  \draw[->, cFlow] (y0) |- (pi);
+  \draw[->, cFlow] (pi) -| (traj);
+  \node[st, right=12mm of traj] (g) {$z_g$};
+  \draw[->, muted] (traj) -- node[above, font=\scriptsize]{$\E\lVert\cdot\rVert^2$} (g);
+  \draw[<-, cDF!70!black, thick] (2.2,-0.65) -- node[below, font=\scriptsize, text=cDF!50!black]
+   {gradient depth set by $K$, not by $T$} (6.4,-0.65);
+  \end{scope}
+\end{tikzpicture}}
+\caption{Imagination training over a horizon of $T$ steps. (a) Autoregressive rollouts chain $T$ applications of the
+dynamics, so long gradient paths contain products of transition Jacobians over the rollout state. (b) A trajectory-level flow generates the whole chunk as one
+joint sample for an action chunk proposed by the actor; the gradient path depth is set by the $K$ sequential
+integration steps, each of which grows more expensive with $T$.}
+\label{fig:imagination}
+\end{figure}
+
+\paragraph{A goal metric that reflects success} The realized latent goal distance ranks physical outcomes only weakly
+on Push-T (\cref{sec:exploit}), so improving what the encoder keeps (the block angle) or the cost itself is a separate
+target for improvement, alongside the predictor; every direction below inherits this.
+
+\paragraph{(a) Dreamer-style imagination training} At this scale, CEM's selected plans are
+in median more optimistic than their execution (\cref{sec:exploit}). Instead of searching at test time, an agent can learn a policy entirely inside the
+world model, as in Dreamer \cite{hafner2020dreamer,hafner2025dreamerv3,hafner2025dreamer4}: a goal-distance (or reward) head
+is supervised on real data, for example the latent distance to a goal frame reached later in the same episode, and the
+actor and critic are then trained on imagined rollouts scored by that head. A learned value function also
+shortens the horizon the agent must imagine, which limits how much compounding error it can exploit. The endpoint and compounding-error results of
+\cref{sec:exploit} motivate this, and a learned policy can use the whole imagined trajectory rather than only its endpoint. A stochastic world model
+also lets the critic average over sampled futures, which a mean predictor cannot.
+
+\paragraph{(b) Chunked actors with a chunked world model} Our predictor is autoregressive: it generates one latent, feeds
+it back, and repeats, and the endpoint analysis shows that error accumulates along that chain. A trajectory-level
+world model instead generates the whole future chunk $\hat z_{t+1:t+T}$ in one flow, conditioned on the history and an
+action sequence, as in Flow-JEPA \cite{huo2026flowjepa}, so its predictions are not fed back as inputs; whether each sample is a coherent future (on teleport, one exit and
+everything after it) is an empirical question. Action chunking is now the standard interface for robot policies \cite{zhao2023act,chi2023diffusionpolicy,black2024pi0}:
+an actor $\pi(a_{t:t+T-1}\mid z_t,z_g)$ outputs a whole chunk, which is exactly what a chunked world model consumes. The
+actor runs with a receding horizon (execute part of the chunk, re-encode the real observation, predict again), so long
+horizons chain chunks rather than single steps, and one interface covers CEM over chunks, gradient-based optimisation of a
+single chunk, and an amortised actor. Open questions: generation costs $K$ evaluations of a sequence model whose cost grows with $T$, the chunk length is fixed,
+and it is unclear whether the merging pressure of Remark~\ref{obs:merge} acts per frame or per trajectory when the
+target is a whole chunk. A direct test compares, at matched compute, one-step seq-flow (with and without DF) against
+a chunked flow on rollout error, the predicted-versus-actual gap of \cref{sec:exploit}, and planning success.
+
+\paragraph{(c) Both together: backpropagating the goal-embedding distance through the world model} Combining (a) and (b),
+the chunked actor can be trained directly by gradient descent through the frozen chunked world model: encode the current
+frame and the goal, let the actor propose a chunk, generate $\hat z_{t+1:t+T}$, and minimise the latent distance
+$\lVert\hat z_{t+T}-z_g\rVert^2$ to the goal embedding (optionally with per-step terms), with gradients flowing through the
+world model into the actor (\cref{fig:imagination}). In a $T$-step autoregressive rollout, long gradient paths contain products of
+transition Jacobians over the rollout state, so the gradients can become ill-conditioned as $T$ grows. Through a chunked flow the dependence
+of $\hat z_{t+k}$ on the actions passes through attention, the gradient path depth is set by the $K$ sequential integration steps rather than
+by $T$ (each step still costs more as $T$ grows), and the model does not feed its own predictions back as inputs. Whether this makes the gradients better
+conditioned in practice is a hypothesis; the model can still be wrong, and the actor can still exploit that. With the
+noise of each flow sample held fixed (common random numbers), the sample-average goal distance over sampled futures is
+differentiable, and an empirical CVaR (the mean of the worst $\alpha$ fraction of samples) is differentiable except where
+the set of tail samples changes, so the actor optimises against the \emph{distribution} of outcomes; on teleport that means
+learning whether entering the teleporter is worth the risk of a bad exit, which a mean predictor cannot represent. A simple test: optimise a single action
+chunk by gradient descent through the frozen model and compare the gradient norm and variance against $T$ for an
+autoregressive and a chunked flow.
+
+\paragraph{Robust planning and the exploitation problem} Smoother gradients may also make exploitation easier, since
+a gradient-based optimiser can be a stronger adversary than CEM. Every direction above therefore needs safeguards against the
+failure in \cref{sec:exploit}: ensemble disagreement as a cost penalty \cite{chua2018pets}; the spread of the flow's own
+samples as an uncertainty signal, which LeWM cannot provide; keeping candidate actions close to the data distribution;
+short model rollouts with a learned value function \cite{janner2019mbpo,hansen2024tdmpc2}; and fine-tuning the world model
+on the actor's own trajectories. Whether diffusion forcing helps when chunks are chained is open.
+
+\paragraph{Benchmarks for stochastic world models} Teleport has structured, discrete stochasticity (three exits), and most
+of its windows contain no jump (\cref{fig:rollout}b). Two benchmarks would test branching more directly: (i) a stochastic
+Push-T in which the block receives a random impulse with probability $p$ at each step, swept over $p$, which brings
+stochasticity into contact-rich dynamics; and (ii) harder versions of the teleport-required goals of \cref{sec:exp}: there, scoring over sampled futures changed
+how often the planner entered the teleporter while success stayed at one to four of 50 for every planner, so the
+next step is a cost defined on decoded positions or a learned value rather than squared latent distance, together
+with more teleporters and longer horizons, so that success measures teleport reasoning rather than navigation luck.
+
+\section{Conclusion}
+Replacing a JEPA world model's deterministic predictor with flow matching is straightforward in architecture and
+treacherous in training. We found three representation failures, two of which we observed at opposite ends of the \SIGReg{} weight in different environments (that they bound one
+working range, and that the third lies on the same axis, are hypotheses), and one evaluation artefact, and, under
+an idealised predictor, the target-gradient component pulls stochastic outcomes towards their mean (the full encoder update need not). With the recipe in
+\cref{tab:recipe}, a sequence-flow predictor (with diffusion forcing on Push-T) represents branching futures where no tested LeWM prediction decoded to a valid exit, while on
+near-deterministic Push-T its planning success clustered with that of a LeWM trained at a near-matched \SIGReg{} weight
+(10--11\%, no clear difference) and its decoded rollout errors were similar on the tested rollouts; at our scale the block orientation that control needs was
+weakly recoverable from every tested encoder. Turning branching predictions into better control requires a planner or
+policy that is robust to the remaining model error.
+
+\FloatBarrier
+\clearpage
+\appendices
+\section{Debugging methodology}
+\label{sec:debug}
+
+The total loss alone does not separate the modes of \cref{tab:collapse}. The following diagnostics expose them, all cheap
+enough to run at every evaluation:
+\begin{itemize}\setlength\itemsep{1pt}
+  \item \textbf{Linear state probe} (agent position, block pose, angle) on frozen latents: weak probes flag a possible
+        grounding failure (R2), read together with the copy and shuffle ratios.
+  \item \textbf{Effective rank} of the latent covariance (the exponential of the entropy of its normalised eigenvalues),
+        and \textbf{per-dimension std}: R1 and partial R3.
+  \item \textbf{Action-shuffle and context-shuffle ratios}: prediction error with shuffled actions or history, relative
+        to the true ones (the last action chunk, or the whole history, permuted across the batch). A ratio near $1.0\times$
+        means the prediction is insensitive to that input under this test.
+  \item \textbf{Multi-step copy ratio}: the mean squared error of the $h$-step autoregressive prediction divided by the
+        mean squared error of copying the last observed latent to the same target, both in the model's own latent space.
+  \item \textbf{Branching metrics} on teleport: \emph{valid}, the fraction of samples whose probed position lies within
+        2 maze units of a real exit; the probe error on the \emph{true} outcome, in maze units; and the energy score
+        $\E\lVert X-y\rVert-\tfrac12\E\lVert X-X'\rVert$ of the samples $X$ against the true next latent $y$
+        \cite{gneiting2007scoring} (lower is better), estimated with the dispersion term averaged over distinct sample
+        pairs (zero for LeWM's single prediction) and reported \emph{copy-normalised}, i.e.\ divided by the mean
+        distance $\E\lVert z_{\text{last}}-y\rVert$ of the last observed latent from the target.
+  \item \textbf{BN-recalibrated evaluation}, always, so A is never mistaken for a modelling failure.
+\end{itemize}
+
+\paragraph{A reproducibility bug} Re-running identical LeWM plans (same checkpoint, starts and seeds) first gave
+16\%, 6\% and 20\% success, while the flow models reproduced exactly. The cause was our BatchNorm recalibration: it put
+the whole model in training mode, so the dropout (0.1) inside LeWM's predictor was active while the statistics of the
+BatchNorm after the predictor were re-estimated, and every evaluation used a slightly different, randomly perturbed
+predictor. The flow models bypass that dropout. Putting only the BatchNorm layers in training mode makes LeWM's plans
+reproducible; all LeWM planning, endpoint, rollout and teleport results at the reported $\lambda$ (Push-T 0.02, teleport 0.037) were
+re-run with the fix; the 4k-step $\lambda$ screen and the training-time points of \cref{fig:lambda}b were not. Decoded long-rollout errors
+moved by less than 1\% of the arena width, while the planning rate of one checkpoint varied by up to 16 points (6--20\% and 12--28\% on the two checkpoints), so the
+perturbation had a much larger observed effect on the planning score than on these decoded rollout summaries.
+
+\paragraph{Protocol lessons} (i) Screen variants offline (probe, rank, copy ratio, branching) and plan only the best:
+planning is expensive and noisy. (ii) Retune $\lambda$ after any change to the loss weighting or the noise-level
+distribution. (iii) Report several seeds: for the same trained model, Push-T planning success differs by up to 14 points
+across planning seeds (\cref{sec:exp}), and training-seed variance comes on top of that.
+
+% =====================================================================================================================
+
+
+
+\section{Recipe ablations}
+\label{sec:ablations}
+\paragraph{History noising (``DF'')} We use only a light form inspired by diffusion forcing: the history latents are
+noised independently, each at its own signal level $\tau\sim\mathcal U(0.9,1)$. This targets compounding error directly: the model learns to predict from a history that is not
+exactly clean, which is the situation it faces in a rollout. It improves the rollout error at
+every horizon (\cref{fig:rollout}a). At $h=5$ the copy ratio falls from 0.57 to 0.49 with the one-step prediction ($K{=}1$) and from 0.68 to
+0.61 with a single $K{=}4$ sample, and the action-shuffle ratio at $h=5$ rises from $1.50\times$ to $1.72\times$ (part of this rise can come
+from the lower unshuffled error). Planning success did not change meaningfully (44 against 41 of 400 trials, 11.0\% against 10.25\%, over two training seeds, \cref{fig:results}c; see
+\cref{sec:exploit} for endpoint measurements). On teleport DF did not help
+(\cref{fig:rollout}b): the mean rollout degrades (copy ratio at $h=5$ of 0.07 without DF, 0.13 with), single samples are unchanged (0.04),
+and branching at teleport cells is slightly worse (valid samples 71\% without DF, 65\% with). Separately, the representation separates the landings
+less well (probe error on the true landing 0.50 against 0.75); the copy-normalised energy scores (0.466 against 0.500) are in
+separately trained latent spaces and are not compared. One possible explanation is that DF's history noise blurs the
+precise position on which the branch decision depends; we use DF on Push-T only. The teleport DF comparison uses one training run per configuration.
+
+\paragraph{Stop-gradient on the path point} Letting the gradient also flow into the encoder through the noisy query
+$x_s$ (one run per setting) degrades Push-T prediction: at $\lambda=0.015$, 0.025 and 0.037 (4k steps) the one-step prediction becomes
+worse than copying the last latent (copy ratio 1.49, 1.40, 1.36, against 0.72, 0.82, 0.97 with the stop-gradient), shuffling
+the last action chunk barely changes its error (action-shuffle ratio 1.03, against 1.5--2.1), the agent probe falls to $R^2$ 0.58, 0.51
+and 0.27, and planning success over two planning seeds is 3\%, 2\% and 8\% (against 16\%, 10\% and 4\%). On teleport
+(10k steps) the effect is mixed across $\lambda$: valid fractions of 30\%, 68\% and 68\% at $\lambda=0.02$, 0.037 and 0.09
+(against 14\%, 71\% and 79\% with the stop-gradient) and true-landing probe errors of 1.03, 0.45 and 0.45 (1.29, 0.50,
+0.35). A different $\lambda$ might compensate for the extra gradient term; on Push-T it did not.
+Over $\lambda\in[0.0025,0.09]$ (4k steps, one run each) no setting predicts better than copying while depending on the
+actions (action-shuffle ratio 1.00--1.03 throughout). Larger $\lambda$ (0.06, 0.09) gives content-free latents (agent probe
+$R^2$ 0.22 and 0.09, copy ratio 1.36 and 1.29), and smaller $\lambda$ collapses them (effective rank 8.3, 4.4 and 2.1 at
+0.01, 0.0075 and 0.005; at 0.0025 the latents are near-constant, with probes at zero). We therefore keep the
+stop-gradient.
+
+\paragraph{Noise-level distribution} We use logit-normal noise levels following SD3; changing only this to uniform
+$s$ (one run each) gave mixed results. On Push-T (4k steps, $\lambda=0.025$) uniform $s$ gives a one-step copy ratio of 0.77
+against 0.82, an action-shuffle ratio of 1.85 against 1.78, the same state probes (agent $R^2$ 0.75 against 0.74), and
+planning success of 17\% against 10\% over two planning seeds. On teleport (10k steps, $\lambda=0.037$) the valid
+fraction is 70\% against 71\%, the one-step copy ratio 0.03 in both, and the true-landing probe error 0.70 against 0.50
+maze units. Remark~\ref{obs:merge}(c) concerns mass at small $s$; relative to uniform, our logit-normal puts more mass
+at moderate $s$ (e.g.\ 0.1--0.4) but \emph{less} very close to 0 ($P(s<0.1)\approx4.5\%$ against 10\%); at these settings we see no such cost, and no consistent benefit either. At the full 20k-step budget
+on Push-T (training seed 0) the early advantage of uniform $s$ disappears: one-step copy ratio 0.53 against 0.52 for seq-flow and 0.56
+against 0.49 with DF, action-shuffle ratio 2.06 against 2.17 and 2.18 against 2.42, and planning success over four
+planning seeds 8.0\% against 9.5\% and 11.0\% against 10.5\%. We therefore keep the logit-normal distribution. With the
+velocity loss the distribution mattered more (Remark~\ref{obs:weights}).
+
+
+\section{Supplementary analyses}
+\label{sec:supp}
+
+\paragraph{Velocity-loss controls (Remark~\ref{obs:weights})} \Cref{fig:r1}a,b: on seq-flow, the velocity form collapses the latents by step 200 and
+saturates \SIGReg, while the x-prediction form of the recipe does not (one training seed each, same $\lambda=0.025$).
+That velocity run differs from the recipe in three ways: the loss, uniform rather than logit-normal $s$ (the clamp
+$1-s\ge0.05$ bounds the weight), and gradient through the path point. Three 2k-step controls (one run each) separate
+them. With the stop-gradient restored, the velocity loss does \emph{not} collapse globally, with either noise
+distribution (latent std 0.91 with logit-normal and 0.88 with uniform $s$, against 0.04; \SIGReg{} statistic 8--9
+against 51), but it still fails as a predictor: the one-step prediction is worse than copying (copy ratio 2.72 and 1.37)
+and shuffling the last action chunk barely changes its error (action-shuffle ratio 1.01 and 1.00), and with uniform $s$ the latents carry almost no state
+(probe $R^2\le0.08$), an R2-like failure. Conversely, the x-prediction loss with $\lambda$ divided by the velocity
+loss's average weight under our logit-normal (with the clamp $\E[\max(1-s,0.05)^{-2}]\approx5.6$, so $\lambda=0.00446$) (a control matched to the mean nominal weight of the logit-normal velocity run; under the uniform $s$ of the
+collapsing run the clamped mean weight is about 39, i.e.\ $\lambda\approx0.0006$) does collapse globally
+(latent std 0.08, \SIGReg{} 50, probes $\approx0$). So in our runs global collapse came with the gradient through the
+path point or with a too-small $\lambda$, not with the heavy-tailed weights as such; the velocity loss with a
+stop-gradient avoids R1 but does not learn usable dynamics in 2k steps (and, with uniform $s$, carries almost no state). Why
+it predicts poorly is open. The
+mean-weight match is in any case only a scale control: with the path detached, the velocity loss's derivative with
+respect to the target scales as $(1-s)^{-1}$, whereas an explicitly weighted x-loss scales as $(1-s)^{-2}$.
+
+\paragraph{4k-step planning screen over $\lambda$} In planning (two
+planning seeds on held-out episodes, not plotted), seq-flow does best at
+$\lambda=0.015$ (16\%, against 10\% at 0.025 and 4\% at 0.037), and LeWM is similar over $[0.01,0.045]$ (16--18\%)
+and lower at $0.09$ and $0.18$ (12\% and 7\%). Each point is 100 trials (two planning seeds, each 50 starts drawn from the held-out episodes, the same starts for every model); an independent-trial binomial 95\%
+interval of about $\pm4$--8 points over these rates is only a rough reference, since starts are reused; it uses 4k-step models, whose success rates differ from the 20k-step models of \cref{sec:exp} (for LeWM at
+$\lambda=0.02$, about 18\% at 4k against 10.0\% at 20k; the screen's LeWM planning rates predate the
+reproducibility fix of Appendix~\ref{sec:debug} and carry its extra noise).
+
+\paragraph{Teleport endpoint check} On teleport, a
+10-episode check with seq-flow showed the same pattern (one-step prediction, $K{=}1$: CEM plan predicted 16, actual
+258). Scoring candidates by a soft expected utility over four flow samples ($K{=}8$, temperature 40) reduced the
+optimism but did not remove it (predicted 107, actual 265).
+
+\paragraph{Does a larger search help?} For seq-flow + DF on the held-out protocol, tripling the candidates per CEM
+iteration from 300 to 900 gave 13.0\% (per seed 22, 12, 10, 8\%) against 10.5\%, within the seed spread; scoring
+candidates with $K{=}4$ flow samples instead of the mean gave 7.5\% at 300 candidates and 7.0\% at 900. Neither a larger
+search nor sampled rollouts moved planning success beyond noise; without endpoint-error measurements for these
+variants, it says nothing further about the mechanism. The weakly encoded block angle (\cref{sec:exp}) is a plausible further
+contributor: a small latent goal distance does not imply the right orientation.
+
+\paragraph{Per-training-seed endpoint medians} Per training seed, the predicted$\to$actual medians of \cref{fig:exploit} are LeWM 1.2$\to$59 and 1.3$\to$57 (CEM), 45$\to$1.1 and 46$\to$0.9 (data); seq-flow 2$\to$58, 3$\to$69 and 60$\to$0.7, 52$\to$0.8; DF 2$\to$60, 2$\to$71 and 50$\to$0.7, 39$\to$0.6.
+
+\paragraph{Compounding error} \Cref{fig:compound} shows the per-step medians behind the compounding paragraph of \cref{sec:exploit}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/compound.pdf}
+\caption{Compounding error on Push-T (30 held-out starts, planning seed 42, medians). For CEM's selected plan
+(coloured) and for the dataset actions (grey), executed in the simulator, the model's prediction error against the
+encoded true frames, divided by the model's total latent variance, when it feeds back its own predictions (autoregressive, solid) and when its history is refreshed
+with the true frames before every step (teacher-forced, dashed). One-step prediction stays accurate; the error
+compounds over the rollout for both action sources. LeWM at $\lambda=0.02$.}
+\label{fig:compound}
+\end{figure*}
+
+% =====================================================================================================================
+
+
+\bibliographystyle{IEEEtran}
+\FloatBarrier
+\bibliography{refs}
+\end{document}

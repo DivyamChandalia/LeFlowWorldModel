@@ -1,0 +1,20 @@
+20:18:38 | INFO  | __init__.py | JAX version 0.10.0 available.
+20:18:40 | INFO  | atomic_chec~| [atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)
+20:18:40 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+MASK_POSTJUMP: post-jump actions zeroed in 251 teleport windows
+T58_lam037 teleport EXTRA probe_err 0.501  ES_xy 0.626  exit_sep(between/within) 3.09  exit_acc_probe 1.00  n_exit [94, 55, 102]
+T58_lam037 teleport n= 251 ES 0.522  valid 0.70 cover 2.48/3  d_mean 8.35  (probe err on true target 0.50)
+T58_lam037 ordinary EXTRA probe_err 0.461  ES_xy 1.492
+T58_lam037 ordinary n= 512 ES 0.119
+20:18:53 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+MASK_POSTJUMP: post-jump actions zeroed in 251 teleport windows
+TDF_min9_lam037 teleport EXTRA probe_err 0.750  ES_xy 0.643  exit_sep(between/within) 3.19  exit_acc_probe 1.00  n_exit [94, 55, 102]
+TDF_min9_lam037 teleport n= 251 ES 0.559  valid 0.62 cover 2.45/3  d_mean 8.60  (probe err on true target 0.75)
+TDF_min9_lam037 ordinary EXTRA probe_err 0.482  ES_xy 1.699
+TDF_min9_lam037 ordinary n= 512 ES 0.130
+20:19:06 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+MASK_POSTJUMP: post-jump actions zeroed in 251 teleport windows
+TR_lewm_lam037 teleport EXTRA probe_err 2.642  ES_xy 0.930  exit_sep(between/within) 1.94  exit_acc_probe 1.00  n_exit [94, 55, 102]
+TR_lewm_lam037 teleport n= 251 ES 0.787  valid 0.00 cover 0.00/3  d_mean 11.72  (probe err on true target 2.64)
+TR_lewm_lam037 ordinary EXTRA probe_err 0.667  ES_xy 1.747
+TR_lewm_lam037 ordinary n= 512 ES 0.092

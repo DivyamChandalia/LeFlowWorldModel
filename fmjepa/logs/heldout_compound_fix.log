@@ -1,0 +1,20 @@
+01:09:31 | INFO  | __init__.py | JAX version 0.10.0 available.
+01:09:32 | INFO  | atomic_chec~| [atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)
+01:09:32 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+01:09:37 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+<site-packages>/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+<site-packages>/gymnasium/spaces/box.py:424: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+<repo>/fmjepa/diag_compound.py:82: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  zg = enc(torch.from_numpy(np.ascontiguousarray(data.pix[t + GOAL:t + GOAL + 1])))[0]
+L0d_det_det_20k        K1 CEM plan         AR err h1..5     9.0    20.8    47.1    98.4    91.3 | TF err     9.0     7.1     7.3    17.9    18.0 | pred goal   73.2   58.3   40.7   26.8    6.6 | true goal   89.6   79.8   68.2   93.3  101.5
+L0d_det_det_20k        K1 dataset actions  AR err h1..5     6.5    21.2    28.7    48.0    79.8 | TF err     6.5    12.3     9.1    12.0    14.6 | pred goal   92.6   86.6   95.1   91.8   77.9 | true goal   99.3   77.8   52.5   25.7    3.2
+01:10:53 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+01:10:55 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+LC_flow_lam025_20k     K1 CEM plan         AR err h1..5     2.7    10.5    14.8    37.4    44.8 | TF err     2.7     4.0     2.6     3.3     6.7 | pred goal   29.1   17.0   11.0    6.0    2.0 | true goal   30.7   42.3   38.9   37.2   51.6
+LC_flow_lam025_20k     K1 dataset actions  AR err h1..5     2.6     6.5     6.6    27.3    45.5 | TF err     2.6     2.9     3.3     4.4     5.6 | pred goal   58.7   64.1   69.6   53.7   51.9 | true goal   76.8   46.1   22.0   13.4    0.6
+01:12:03 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+01:12:05 | INFO  | utils.py    | Created ViT-tiny from scratch with config: {'hidden_size': 192, 'num_hidden_layers': 12, 'num_attention_heads': 3, 'intermediate_size': 768, 'image_size': 112, 'patch_size': 14}
+DF_min9_lam025_20k     K1 CEM plan         AR err h1..5     4.7     7.4    17.1    24.9    37.9 | TF err     4.7     2.7     6.2     3.1     4.4 | pred goal   23.5   15.8    9.9    4.5    1.8 | true goal   45.8   27.4   30.0   30.2   38.3
+DF_min9_lam025_20k     K1 dataset actions  AR err h1..5     4.0     9.8    13.5    26.0    38.5 | TF err     4.0     4.3     2.6     4.3     4.4 | pred goal   74.3   64.0   61.6   51.6   37.3 | true goal   80.6   28.3   12.9   11.2    0.7

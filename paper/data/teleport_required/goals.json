@@ -1,0 +1,431 @@
+{
+  "goals": [
+    {
+      "episode": 101,
+      "jump": 101582,
+      "start": 101574,
+      "goal": 101595,
+      "target_exit": 1,
+      "teleport_seed": 1595501985
+    },
+    {
+      "episode": 85,
+      "jump": 85442,
+      "start": 85435,
+      "goal": 85458,
+      "target_exit": 2,
+      "teleport_seed": 1849842802
+    },
+    {
+      "episode": 90,
+      "jump": 90123,
+      "start": 90119,
+      "goal": 90133,
+      "target_exit": 0,
+      "teleport_seed": 1696851080
+    },
+    {
+      "episode": 84,
+      "jump": 85016,
+      "start": 85011,
+      "goal": 85032,
+      "target_exit": 0,
+      "teleport_seed": 968543829
+    },
+    {
+      "episode": 91,
+      "jump": 91862,
+      "start": 91858,
+      "goal": 91868,
+      "target_exit": 2,
+      "teleport_seed": 2072602586
+    },
+    {
+      "episode": 81,
+      "jump": 81747,
+      "start": 81740,
+      "goal": 81761,
+      "target_exit": 2,
+      "teleport_seed": 629330047
+    },
+    {
+      "episode": 100,
+      "jump": 100140,
+      "start": 100134,
+      "goal": 100154,
+      "target_exit": 1,
+      "teleport_seed": 76838166
+    },
+    {
+      "episode": 98,
+      "jump": 98511,
+      "start": 98507,
+      "goal": 98526,
+      "target_exit": 0,
+      "teleport_seed": 414892300
+    },
+    {
+      "episode": 93,
+      "jump": 93159,
+      "start": 93150,
+      "goal": 93165,
+      "target_exit": 2,
+      "teleport_seed": 1745499745
+    },
+    {
+      "episode": 99,
+      "jump": 99528,
+      "start": 99521,
+      "goal": 99542,
+      "target_exit": 2,
+      "teleport_seed": 173592021
+    },
+    {
+      "episode": 91,
+      "jump": 92038,
+      "start": 92032,
+      "goal": 92046,
+      "target_exit": 2,
+      "teleport_seed": 723268459
+    },
+    {
+      "episode": 91,
+      "jump": 91829,
+      "start": 91822,
+      "goal": 91835,
+      "target_exit": 1,
+      "teleport_seed": 979581111
+    },
+    {
+      "episode": 91,
+      "jump": 91663,
+      "start": 91658,
+      "goal": 91674,
+      "target_exit": 2,
+      "teleport_seed": 1431490510
+    },
+    {
+      "episode": 81,
+      "jump": 81584,
+      "start": 81580,
+      "goal": 81597,
+      "target_exit": 2,
+      "teleport_seed": 1368652312
+    },
+    {
+      "episode": 81,
+      "jump": 81551,
+      "start": 81542,
+      "goal": 81559,
+      "target_exit": 1,
+      "teleport_seed": 1933938509
+    },
+    {
+      "episode": 103,
+      "jump": 103367,
+      "start": 103358,
+      "goal": 103379,
+      "target_exit": 2,
+      "teleport_seed": 1464794288
+    },
+    {
+      "episode": 82,
+      "jump": 83019,
+      "start": 83012,
+      "goal": 83035,
+      "target_exit": 0,
+      "teleport_seed": 540345765
+    },
+    {
+      "episode": 91,
+      "jump": 91488,
+      "start": 91482,
+      "goal": 91502,
+      "target_exit": 2,
+      "teleport_seed": 56579815
+    },
+    {
+      "episode": 101,
+      "jump": 101859,
+      "start": 101852,
+      "goal": 101875,
+      "target_exit": 0,
+      "teleport_seed": 2133370857
+    },
+    {
+      "episode": 89,
+      "jump": 89780,
+      "start": 89771,
+      "goal": 89788,
+      "target_exit": 2,
+      "teleport_seed": 1749530239
+    },
+    {
+      "episode": 90,
+      "jump": 90107,
+      "start": 90100,
+      "goal": 90119,
+      "target_exit": 1,
+      "teleport_seed": 81279445
+    },
+    {
+      "episode": 92,
+      "jump": 92182,
+      "start": 92177,
+      "goal": 92189,
+      "target_exit": 2,
+      "teleport_seed": 105622872
+    },
+    {
+      "episode": 100,
+      "jump": 100159,
+      "start": 100151,
+      "goal": 100174,
+      "target_exit": 0,
+      "teleport_seed": 246349844
+    },
+    {
+      "episode": 95,
+      "jump": 95762,
+      "start": 95753,
+      "goal": 95775,
+      "target_exit": 2,
+      "teleport_seed": 46357070
+    },
+    {
+      "episode": 80,
+      "jump": 80596,
+      "start": 80587,
+      "goal": 80605,
+      "target_exit": 2,
+      "teleport_seed": 1032247589
+    },
+    {
+      "episode": 102,
+      "jump": 102740,
+      "start": 102733,
+      "goal": 102755,
+      "target_exit": 0,
+      "teleport_seed": 1042386610
+    },
+    {
+      "episode": 83,
+      "jump": 83131,
+      "start": 83127,
+      "goal": 83139,
+      "target_exit": 0,
+      "teleport_seed": 1543935122
+    },
+    {
+      "episode": 101,
+      "jump": 101681,
+      "start": 101676,
+      "goal": 101694,
+      "target_exit": 2,
+      "teleport_seed": 378940701
+    },
+    {
+      "episode": 86,
+      "jump": 86320,
+      "start": 86316,
+      "goal": 86327,
+      "target_exit": 2,
+      "teleport_seed": 1989630569
+    },
+    {
+      "episode": 104,
+      "jump": 104120,
+      "start": 104116,
+      "goal": 104134,
+      "target_exit": 0,
+      "teleport_seed": 133495800
+    },
+    {
+      "episode": 81,
+      "jump": 81911,
+      "start": 81904,
+      "goal": 81922,
+      "target_exit": 2,
+      "teleport_seed": 1819501579
+    },
+    {
+      "episode": 87,
+      "jump": 87171,
+      "start": 87165,
+      "goal": 87183,
+      "target_exit": 2,
+      "teleport_seed": 998301289
+    },
+    {
+      "episode": 95,
+      "jump": 95397,
+      "start": 95389,
+      "goal": 95403,
+      "target_exit": 2,
+      "teleport_seed": 2084161531
+    },
+    {
+      "episode": 97,
+      "jump": 97727,
+      "start": 97719,
+      "goal": 97733,
+      "target_exit": 0,
+      "teleport_seed": 292246271
+    },
+    {
+      "episode": 88,
+      "jump": 88812,
+      "start": 88807,
+      "goal": 88825,
+      "target_exit": 2,
+      "teleport_seed": 947810461
+    },
+    {
+      "episode": 96,
+      "jump": 96148,
+      "start": 96144,
+      "goal": 96156,
+      "target_exit": 0,
+      "teleport_seed": 1190746439
+    },
+    {
+      "episode": 101,
+      "jump": 101582,
+      "start": 101573,
+      "goal": 101593,
+      "target_exit": 1,
+      "teleport_seed": 872555660
+    },
+    {
+      "episode": 85,
+      "jump": 85442,
+      "start": 85434,
+      "goal": 85451,
+      "target_exit": 2,
+      "teleport_seed": 62000454
+    },
+    {
+      "episode": 90,
+      "jump": 90123,
+      "start": 90119,
+      "goal": 90131,
+      "target_exit": 0,
+      "teleport_seed": 1265834434
+    },
+    {
+      "episode": 84,
+      "jump": 85016,
+      "start": 85007,
+      "goal": 85024,
+      "target_exit": 0,
+      "teleport_seed": 1642059376
+    },
+    {
+      "episode": 91,
+      "jump": 91862,
+      "start": 91858,
+      "goal": 91878,
+      "target_exit": 2,
+      "teleport_seed": 1485949113
+    },
+    {
+      "episode": 81,
+      "jump": 81747,
+      "start": 81739,
+      "goal": 81759,
+      "target_exit": 2,
+      "teleport_seed": 1393925184
+    },
+    {
+      "episode": 100,
+      "jump": 100140,
+      "start": 100136,
+      "goal": 100155,
+      "target_exit": 1,
+      "teleport_seed": 1938922516
+    },
+    {
+      "episode": 98,
+      "jump": 98511,
+      "start": 98506,
+      "goal": 98525,
+      "target_exit": 0,
+      "teleport_seed": 304288987
+    },
+    {
+      "episode": 93,
+      "jump": 93159,
+      "start": 93155,
+      "goal": 93174,
+      "target_exit": 2,
+      "teleport_seed": 1271360626
+    },
+    {
+      "episode": 99,
+      "jump": 99528,
+      "start": 99520,
+      "goal": 99536,
+      "target_exit": 2,
+      "teleport_seed": 1458645634
+    },
+    {
+      "episode": 91,
+      "jump": 92038,
+      "start": 92032,
+      "goal": 92045,
+      "target_exit": 2,
+      "teleport_seed": 1945551357
+    },
+    {
+      "episode": 91,
+      "jump": 91829,
+      "start": 91822,
+      "goal": 91839,
+      "target_exit": 1,
+      "teleport_seed": 2079836048
+    },
+    {
+      "episode": 91,
+      "jump": 91663,
+      "start": 91657,
+      "goal": 91675,
+      "target_exit": 2,
+      "teleport_seed": 892662493
+    },
+    {
+      "episode": 81,
+      "jump": 81584,
+      "start": 81580,
+      "goal": 81593,
+      "target_exit": 2,
+      "teleport_seed": 52233062
+    }
+  ],
+  "budget": 40,
+  "history": 3,
+  "goal_seed": 0,
+  "walk_step_bound": 0.35,
+  "exits": [
+    [
+      24.0,
+      0.0
+    ],
+    [
+      0.0,
+      20.0
+    ],
+    [
+      36.0,
+      20.0
+    ]
+  ],
+  "distinct_events": 36,
+  "distinct_episodes": 24,
+  "replay_verified": 50,
+  "exit_counts": [
+    14,
+    8,
+    28
+  ],
+  "paired_rng_initial_correct": 15
+}
