@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 # This script rewrites the archived results (paper/data, fmjepa/runs, fmjepa/logs) in place. Keep the archive intact:
-#   cp -r . ../flowjepa-rerun && cd ../flowjepa-rerun && RERUN_IN_COPY=1 bash experiments/evaluate.sh
+#   cp -r . ../LeFlowWorldModel-rerun && cd ../LeFlowWorldModel-rerun && RERUN_IN_COPY=1 bash experiments/evaluate.sh
 if [ -f ARCHIVED_RESULTS ] && [ -z "${RERUN_IN_COPY:-}" ]; then
   echo "refusing to overwrite the archived results; run in a copy (see the comment at the top of this script)"; exit 1
 fi

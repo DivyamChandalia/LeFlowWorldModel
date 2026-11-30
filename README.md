@@ -1,4 +1,4 @@
-# Flow-matching JEPA world models trained with SIGReg
+# LeFlowWorldModel: flow-matching JEPA world models trained with SIGReg
 
 Code and result data for the draft **"Training Self-Supervised Flow-Matching World Models with SIGReg: Collapse Modes, a Recipe, Branching, and Endpoint Optimism in Planning"** (draft PDF: [`paper/main.pdf`](paper/main.pdf), LaTeX sources in [`paper/`](paper/)).
 
@@ -65,7 +65,7 @@ comment above each value, and the end of `experiments/evaluate.sh`, name the sou
 the archived results above, and into `~/.stable_worldmodel/` (data caches, checkpoints) and `~/.ogbench/`. Work in a
 copy, with its own home directory, so neither the archive nor existing caches are touched:
 ```bash
-cp -r flowjepa-repro flowjepa-rerun && cd flowjepa-rerun
+cp -r LeFlowWorldModel LeFlowWorldModel-rerun && cd LeFlowWorldModel-rerun
 export HOME=$PWD/home && mkdir -p $HOME/.stable_worldmodel   # caches, checkpoints and OGBench data go here
 ```
 1. **Data**: as in [Data](#data) above.
@@ -93,3 +93,8 @@ export HOME=$PWD/home && mkdir -p $HOME/.stable_worldmodel   # caches, checkpoin
   fixed version; the 4k-step λ screen predates it.
 - Planning success has a large run-to-run spread (up to 14 points between planning seeds of one model), so compare
   models over the full set of planning and training seeds.
+
+## License
+
+MIT (see [`LICENSE`](LICENSE)). `jepa.py` and `module.py` come from the upstream LeWM repository under its own MIT
+licence (`LICENSE_upstream_LeWM_MIT.txt`).
