@@ -7,7 +7,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/../../.."
 LOG=v2/logs/$1
-OUT=v2/runs/teleport_drift
+OUT=${DRIFT_OUT:-v2/runs/teleport_drift}  # DRIFT_MODELS=corrected DRIFT_OUT=v2/runs/teleport_drift_ft: round 1's corrected models
 mkdir -p "$LOG" "$OUT"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader | tee "$LOG/gpu_info.txt"
 t0=$(date +%s)

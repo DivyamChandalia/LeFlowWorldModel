@@ -62,6 +62,13 @@ N_BANK, N_REF = (5000, 2000) if SMOKE else (100000, 20000)
 JUMP_RANGE = (2, 8) if SMOKE else (5, 15)
 MODELS = [("LeWM", "lewm:TA5_lewm_lam0.13", [None]), ("seq-flow", "TA5_seqflow_lam0.16", [2, 4]),
           ("DF seq-flow", "TA5_dfseqflow_lam0.16", [2, 4])]
+# DRIFT_MODELS=corrected: the same analysis and GIFs for round 1's corrected models (fmjepa/teleport_ft.py, variant A;
+# the user, 2026-12-08: "can we get new gifs with the finetuned models casue in the current gifs its going through the
+# walls"): same windows, seeds and GIF window; every output name gets the suffix _ft
+CORRECTED = os.environ.get("DRIFT_MODELS", "offline") == "corrected"
+SUFFIX = os.environ.get("DRIFT_SUFFIX", "_ft" if CORRECTED else "")  # DRIFT_SUFFIX: another output suffix
+if CORRECTED:
+    MODELS = [(a, s + "_ftdA", k) for a, s, k in MODELS]
 GIF = ("LeWM", "seq-flow K=4", "DF seq-flow K=4")
 COL = {"LeWM": "#2A78D6", "seq-flow": "#EB6834", "DF seq-flow": "#1BAF7A"}
 SEED = {"true": 21, "random": 22, "persistent": 23, "wall": 24}
@@ -206,7 +213,7 @@ def curves_fig(plt, res, sets, keys, titles, fig_dir, name, MUTED, copy_key=None
     fig.legend(h, lab_, loc="center left", bbox_to_anchor=(1.0, 0.5))
     fig.tight_layout()
     for ext in ("pdf", "png"):
-        fig.savefig(fig_dir / f"{name}.{ext}")
+        fig.savefig(fig_dir / f"{name}{SUFFIX}.{ext}")
     plt.close(fig)
 
 
@@ -240,7 +247,7 @@ def panel(a, maze, lab, Pg, tr, INK, plt):
     draw_maze(a, maze, plt)
     col = COL[lab.split(" K=")[0]]
     S = Pg.shape[0]
-    a.set_title(f"{TITLE[lab]}: {'deterministic' if S == 1 else f'{S} imagined samples'}", fontsize=9)
+    a.set_title(f"{TITLE[lab]}{', corrected' if CORRECTED else ''}: {'deterministic' if S == 1 else f'{S} imagined samples'}", fontsize=9)
     lt, = a.plot([], [], color=INK, lw=1.6, zorder=3)
     pt, = a.plot([], [], "o", color=INK, ms=6, zorder=4)
     trails = [a.plot([], [], color=col, lw=0.9, alpha=0.35, zorder=2)[0] for _ in range(S)]
@@ -285,9 +292,9 @@ def make_gifs(plt, maze, truth, last, gif, fig_dir, INK):
             txt.set_text(f"open loop, recorded actions: decision {t} / {T}")
             return []
         anim = FuncAnimation(fig, frame, frames=T + 1 + hold, blit=False)
-        anim.save(str(fig_dir / f"imagination_k4_{SLUG[lab]}.gif"), writer=PillowWriter(fps=10), dpi=100)
+        anim.save(str(fig_dir / f"imagination_k4_{SLUG[lab]}{SUFFIX}.gif"), writer=PillowWriter(fps=10), dpi=100)
         frame(T)
-        fig.savefig(fig_dir / f"imagination_k4_{SLUG[lab]}.png", dpi=150)
+        fig.savefig(fig_dir / f"imagination_k4_{SLUG[lab]}{SUFFIX}.png", dpi=150)
         plt.close(fig)
     fig, ax = plt.subplots(1, len(labs), figsize=(3.7 * len(labs), 3.5))
     for a, lab in zip(np.atleast_1d(ax), labs):
@@ -297,7 +304,7 @@ def make_gifs(plt, maze, truth, last, gif, fig_dir, INK):
                  "by each model's probe", fontsize=9)
     fig.tight_layout(rect=(0, 0.06, 1, 0.96))
     for ext in ("pdf", "png"):
-        fig.savefig(fig_dir / f"imagination_k4.{ext}")
+        fig.savefig(fig_dir / f"imagination_k4{SUFFIX}.{ext}")
     plt.close(fig)
 
 
@@ -325,7 +332,7 @@ def figures(res, fig_dir):
     fig.legend(h, lab_, loc="center left", bbox_to_anchor=(1.0, 0.5))
     fig.tight_layout()
     for ext in ("pdf", "png"):
-        fig.savefig(fig_dir / f"drift_true.{ext}")
+        fig.savefig(fig_dir / f"drift_true{SUFFIX}.{ext}")
     plt.close(fig)
     curves_fig(plt, res, [("true", "recorded actions")], ["in_wall", "leap_cum", "offman"],
                ["decoded position inside a wall", "rollouts with a spurious leap", "latent distance to data (x real)"],
@@ -345,7 +352,7 @@ def figures(res, fig_dir):
     a.legend(loc="upper left", fontsize=6.5)
     fig.tight_layout()
     for ext in ("pdf", "png"):
-        fig.savefig(fig_dir / f"drift_wallpush.{ext}")
+        fig.savefig(fig_dir / f"drift_wallpush{SUFFIX}.{ext}")
     plt.close(fig)
     return plt, INK, MUTED
 
@@ -516,8 +523,10 @@ def main():
             if name == "wall":
                 row[f"push pred h{T}"], row[f"push true h{T}"] = r["push_pred"][-1], r["push_true"][-1]
             rows_t.append(row)
-    ac.write_table(rows_t, tab_dir / "drift_summary",
-                   "Open-loop imagination of the decision-rate teleport world models (epoch 10) on VAL windows. ES = "
+    ac.write_table(rows_t, tab_dir / f"drift_summary{SUFFIX}",
+                   f"Open-loop imagination of the decision-rate teleport world models "
+                   f"({'after one round of real-data correction: ' + ', '.join(sp for _, sp, _ in MODELS) if CORRECTED else 'epoch 10'}"
+                   f") on VAL windows. ES = "
                    "energy score of the probe-decoded position (maze units; LeWM: plain error); in wall = decoded "
                    "position inside a wall cell; spurious leap = > 2 units in one decision without a true teleport "
                    "(cumulative share of rollouts); off-manifold = median distance of predicted latents to the nearest "

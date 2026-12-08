@@ -1,15 +1,18 @@
 # LeFlowWorldModel: flow-matching JEPA world models trained with SIGReg
 
 <p align="center">
-  <img src="paper/figs/v2/teleport/imagination_k4_lewm.gif" width="32%" alt="LeWM imagining the teleport maze">
-  <img src="paper/figs/v2/teleport/imagination_k4_seqflow_k4.gif" width="32%" alt="seq-flow (K=4) imagining the teleport maze">
-  <img src="paper/figs/v2/teleport/imagination_k4_dfseqflow_k4.gif" width="32%" alt="DF seq-flow (K=4) imagining the teleport maze">
+  <img src="paper/figs/v2/teleport/imagination_goal_lewm_ft.gif" width="32%" alt="LeWM imagining OGBench's task 1 in the teleport maze">
+  <img src="paper/figs/v2/teleport/imagination_goal_seqflow_k4_ft.gif" width="32%" alt="seq-flow (K=4) imagining OGBench's task 1 in the teleport maze">
+  <img src="paper/figs/v2/teleport/imagination_goal_dfseqflow_k4_ft.gif" width="32%" alt="DF seq-flow (K=4) imagining OGBench's task 1 in the teleport maze">
 </p>
 
-<p align="center"><em>Open-loop imagination in the OGBench teleport maze. LeWM, the flow-matching seq-flow and the
-diffusion-forcing (DF) seq-flow (K = 4 flow steps) get the same 3 history frames and the same 100 recorded actions; the
-agent's position is decoded from each model's latent by a probe. Black: the true path, which enters a teleporter and
-jumps to one of three exits. LeWM imagines one deterministic future; the flow models sample several (8 each).</em></p>
+<p align="center"><em>Open-loop imagination in the OGBench teleport maze, on OGBench's task 1 (goal: gold star), with
+each model after one round of real-data correction. OGBench's oracle drives to the goal through a teleporter (dashed
+circle). LeWM, the flow-matching seq-flow and the diffusion-forcing (DF) seq-flow (K = 4 flow steps) each get the same
+start frame and the oracle's 59 actions; the agent's position is decoded from each model's latent by a probe. Black:
+the true path, which this time lands on the exit next to the goal. LeWM imagines one deterministic future; the flow
+models sample 8, which split over the teleporter's three exits, one of them the sealed trap room. A dotted arc is a
+jump, and the ring marks where it lands. Before and after correction: <a href="paper/figs/v2/teleport/imagination_goal_compare.png">imagination_goal_compare.png</a>.</em></p>
 
 This repository replaces the deterministic predictor of [LeWorldModel](https://github.com/lucas-maes/le-wm) (LeWM) with
 a conditional flow-matching predictor (**seq-flow**), trained jointly with the encoder under the SIGReg regulariser,
@@ -100,6 +103,18 @@ trained from scratch in the corrected model
 ¹ LeWM's corrected model missed the gate's wall threshold (3.17 against < 3.0); its new policy was trained anyway, a
 recorded deviation.
 
+- In imagination, the corrected models walk through walls much less often. Pushing into a wall for 20
+  decisions (512 held-out cases, true displacement 1.50)
+  ([`drift_summary.md`](v2/paper_data/teleport/drift_summary.md) before,
+  [`drift_summary_ft.md`](v2/paper_data/teleport/drift_summary_ft.md) after):
+
+  | model | predicted displacement | imagined position inside a wall | spurious jump (> 2 units) |
+  |---|---|---|---|
+  | LeWM | 5.27 → 3.16 | 0.20 → 0.06 | 0.46 → 0.04 |
+  | seq-flow (K = 4) | 4.97 → 2.88 | 0.32 → 0.11 | 0.33 → 0.04 |
+  | DF seq-flow (K = 4) | 5.48 → 2.59 | 0.22 → 0.06 | 0.23 → 0.01 |
+
+  The walls are not fully fixed: the predicted displacement is still about twice the true one.
 - Only the flow models' policies learned to avoid the teleporters; LeWM's model still has no trap outcome.
 - seq-flow's corrected policy peaks early (0.475 after 3,750 updates), then falls to 0.200 by 15,000. It walks into
   walls that its corrected model still lets it pass in imagination.
@@ -177,6 +192,7 @@ ran on CPU only. Each script runs a smoke check at tiny sizes before the full ru
 | route choice | `route.sh`, `route_figs.sh` | `route_*` tables and figures |
 | correction, DF | `ft_df2.sh`, then `ft_df_checks_cpu.sh` | corrected DF model, its new policy and its checks |
 | correction, seq-flow and LeWM | `ft_both.sh`, `ft_lewm_ac.sh`, then `ft_checks_cpu.sh` | the same for the other two models |
+| GIFs, drift after correction | `gifs.sh` | `imagination_goal_*` GIFs (before / after), `drift_*_ft` |
 
 `ft_df.sh` is the first correction round without the anchor, which failed its gate. `dynamics.sh`, `bias.sh`,
 `reeval.sh`, `final.sh` and `final_lam016.sh` are the analyses and runs on the original per-step OGBench data, kept in

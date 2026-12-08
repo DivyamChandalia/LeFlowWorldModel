@@ -604,3 +604,24 @@ per 100 gradient steps as Dreamer v1, 150 episodes in all, the same real-data bu
 the offline data is the prefill at a fixed 85 % of each model batch; no anchor to WM0 (the user: "not required mostly it's learning on policy it shouldn't drift to far"); constant learning rate. robin failed in its smoke check (HDF5 SWMR handle conflict, fixed); rerun as `nami`.
 Comparison: the online policy vs pi1 (same 150 episodes, one big batch) and pi0. "Works" = online mean of the 4 checks
 > pi1's.
+
+### Imagination GIFs with the goal, and walls after correction (job `brook-2`, 2080 Ti, float32, done 2026-12-08)
+
+`fmjepa/teleport_gif.py` (clip rule in its docstring): OGBench task 1, seed 101000, the teleport-taking oracle's 59
+actions, open loop from the start frame; goal drawn. In this clip neither the offline nor the corrected models cross
+walls noticeably (imagined positions inside a wall ≤ 0.017); the long lines are teleport jumps to the three exits. The
+old 100-decision VAL clip (`imagination_k4*`) did show wall crossings: samples that landed on another exit keep
+following actions meant for the true path. Re-rendered with the corrected models (`imagination_k4*_ft`), seq-flow's
+samples either follow the true path or stay in the sealed room. Wall push (before: job `ohara`, `drift_summary`;
+after: this job, `drift_summary_ft`; brook-2 ran on a 2080 Ti in float32, and a float32 rerun of the offline models
+differed from ohara by at most 0.04 on these columns):
+
+| model | push at 20 decisions (true 1.50) | inside a wall at 20 | spurious leap by 20 |
+|---|---|---|---|
+| LeWM | 5.27 → 3.16 | 0.20 → 0.06 | 0.46 → 0.04 |
+| seq-flow K=4 | 4.97 → 2.88 | 0.32 → 0.11 | 0.33 → 0.04 |
+| DF seq-flow K=4 | 5.48 → 2.59 | 0.22 → 0.06 | 0.23 → 0.01 |
+
+The README now leads with `imagination_goal_*_ft.gif`.
+
+Redrawn (job `kozuki`, CPU, from `v2/runs/teleport_gif/clip.json`): a jump (> 2 units in one decision) now breaks the path and shows as a dotted arc to a ring where it lands, so teleports no longer read as straight lines through walls. LeWM's path is then visibly a chain of imagined leaps (left teleporter -> middle teleporter -> top room), landing on no exit.
