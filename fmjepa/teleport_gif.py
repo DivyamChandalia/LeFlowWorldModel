@@ -2,19 +2,23 @@
 user, 2026-12-08: "can we get new gifs with the finetuned models casue in the current gifs its going through the walls"
 and "also show the goal in the gif"). Rules fixed here, before any model runs:
 
-clip    OGBench's evaluation tasks whose oracle route takes a teleporter, in the order 1, 3, 4, 5, each with its
+clip    for each of OGBench's evaluation tasks whose oracle route takes a teleporter, in the order 1, 3, 4, 5, its
         final-check seeds (teleport_ac.seeds(task, 100, SEED_FINAL)) in order: the first episode of OGBench's oracle
         that takes teleporters (teleport_env's expert_naive: unit vector to the BFS subgoal, no noise, each action held
         5 env steps), reset exactly as the real-maze episodes, with exactly one teleport, landing at an exit other than
-        the sealed (1,7), that reaches the goal within T_MAX = 100 decisions.
+        the sealed (1,7), that reaches the goal within T_MAX = 100 decisions. The first N_CLIPS = 3 tasks with such an
+        episode are shown, in that order (the user, 2026-12-08: "have it be three tasks so first this current task then
+        the next task then the next task and then it loops back"); task 1's clip is the single clip of job brook-2.
 models  offline (LeWM TA5_lewm_lam0.13, seq-flow / DF seq-flow TA5_*_lam0.16) and corrected (the same + _ftdA, round 1
         of fmjepa/teleport_ft.py). Each gets the episode's start frame (rendered as the episodes, repeated over the 3
         history slots with zero history actions, as the actor-critic's imagined runs) and the oracle's recorded
         actions, open loop. Flows: M = 8 samples at K = 4 Euler steps; LeWM: its single prediction. Positions decoded
         by each model's RBF probe (as teleport_drift.py).
-outputs paper/figs/v2/teleport/imagination_goal_{lewm,seqflow_k4,dfseqflow_k4}{,_ft}.{gif,png} (one per model, same
-        clip and frames, for the README), imagination_goal{,_ft}.{pdf,png} (three panels), imagination_goal_compare.
-        {pdf,png} (offline above, corrected below), OUT/clip.json (task, seed, actions, true path, every model's decoded
+outputs paper/figs/v2/teleport/imagination_goal{,_ft}.gif (offline / corrected: the three models side by side with
+        one legend, the clips one after another, then it loops; the user: "the entire thing can be one gif with 1
+        legend"; the corrected one is the README's), imagination_goal{,_ft}.{pdf,png} (tasks x models, last frames),
+        imagination_goal_compare_task<t>.{pdf,png} (offline above, corrected below; the first clip's also as
+        imagination_goal_compare), OUT/clip.json (per clip: task, seed, actions, true path, every model's decoded
         samples, share of imagined positions inside a wall, closest approach to the goal).
 SMOKE=1: smaller probe, 2 samples, outputs under OUT.
 usage: teleport_gif.py OUT [--figs-only]   (--figs-only: redraw from OUT/clip.json, CPU)"""
@@ -52,13 +56,17 @@ SET_NAME = {"": "offline", "_ft": "after one round of real-data correction"}
 GOAL_COL = "#F2B705"
 
 
-def find_clip():
+N_CLIPS = 3
+
+
+def find_clips():
     import gymnasium
     import ogbench.locomaze  # noqa: F401  (registers pointmaze-teleport-v0)
     env = gymnasium.make("pointmaze-teleport-v0", max_episode_steps=te.MAX_STEPS)
     u = env.unwrapped
-    tried = 0
+    clips = []
     for task in TASKS:
+        tried = 0
         for seed in ac.seeds(task, N_SEEDS, ac.SEED_FINAL):
             tried += 1
             np.random.seed(seed)  # as teleport_env._worker: OGBench draws the start noise and the exit from it
@@ -84,9 +92,12 @@ def find_clip():
                 if done:
                     break
             if ok and len(exits) == 1 and exits[0] != 0:
-                return {"task": task, "seed": int(seed), "start": start, "goal": goal, "acts": np.array(acts),
-                        "truth": np.array(P), "exit": exits[0], "maze": np.asarray(maze), "tried": tried}
-    raise SystemExit(f"no episode passes the clip rule in {tried} tried")
+                clips.append({"task": task, "seed": int(seed), "start": start, "goal": goal, "acts": np.array(acts),
+                              "truth": np.array(P), "exit": exits[0], "maze": np.asarray(maze), "tried": tried})
+                break
+        if len(clips) == N_CLIPS:
+            return clips
+    raise SystemExit(f"only {len(clips)} tasks have an episode that passes the clip rule")
 
 
 @torch.no_grad()
@@ -167,69 +178,104 @@ def panel(a, maze, title, col, Pg, tr, goal, INK, plt):
     return update
 
 
-def legend(fig, INK, ncol):
+def legend(fig, INK, ncol, fs=6.5):
     from matplotlib.lines import Line2D
-    fig.legend([Line2D([], [], color=INK, marker="o", ms=4), Line2D([], [], color="#888", marker="o", ls="", ms=4),
-                Line2D([], [], color="#888", ls=(0, (1, 1.6)), marker="o", ms=5, mfc="none", markevery=[-1]),
-                Line2D([], [], color=GOAL_COL, marker="*", ls="", ms=9, mec=INK, mew=0.5),
+    fig.legend([Line2D([], [], color=INK, marker="o", ms=3), Line2D([], [], color="#888", marker="o", ls="", ms=3),
+                Line2D([], [], color="#888", ls=(0, (1, 1.6)), marker="o", ms=4, mfc="none", markevery=[-1]),
+                Line2D([], [], color=GOAL_COL, marker="*", ls="", ms=7, mec=INK, mew=0.5),
                 Line2D([], [], color="#8A5CC7", ls="--"), Line2D([], [], color="#C0392B", marker="o", ls="", alpha=0.4)],
                ["true path", "imagined (probe-decoded)", "jump, lands at the ring", "goal", "teleporter",
-                "sealed trap exit"], loc="lower center", ncol=ncol, fontsize=7, bbox_to_anchor=(0.5, 0.0),
-               handlelength=1.8, columnspacing=0.8)
+                "sealed trap exit"], loc="lower center", ncol=ncol, fontsize=fs, bbox_to_anchor=(0.5, 0.005),
+               handlelength=1.5, columnspacing=1.0, handletextpad=0.5)
 
 
 def title(lab, suf, S):
     return f"{td.TITLE[lab]}{', corrected' if suf else ''}: {'deterministic' if S == 1 else f'{S} imagined samples'}"
 
 
-def figures(clip, samples, fig_dir):
-    from matplotlib.animation import FuncAnimation, PillowWriter
-    plt, INK, _ = td.style()
-    maze, goal = clip["maze"], clip["goal"]
-    tr = np.concatenate([clip["start"][None], clip["truth"]], 0)
-    T = len(clip["truth"])
-    hold = 15
-    cap = f"task {clip['task']}: OGBench oracle's actions, open loop"
-    for suf, models in SETS.items():
-        for lab, _ in models:
-            Pg = samples[suf][lab]
-            fig, a = plt.subplots(figsize=(3.9, 3.7))
-            update = panel(a, maze, title(lab, suf, len(Pg)), td.COL[lab.split(" K=")[0]], Pg, tr, goal, INK, plt)
-            txt = a.text(0.5, -0.04, "", transform=a.transAxes, ha="center", va="top", fontsize=8, color=INK)
-            legend(fig, INK, 3)
-            fig.tight_layout(rect=(0, 0.12, 1, 1))
+def col_of(lab):
+    return td.COL[lab.split(" K=")[0]]
 
-            def frame(f, update=update, txt=txt):
-                t = min(f, T)
-                update(t)
-                txt.set_text(f"{cap}: decision {t} / {T}")
-                return []
-            anim = FuncAnimation(fig, frame, frames=T + 1 + hold, blit=False)
-            anim.save(str(fig_dir / f"imagination_goal_{td.SLUG[lab]}{suf}.gif"), writer=PillowWriter(fps=10), dpi=100)
-            frame(T)
-            fig.savefig(fig_dir / f"imagination_goal_{td.SLUG[lab]}{suf}.png", dpi=150)
-            plt.close(fig)
-        fig, ax = plt.subplots(1, len(models), figsize=(3.7 * len(models), 3.6))
+
+def trpath(c):
+    return np.concatenate([c["start"][None], c["truth"]], 0)
+
+
+def make_gif(clips, suf, models, path, INK, plt):
+    """the three models side by side, one legend below, the clips one after another; the GIF loops. Laid out once on
+    the first clip (frames are saved at the figure size, so everything must sit inside it); each clip switch rebuilds
+    the panels in place"""
+    from matplotlib.animation import FuncAnimation, PillowWriter
+    hold, n = 15, len(clips)
+    fig, ax = plt.subplots(1, len(models), figsize=(3.4 * len(models), 3.55))
+    st = {"ci": None, "ups": None}
+
+    def show(ci):
+        c = clips[ci]
+        st["ups"] = []
         for a, (lab, _) in zip(ax, models):
-            Pg = samples[suf][lab]
-            panel(a, maze, title(lab, suf, len(Pg)), td.COL[lab.split(" K=")[0]], Pg, tr, goal, INK, plt)(T)
-        legend(fig, INK, 5)
-        fig.suptitle(f"{cap}, the same start frame for every model ({SET_NAME[suf]})", fontsize=9)
-        fig.tight_layout(rect=(0, 0.07, 1, 0.95))
+            a.cla()
+            Pg = c["samples"][suf][lab]
+            st["ups"].append(panel(a, c["maze"], title(lab, suf, len(Pg)), col_of(lab), Pg, trpath(c), c["goal"], INK,
+                                   plt))
+        st["ci"] = ci
+    show(0)
+    legend(fig, INK, 6)
+    fig.tight_layout(rect=(0, 0.11, 1, 1), w_pad=0.6)
+    txt = fig.text(0.5, min(a.get_position().y0 for a in ax) - 0.012, "", ha="center", va="top", fontsize=8, color=INK)
+    seq = [(ci, min(f, len(c["truth"]))) for ci, c in enumerate(clips) for f in range(len(c["truth"]) + 1 + hold)]
+
+    def frame(k):
+        ci, t = seq[k]
+        if st["ci"] != ci:
+            show(ci)
+        for up in st["ups"]:
+            up(t)
+        c = clips[ci]
+        txt.set_text(f"task {c['task']} ({ci + 1}/{n}): OGBench oracle's actions, open loop, the same start frame for "
+                     f"every model: decision {t} / {len(c['truth'])}")
+        return []
+    FuncAnimation(fig, frame, frames=len(seq), blit=False).save(str(path), writer=PillowWriter(fps=10), dpi=100)
+    plt.close(fig)
+
+
+def figures(clips, fig_dir):
+    """clips: [{task, start, goal, truth, maze, samples: {suffix: {label: (S, T, 2)}}}]"""
+    plt, INK, _ = td.style()
+    n = len(clips)
+    for suf, models in SETS.items():
+        make_gif(clips, suf, models, fig_dir / f"imagination_goal{suf}.gif", INK, plt)
+        # still: tasks x models, last frames
+        fig, ax = plt.subplots(n, len(models), figsize=(3.4 * len(models), 3.2 * n), squeeze=False)
+        for r, c in enumerate(clips):
+            for k, (lab, _) in enumerate(models):
+                Pg = c["samples"][suf][lab]
+                panel(ax[r, k], c["maze"], f"task {c['task']}: {td.TITLE[lab]}", col_of(lab), Pg, trpath(c), c["goal"],
+                      INK, plt)(len(c["truth"]))
+        legend(fig, INK, 6)
+        fig.suptitle(f"OGBench oracle's actions, open loop, the same start frame for every model ({SET_NAME[suf]}); "
+                     f"LeWM deterministic, flows {M} imagined samples", fontsize=9)
+        fig.tight_layout(rect=(0, 0.03, 1, 0.97))
         for ext in ("pdf", "png"):
             fig.savefig(fig_dir / f"imagination_goal{suf}.{ext}")
         plt.close(fig)
-    fig, ax = plt.subplots(2, 3, figsize=(11.1, 7.0))
-    for r, (suf, models) in enumerate(SETS.items()):
-        for c, (lab, _) in enumerate(models):
-            Pg = samples[suf][lab]
-            panel(ax[r, c], maze, title(lab, suf, len(Pg)), td.COL[lab.split(" K=")[0]], Pg, tr, goal, INK, plt)(T)
-    legend(fig, INK, 5)
-    fig.suptitle(f"{cap}: offline models (top) and after one round of real-data correction (bottom)", fontsize=9)
-    fig.tight_layout(rect=(0, 0.04, 1, 0.96))
-    for ext in ("pdf", "png"):
-        fig.savefig(fig_dir / f"imagination_goal_compare.{ext}")
-    plt.close(fig)
+    # offline above, corrected below, one figure per task (the first also as imagination_goal_compare)
+    for i, c in enumerate(clips):
+        fig, ax = plt.subplots(2, 3, figsize=(10.2, 6.8))
+        for r, (suf, models) in enumerate(SETS.items()):
+            for k, (lab, _) in enumerate(models):
+                Pg = c["samples"][suf][lab]
+                panel(ax[r, k], c["maze"], title(lab, suf, len(Pg)), col_of(lab), Pg, trpath(c), c["goal"], INK,
+                      plt)(len(c["truth"]))
+        legend(fig, INK, 6)
+        fig.suptitle(f"task {c['task']}: OGBench oracle's actions, open loop: offline models (top) and after one round of "
+                     "real-data correction (bottom)", fontsize=9)
+        fig.tight_layout(rect=(0, 0.04, 1, 0.96))
+        for ext in ("pdf", "png"):
+            fig.savefig(fig_dir / f"imagination_goal_compare_task{c['task']}.{ext}")
+            if i == 0:
+                fig.savefig(fig_dir / f"imagination_goal_compare.{ext}")
+        plt.close(fig)
 
 
 def main():
@@ -238,23 +284,25 @@ def main():
     fig_dir = out / "figs" if SMOKE else REPO / "paper/figs/v2/teleport"
     fig_dir.mkdir(parents=True, exist_ok=True)
     if "--figs-only" in sys.argv:  # redraw every GIF / still from OUT/clip.json (no models, no GPU)
-        c = json.loads((out / "clip.json").read_text())
-        clip = {"task": c["task"], "start": np.array(c["start"]), "goal": np.array(c["goal"]),
-                "truth": np.array(c["truth"]), "maze": np.asarray(td.make_env().maze_map)}
-        figures(clip, {s_: {lab: np.array(P) for lab, P in d.items()} for s_, d in c["samples"].items()}, fig_dir)
+        maze = np.asarray(td.make_env().maze_map)
+        clips = [{"task": c["task"], "start": np.array(c["start"]), "goal": np.array(c["goal"]),
+                  "truth": np.array(c["truth"]), "maze": maze,
+                  "samples": {s_: {lab: np.array(P) for lab, P in d.items()} for s_, d in c["samples"].items()}}
+                 for c in json.loads((out / "clip.json").read_text())["clips"]]
+        figures(clips, fig_dir)
         print(f"figures redrawn from {out / 'clip.json'} -> {sorted(p.name for p in fig_dir.glob('imagination_goal*'))}",
               flush=True)
         return
     t0 = time.time()
     torch.manual_seed(0)
-    clip = find_clip()
-    frames, sxy, gxy, _ = te.render_starts([(clip["task"], clip["seed"])])
-    assert np.allclose(sxy[0], clip["start"], atol=1e-5) and np.allclose(gxy[0], clip["goal"], atol=1e-5), \
-        (sxy[0], clip["start"], gxy[0], clip["goal"])
-    T = len(clip["truth"])
-    print(f"clip: task {clip['task']} seed {clip['seed']} ({clip['tried']} episodes tried), {T} decisions, exit "
-          f"{clip['exit']}, start {clip['start'].round(2)} goal {clip['goal'].round(2)} | {time.time() - t0:.0f}s",
-          flush=True)
+    clips = find_clips()
+    frames, sxy, gxy, _ = te.render_starts([(c["task"], c["seed"]) for c in clips])
+    for i, c in enumerate(clips):
+        assert np.allclose(sxy[i], c["start"], atol=1e-5) and np.allclose(gxy[i], c["goal"], atol=1e-5), \
+            (c["task"], sxy[i], c["start"], gxy[i], c["goal"])
+        print(f"clip {i + 1}: task {c['task']} seed {c['seed']} ({c['tried']} episodes tried), {len(c['truth'])} "
+              f"decisions, exit {c['exit']}, start {c['start'].round(2)} goal {c['goal'].round(2)}", flush=True)
+        c["samples"], c["stats"] = {suf: {} for suf in SETS}, {suf: {} for suf in SETS}
     data = LeWMTeleport(H, workers=0)
     tr_px = data._h5()["pixels"]
     with h5py.File(data.ds.h5_path, "r") as f:
@@ -263,12 +311,8 @@ def main():
     Yfit = torch.from_numpy(tr_xy[fit_rows]).to(DEV)
     mu, sd = data.act_mean.numpy()[0], data.act_std.numpy()[0]
     a_zero = (np.zeros(10) - mu) / sd
-    A = np.concatenate([np.repeat(a_zero[None], H - 1, 0),
-                        (np.tile(np.clip(clip["acts"], -1, 1), (1, te.REPEAT)) - mu) / sd], 0)[None]
     fr = torch.from_numpy(frames).to(DEV).permute(0, 3, 1, 2)
-    samples, stats = {}, {}
     for suf, models in SETS.items():
-        samples[suf], stats[suf] = {}, {}
         for lab, spec in models:
             t1 = time.time()
             wm = ac.load_wm(spec, data)
@@ -278,24 +322,30 @@ def main():
             probe = ac.FastProbe(krr)
             with torch.no_grad(), torch.autocast(**AMP):
                 z0 = wm.encode(to_img(fr, DEV, size=112)).float()
-            P = rollout(wm, probe, z0[:, None].repeat(1, H, 1), A, 1 if lab == "LeWM" else M, T)
-            samples[suf][lab] = P
-            dg = np.linalg.norm(P - clip["goal"], axis=-1)
-            stats[suf][lab] = {"spec": spec, "samples": len(P), "in_wall": float(td.in_wall(P, clip["maze"]).mean()),
-                               "closest_to_goal": float(dg.min(1).mean()), "reaches_goal": float((dg.min(1) <= ac.GOAL_R).mean()),
-                               "final_error": float(np.linalg.norm(P[:, -1] - clip["truth"][-1], axis=-1).mean())}
-            print(f"[{lab}{suf}] {spec}: in wall {stats[suf][lab]['in_wall']:.3f} | reaches goal "
-                  f"{stats[suf][lab]['reaches_goal']:.2f} | final error {stats[suf][lab]['final_error']:.2f} | "
-                  f"{time.time() - t1:.0f}s", flush=True)
+            for i, c in enumerate(clips):
+                A = np.concatenate([np.repeat(a_zero[None], H - 1, 0),
+                                    (np.tile(np.clip(c["acts"], -1, 1), (1, te.REPEAT)) - mu) / sd], 0)[None]
+                P = rollout(wm, probe, z0[i:i + 1, None].repeat(1, H, 1), A, 1 if lab == "LeWM" else M, len(c["truth"]))
+                c["samples"][suf][lab] = P
+                dg = np.linalg.norm(P - c["goal"], axis=-1)
+                c["stats"][suf][lab] = {"spec": spec, "samples": len(P), "in_wall": float(td.in_wall(P, c["maze"]).mean()),
+                                        "closest_to_goal": float(dg.min(1).mean()),
+                                        "reaches_goal": float((dg.min(1) <= ac.GOAL_R).mean()),
+                                        "final_error": float(np.linalg.norm(P[:, -1] - c["truth"][-1], axis=-1).mean())}
+                r = c["stats"][suf][lab]
+                print(f"[{lab}{suf}] task {c['task']}: in wall {r['in_wall']:.3f} | reaches goal {r['reaches_goal']:.2f} | "
+                      f"final error {r['final_error']:.2f}", flush=True)
+            print(f"[{lab}{suf}] {spec} | {time.time() - t1:.0f}s", flush=True)
             del wm
             torch.cuda.empty_cache()
-    true_in_wall = float(td.in_wall(clip["truth"], clip["maze"]).mean())
     (out / "clip.json").write_text(json.dumps({
-        "rule": __doc__.split("clip    ")[1].split("models  ")[0].strip(), "task": clip["task"], "seed": clip["seed"],
-        "exit": clip["exit"], "start": clip["start"].tolist(), "goal": clip["goal"].tolist(),
-        "actions": clip["acts"].tolist(), "truth": clip["truth"].tolist(), "true_in_wall": true_in_wall, "K": K, "M": M,
-        "stats": stats, "samples": {s: {lab: P.tolist() for lab, P in d.items()} for s, d in samples.items()}}, indent=1))
-    figures(clip, samples, fig_dir)
+        "rule": __doc__.split("clip    ")[1].split("models  ")[0].strip(), "K": K, "M": M,
+        "clips": [{"task": c["task"], "seed": c["seed"], "exit": c["exit"], "start": c["start"].tolist(),
+                   "goal": c["goal"].tolist(), "actions": c["acts"].tolist(), "truth": c["truth"].tolist(),
+                   "true_in_wall": float(td.in_wall(c["truth"], c["maze"]).mean()), "stats": c["stats"],
+                   "samples": {s_: {lab: P.tolist() for lab, P in d.items()} for s_, d in c["samples"].items()}}
+                  for c in clips]}, indent=1))
+    figures(clips, fig_dir)
     print(f"done in {time.time() - t0:.0f}s: {sorted(p.name for p in fig_dir.glob('imagination_goal*'))}", flush=True)
 
 

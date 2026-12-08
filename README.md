@@ -1,18 +1,19 @@
 # LeFlowWorldModel: flow-matching JEPA world models trained with SIGReg
 
 <p align="center">
-  <img src="paper/figs/v2/teleport/imagination_goal_lewm_ft.gif" width="32%" alt="LeWM imagining OGBench's task 1 in the teleport maze">
-  <img src="paper/figs/v2/teleport/imagination_goal_seqflow_k4_ft.gif" width="32%" alt="seq-flow (K=4) imagining OGBench's task 1 in the teleport maze">
-  <img src="paper/figs/v2/teleport/imagination_goal_dfseqflow_k4_ft.gif" width="32%" alt="DF seq-flow (K=4) imagining OGBench's task 1 in the teleport maze">
+  <img src="paper/figs/v2/teleport/imagination_goal_ft.gif" width="100%" alt="LeWM, seq-flow and DF seq-flow imagining OGBench's tasks 1, 3 and 4 in the teleport maze">
 </p>
 
-<p align="center"><em>Open-loop imagination in the OGBench teleport maze, on OGBench's task 1 (goal: gold star), with
-each model after one round of real-data correction. OGBench's oracle drives to the goal through a teleporter (dashed
-circle). LeWM, the flow-matching seq-flow and the diffusion-forcing (DF) seq-flow (K = 4 flow steps) each get the same
-start frame and the oracle's 59 actions; the agent's position is decoded from each model's latent by a probe. Black:
-the true path, which this time lands on the exit next to the goal. LeWM imagines one deterministic future; the flow
-models sample 8, which split over the teleporter's three exits, one of them the sealed trap room. A dotted arc is a
-jump, and the ring marks where it lands. Before and after correction: <a href="paper/figs/v2/teleport/imagination_goal_compare.png">imagination_goal_compare.png</a>.</em></p>
+<p align="center"><em>Open-loop imagination in the OGBench teleport maze, on OGBench's tasks 1, 3 and 4 in turn (goal:
+gold star), with each model after one round of real-data correction. OGBench's oracle drives to the goal through a
+teleporter (dashed circle). LeWM, the flow-matching seq-flow and the diffusion-forcing (DF) seq-flow (K = 4 flow steps)
+each get the same start frame and the oracle's actions; the agent's position is decoded from each model's latent by a
+probe. Black: the true path, which in these episodes lands on the exit next to the goal. LeWM imagines one
+deterministic future; the flow models sample 8, which split over the teleporter's three exits, one of them the sealed
+trap room. A dotted arc is a jump, and the ring marks where it lands. Before and after correction, per task:
+<a href="paper/figs/v2/teleport/imagination_goal_compare_task1.png">task 1</a>,
+<a href="paper/figs/v2/teleport/imagination_goal_compare_task3.png">task 3</a>,
+<a href="paper/figs/v2/teleport/imagination_goal_compare_task4.png">task 4</a>.</em></p>
 
 This repository replaces the deterministic predictor of [LeWorldModel](https://github.com/lucas-maes/le-wm) (LeWM) with
 a conditional flow-matching predictor (**seq-flow**), trained jointly with the encoder under the SIGReg regulariser,
@@ -192,7 +193,7 @@ ran on CPU only. Each script runs a smoke check at tiny sizes before the full ru
 | route choice | `route.sh`, `route_figs.sh` | `route_*` tables and figures |
 | correction, DF | `ft_df2.sh`, then `ft_df_checks_cpu.sh` | corrected DF model, its new policy and its checks |
 | correction, seq-flow and LeWM | `ft_both.sh`, `ft_lewm_ac.sh`, then `ft_checks_cpu.sh` | the same for the other two models |
-| GIFs, drift after correction | `gifs.sh` | `imagination_goal_*` GIFs (before / after), `drift_*_ft` |
+| GIFs, drift after correction | `gifs.sh` | `imagination_goal{,_ft}.gif` (before / after) and stills, `drift_*_ft` |
 
 `ft_df.sh` is the first correction round without the anchor, which failed its gate. `dynamics.sh`, `bias.sh`,
 `reeval.sh`, `final.sh` and `final_lam016.sh` are the analyses and runs on the original per-step OGBench data, kept in

@@ -4,6 +4,7 @@
 # "also show the goal in the gif"), and the drift / wall analysis of the corrected models (fmjepa/teleport_drift.py
 # with DRIFT_MODELS=corrected: same windows and seeds as job ohara, outputs *_ft).
 # ONE GPU job: smoke checks of both at tiny sizes first (stop on failure), then both in full.
+# GIF_ONLY=1: the GIFs only (no drift analysis). GIF_OUT: output folder of the GIF data (default v2/runs/teleport_gif).
 # usage: bash experiments/v2/teleport/gifs.sh LOGNAME
 set -uo pipefail
 cd "$(dirname "$0")/../../.."
@@ -24,10 +25,15 @@ export FMJEPA_FS=1 FMJEPA_TELEPORT_DATA=pointmaze_teleport_ar5_train OMP_NUM_THR
 S1=v2/tmp/gif_smoke_$1
 S2=v2/tmp/drift_ft_smoke_$1
 rm -rf "$S1" "$S2"
+GIF_OUT=${GIF_OUT:-v2/runs/teleport_gif}
+drift_smoke() {
+  [ "${GIF_ONLY:-0}" = 1 ] && return 0
+  env SMOKE=1 DRIFT_MODELS=corrected python -u fmjepa/teleport_drift.py "$S2" > "$LOG/smoke_drift.log" 2>&1 \
+    && ls "$S2"/figs/imagination_k4_*_ft.gif "$S2"/tables/drift_summary_ft.md > /dev/null 2>&1
+}
 if env SMOKE=1 python -u fmjepa/teleport_gif_run.py "$S1" > "$LOG/smoke_gif.log" 2>&1 \
-   && ls "$S1"/figs/imagination_goal_*_ft.gif "$S1"/figs/imagination_goal_compare.png > /dev/null 2>&1 \
-   && env SMOKE=1 DRIFT_MODELS=corrected python -u fmjepa/teleport_drift.py "$S2" > "$LOG/smoke_drift.log" 2>&1 \
-   && ls "$S2"/figs/imagination_k4_*_ft.gif "$S2"/tables/drift_summary_ft.md > /dev/null 2>&1; then
+   && ls "$S1"/figs/imagination_goal_ft.gif "$S1"/figs/imagination_goal_compare.png > /dev/null 2>&1 \
+   && drift_smoke; then
   grep -h "clip:\|^\[" "$LOG/smoke_gif.log"
   echo "smoke checks passed in $(( ($(date +%s) - t0) / 60 )) min"
   rm -rf "$S1" "$S2"
@@ -37,11 +43,14 @@ else
   cleanup
   exit 1
 fi
-python -u fmjepa/teleport_gif_run.py v2/runs/teleport_gif > "$LOG/gif.log" 2>&1
+python -u fmjepa/teleport_gif_run.py "$GIF_OUT" > "$LOG/gif.log" 2>&1
 g=$?
-grep -h "clip:\|^\[\|done in" "$LOG/gif.log"
-DRIFT_MODELS=corrected python -u fmjepa/teleport_drift.py v2/runs/teleport_drift_ft > "$LOG/drift_ft.log" 2>&1
-d=$?
+grep -h "clip\|^\[\|done in" "$LOG/gif.log"
+d=0
+if [ "${GIF_ONLY:-0}" != 1 ]; then
+  DRIFT_MODELS=corrected python -u fmjepa/teleport_drift.py v2/runs/teleport_drift_ft > "$LOG/drift_ft.log" 2>&1
+  d=$?
+fi
 grep -v "Warning\|warn(\|INFO" "$LOG/drift_ft.log" | grep "simulator\|sets:\|\] \|done in" | head -40
 for f in drift_summary drift_summary_ft; do echo "== $f"; grep "wall\|^| model" v2/paper_data/teleport/$f.md | head -12; done
 cleanup

@@ -625,3 +625,10 @@ differed from ohara by at most 0.04 on these columns):
 The README now leads with `imagination_goal_*_ft.gif`.
 
 Redrawn (job `kozuki`, CPU, from `v2/runs/teleport_gif/clip.json`): a jump (> 2 units in one decision) now breaks the path and shows as a dotted arc to a ring where it lands, so teleports no longer read as straight lines through walls. LeWM's path is then visibly a chain of imagined leaps (left teleporter -> middle teleporter -> top room), landing on no exit.
+
+Three tasks in one GIF (job `hiyori`, redraw `momonosuke`): the same clip rule per task gives task 1 (seed 101000, 59
+decisions; unchanged), task 3 (seed 103000, 8) and task 4 (seed 104001, 11), the true exit next to the goal in each.
+`imagination_goal{,_ft}.gif` shows the three models side by side with one legend inside the frame, the tasks in turn,
+looping (the README's is `_ft`). Corrected models, samples reaching the goal on tasks 1 / 3 / 4: seq-flow 0.62 / 0.12 /
+0.50, DF 0.00 / 0.12 / 0.25, LeWM 0 / 0 / 0; flows never inside a wall, LeWM 0.02 / 0.25 / 0.18 of its positions.
+Before / after stills per task: `imagination_goal_compare_task{1,3,4}`.
