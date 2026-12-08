@@ -1,0 +1,14 @@
+diff --git a/train.py b/train.py
+index 84794e9..116c8e9 100644
+--- a/train.py
++++ b/train.py
+@@ -112,6 +112,9 @@ def run(cfg):
+     if cfg.wandb.enabled:
+         logger = WandbLogger(**cfg.wandb.config)
+         logger.log_hyperparams(OmegaConf.to_container(cfg))
++    else:  # LeFlowWorldModel patch (logging only): keep train/val loss curves on disk when wandb is off
++        from lightning.pytorch.loggers import CSVLogger
++        logger = CSVLogger(save_dir=str(cfg.trainer.get("default_root_dir") or run_dir), name="csv_logs")
+ 
+     run_dir.mkdir(parents=True, exist_ok=True)
+     with open(run_dir / "config.yaml", "w") as f:

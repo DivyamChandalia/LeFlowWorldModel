@@ -1,0 +1,1 @@
+Error getting pip freeze: Command '['/media/beegfs-new/users/divyam.c/personal/LeFlowWorldModel/.venv/bin/python', '-m', 'pip', 'freeze']' returned non-zero exit status 1.

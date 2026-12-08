@@ -1,0 +1,94 @@
+{
+ "model": "lewm:TF_lewm_lam0.13@8",
+ "checkpoint": "/media/beegfs-new/users/divyam.c/personal/LeFlowWorldModel/home/.stable_worldmodel/checkpoints/TF_lewm_lam0.13/weights_epoch_8.pt",
+ "arm": "LeWM",
+ "lambda": 0.13,
+ "probe": {
+  "c": 0.25,
+  "alpha": 0.0001
+ },
+ "r2_ordinary": 0.999933690522423,
+ "err_ordinary": 0.02528582323166918,
+ "r2_landing": 0.9999987738526549,
+ "err_landing": 0.018853144372407264,
+ "n_ordinary": 4000,
+ "n_landing": 290,
+ "score": 0.9999662321875389,
+ "branching": {
+  "marginal": {
+   "windows": 256,
+   "samples_per_window": 16,
+   "valid": 0.063232421875,
+   "coverage_mean": 0.578125,
+   "windows_2plus_exits": 0.00390625,
+   "es_ratio": 2.3268863160011923,
+   "exit_share_of_valid": [
+    0.9034749034749034,
+    0.08494208494208494,
+    0.011583011583011582
+   ],
+   "es_mean": 13.984497916880184,
+   "copy_mean": 20.393760681152344,
+   "es_over_mean_copy": 0.6857243318445175,
+   "exit_share_tv": 0.5909749034749034,
+   "true_exit_share": [
+    0.3125,
+    0.328125,
+    0.359375
+   ]
+  },
+  "masked": {
+   "windows": 256,
+   "samples_per_window": 1,
+   "valid": 0.0078125,
+   "coverage_mean": 0.0078125,
+   "windows_2plus_exits": 0.0,
+   "es_ratio": 3.514840335778376,
+   "exit_share_of_valid": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "es_mean": 17.74466220051167,
+   "copy_mean": 20.393760681152344,
+   "es_over_mean_copy": 0.8701025023261679,
+   "exit_share_tv": 0.6875,
+   "true_exit_share": [
+    0.3125,
+    0.328125,
+    0.359375
+   ]
+  },
+  "unmasked": {
+   "windows": 256,
+   "samples_per_window": 1,
+   "valid": 0.07421875,
+   "coverage_mean": 0.07421875,
+   "windows_2plus_exits": 0.0,
+   "es_ratio": 2.4154552889973027,
+   "exit_share_of_valid": [
+    0.5789473684210527,
+    0.42105263157894735,
+    0.0
+   ],
+   "es_mean": 14.09578807648414,
+   "copy_mean": 20.393760681152344,
+   "es_over_mean_copy": 0.6911814008640049,
+   "exit_share_tv": 0.359375,
+   "true_exit_share": [
+    0.3125,
+    0.328125,
+    0.359375
+   ]
+  }
+ },
+ "branching_primary": "marginal",
+ "data_file": "pointmaze_teleport_train.h5",
+ "windows_from": "val",
+ "true_exit_counts": [
+  80,
+  84,
+  92
+ ],
+ "sec": 3.947619915008545
+}

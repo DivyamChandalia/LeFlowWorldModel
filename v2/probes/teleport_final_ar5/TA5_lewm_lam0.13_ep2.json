@@ -1,0 +1,50 @@
+{
+ "model": "lewm:TA5_lewm_lam0.13@2",
+ "checkpoint": "/media/beegfs-new/users/divyam.c/personal/LeFlowWorldModel/home/.stable_worldmodel/checkpoints/TA5_lewm_lam0.13/weights_epoch_2.pt",
+ "arm": "LeWM",
+ "lambda": 0.13,
+ "probe": {
+  "c": 0.25,
+  "alpha": 0.0001
+ },
+ "r2_ordinary": 0.9999155161077927,
+ "err_ordinary": 0.026844966203941795,
+ "r2_landing": 0.9999835786037983,
+ "err_landing": 0.05710537192175507,
+ "n_ordinary": 4000,
+ "n_landing": 1421,
+ "score": 0.9999495473557956,
+ "branching": {
+  "unmasked": {
+   "windows": 1222,
+   "samples_per_window": 1,
+   "valid": 0.0,
+   "coverage_mean": 0.0,
+   "windows_2plus_exits": 0.0,
+   "es_ratio": 2.4046356834714224,
+   "exit_share_of_valid": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "es_mean": 17.96868929791163,
+   "copy_mean": 20.790184020996094,
+   "es_over_mean_copy": 0.864287169356701,
+   "exit_share_tv": null,
+   "true_exit_share": [
+    0.3453355155482815,
+    0.3265139116202946,
+    0.3281505728314239
+   ]
+  }
+ },
+ "branching_primary": "unmasked",
+ "data_file": "pointmaze_teleport_ar5_train.h5",
+ "windows_from": "val",
+ "true_exit_counts": [
+  422,
+  399,
+  401
+ ],
+ "sec": 19.64240026473999
+}

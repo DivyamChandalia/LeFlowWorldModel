@@ -1,0 +1,14 @@
+diff --git a/train.py b/train.py
+index 84794e9..90001a0 100644
+--- a/train.py
++++ b/train.py
+@@ -135,6 +135,9 @@ def run(cfg):
+         module=world_model,
+         data=data_module,
+         ckpt_path=ckpt_path if ckpt_path.exists() else None,
++        # LeFlowWorldModel v2: resuming from a full Lightning checkpoint (optimizer, scheduler, loop state) needs a
++        # full unpickle; LEWM_CKPT_WEIGHTS_ONLY=0 turns it on, default unchanged (experiments/v2/teleport/lewm_resume.patch)
++        weights_only=os.environ.get("LEWM_CKPT_WEIGHTS_ONLY", "1") != "0",
+     )
+ 
+     manager()

@@ -7,3 +7,13 @@ paper/*.bbl
 paper/*.blg
 paper/*.fls
 paper/*.fdb_latexmk
+
+# repo-local HOME: datasets, caches, checkpoints (export HOME=$PWD/home)
+home/
+# third-party code (LeWM upstream, pinned commit recorded in experiments/v2)
+external/
+.venv/
+# v2 job outputs that the job scripts regenerate: job logs, scratch, model / actor-critic checkpoints
+v2/logs/
+v2/tmp/
+v2/runs/**/*.pt

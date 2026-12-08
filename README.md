@@ -1,5 +1,16 @@
 # LeFlowWorldModel: flow-matching JEPA world models trained with SIGReg
 
+<p align="center">
+  <img src="paper/figs/v2/teleport/imagination_k4_lewm.gif" width="32%" alt="LeWM imagining the teleport maze">
+  <img src="paper/figs/v2/teleport/imagination_k4_seqflow_k4.gif" width="32%" alt="seq-flow (K=4) imagining the teleport maze">
+  <img src="paper/figs/v2/teleport/imagination_k4_dfseqflow_k4.gif" width="32%" alt="DF seq-flow (K=4) imagining the teleport maze">
+</p>
+
+<p align="center"><em>Open-loop imagination in the OGBench teleport maze. LeWM, the flow-matching seq-flow and the
+diffusion-forcing (DF) seq-flow (K = 4 flow steps) get the same 3 history frames and the same 100 recorded actions; the
+agent's position is decoded from each model's latent by a probe. Black: the true path, which enters a teleporter and
+jumps to one of three exits. LeWM imagines one deterministic future; the flow models sample several (8 each).</em></p>
+
 Code and result data for the draft **"Training Self-Supervised Flow-Matching World Models with SIGReg: Collapse Modes, a Recipe, Branching, and Endpoint Optimism in Planning"** (draft PDF: [`paper/main.pdf`](paper/main.pdf), LaTeX sources in [`paper/`](paper/)).
 
 The paper replaces the deterministic predictor of [LeWorldModel](https://github.com/lucas-maes/le-wm) (LeWM) with a

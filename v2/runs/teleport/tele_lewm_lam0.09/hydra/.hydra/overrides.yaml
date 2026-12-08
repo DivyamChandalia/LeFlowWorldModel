@@ -1,0 +1,9 @@
+- data=teleport
+- img_size=112
+- loss.sigreg.weight=0.09
+- trainer.max_epochs=2
+- num_workers=1
+- output_model_name=tele_lewm_lam0.09
+- subdir=tele_lewm_lam0.09
+- +trainer.default_root_dir=/media/beegfs-new/users/divyam.c/personal/LeFlowWorldModel/v2/runs/teleport/tele_lewm_lam0.09
+- ++wandb.enabled=false

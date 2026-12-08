@@ -1,0 +1,55 @@
+model,gamma,picks t1/t3/t4/t5,mean regret,regret lo,regret hi,regret t1/t3/t4/t5
+true best route,0.95,teleport/teleport/teleport/teleport,,,,
+LeWM,0.95,detour/teleport/teleport/teleport,4.407091119341001e-05,4.407091119341001e-05,4.407091119341001e-05,0.000/0.000/0.000/0.000
+LeWM + Gaussian noise,0.95,detour/teleport/teleport/teleport,4.407091119341001e-05,4.407091119341001e-05,4.407091119341001e-05,0.000/0.000/0.000/0.000
+seq-flow K=2,0.95,detour/teleport/teleport/teleport,4.407091119341001e-05,4.407091119341001e-05,4.407091119341001e-05,0.000/0.000/0.000/0.000
+seq-flow K=4,0.95,detour/teleport/teleport/teleport,4.407091119341001e-05,4.407091119341001e-05,4.407091119341001e-05,0.000/0.000/0.000/0.000
+DF seq-flow K=2,0.95,detour/teleport/teleport/teleport,4.407091119341001e-05,4.407091119341001e-05,4.407091119341001e-05,0.000/0.000/0.000/0.000
+DF seq-flow K=4,0.95,detour/teleport/teleport/teleport,4.407091119341001e-05,4.407091119341001e-05,4.407091119341001e-05,0.000/0.000/0.000/0.000
+always teleport route,0.95,,0.0,,,
+always detour,0.95,,0.1816464803469497,,,
+true best route,0.98,detour/teleport/teleport/teleport,,,,
+LeWM,0.98,detour/teleport/teleport/teleport,0.0,0.0,0.0,0.000/0.000/0.000/0.000
+LeWM + Gaussian noise,0.98,detour/teleport/teleport/teleport,0.0,0.0,0.0,0.000/0.000/0.000/0.000
+seq-flow K=2,0.98,detour/teleport/teleport/teleport,0.0,0.0,0.019136810452614006,0.000/0.000/0.000/0.000
+seq-flow K=4,0.98,detour/teleport/teleport/teleport,0.0,0.0,0.019136810452614006,0.000/0.000/0.000/0.000
+DF seq-flow K=2,0.98,detour/detour/teleport/teleport,0.019136810452614006,0.0,0.019136810452614006,0.000/0.077/0.000/0.000
+DF seq-flow K=4,0.98,detour/teleport/teleport/teleport,0.0,0.0,0.019136810452614006,0.000/0.000/0.000/0.000
+always teleport route,0.98,,0.021879314356212813,,,
+always detour,0.98,,0.11515735537835553,,,
+true best route,0.99,detour/detour/teleport/teleport,,,,
+LeWM,0.99,detour/teleport/teleport/teleport,0.029467504914455683,0.029467504914455683,0.03157659226192898,0.000/0.118/0.000/0.000
+LeWM + Gaussian noise,0.99,detour/teleport/teleport/teleport,0.029467504914455683,0.029467504914455683,0.029467504914455683,0.000/0.118/0.000/0.000
+seq-flow K=2,0.99,detour/detour/detour/detour,0.0024593391683797178,0.0021090873474732957,0.0024593391683797178,0.000/0.000/0.001/0.008
+seq-flow K=4,0.99,detour/detour/teleport/detour,0.0021090873474732957,0.0021090873474732957,0.0024593391683797178,0.000/0.000/0.000/0.008
+DF seq-flow K=2,0.99,detour/detour/detour/detour,0.0024593391683797178,0.0021090873474732957,0.0024593391683797178,0.000/0.000/0.001/0.008
+DF seq-flow K=4,0.99,detour/detour/detour/detour,0.0024593391683797178,0.0021090873474732957,0.0024593391683797178,0.000/0.000/0.001/0.008
+always teleport route,0.99,,0.08656041614459402,,,
+always detour,0.99,,0.0024593391683797178,,,
+true best route,0.995,detour/detour/detour/detour,,,,
+LeWM,0.995,detour/teleport/teleport/detour,0.11744914845702227,0.11744914845702227,0.11744914845702227,0.000/0.266/0.204/0.000
+LeWM + Gaussian noise,0.995,detour/teleport/teleport/detour,0.11744914845702227,0.11744914845702227,0.11744914845702227,0.000/0.266/0.204/0.000
+seq-flow K=2,0.995,detour/detour/detour/detour,0.0,0.0,0.0,0.000/0.000/0.000/0.000
+seq-flow K=4,0.995,detour/detour/detour/detour,0.0,0.0,0.0,0.000/0.000/0.000/0.000
+DF seq-flow K=2,0.995,detour/detour/detour/detour,0.0,0.0,0.0,0.000/0.000/0.000/0.000
+DF seq-flow K=4,0.995,detour/detour/detour/detour,0.0,0.0,0.0,0.000/0.000/0.000/0.000
+always teleport route,0.995,,0.25244957175283533,,,
+always detour,0.995,,0.0,,,
+true best route,0.999,detour/detour/detour/detour,,,,
+LeWM,0.999,detour/teleport/teleport/detour,0.21904295920677092,0.21904295920677092,0.21904295920677092,0.000/0.417/0.459/0.000
+LeWM + Gaussian noise,0.999,detour/teleport/teleport/detour,0.21904295920677092,0.21904295920677092,0.21904295920677092,0.000/0.417/0.459/0.000
+seq-flow K=2,0.999,detour/detour/detour/detour,0.0,0.0,0.0,0.000/0.000/0.000/0.000
+seq-flow K=4,0.999,detour/detour/detour/detour,0.0,0.0,0.0,0.000/0.000/0.000/0.000
+DF seq-flow K=2,0.999,detour/detour/detour/detour,0.0,0.0,0.0,0.000/0.000/0.000/0.000
+DF seq-flow K=4,0.999,detour/detour/detour/detour,0.0,0.0,0.0,0.000/0.000/0.000/0.000
+always teleport route,0.999,,0.44954724397509715,,,
+always detour,0.999,,0.0,,,
+true best route,1.0,detour/detour/detour/detour,,,,
+LeWM,1.0,detour/detour/detour/detour,0.0,0.0,0.125,0.000/0.000/0.000/0.000
+LeWM + Gaussian noise,1.0,detour/detour/detour/detour,0.0,0.0,0.057499999999999996,0.000/0.000/0.000/0.000
+seq-flow K=2,1.0,detour/detour/detour/detour,0.0,0.0,0.0,0.000/0.000/0.000/0.000
+seq-flow K=4,1.0,detour/detour/detour/detour,0.0,0.0,0.0,0.000/0.000/0.000/0.000
+DF seq-flow K=2,1.0,detour/detour/detour/detour,0.0,0.0,0.0,0.000/0.000/0.000/0.000
+DF seq-flow K=4,1.0,detour/detour/detour/detour,0.0,0.0,0.0,0.000/0.000/0.000/0.000
+always teleport route,1.0,,0.51,,,
+always detour,1.0,,0.0,,,

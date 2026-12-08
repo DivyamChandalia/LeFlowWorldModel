@@ -1,0 +1,2401 @@
+model,task,route,budget,pred,true
+LeWM,1,teleport route,5,0.0,0.0
+LeWM,1,teleport route,10,0.0,0.0
+LeWM,1,teleport route,15,0.0,0.0
+LeWM,1,teleport route,20,0.0,0.0
+LeWM,1,teleport route,25,0.0,0.0
+LeWM,1,teleport route,30,0.0,0.0
+LeWM,1,teleport route,35,0.0,0.0
+LeWM,1,teleport route,40,0.0,0.0
+LeWM,1,teleport route,45,0.0,0.0
+LeWM,1,teleport route,50,0.0,0.0
+LeWM,1,teleport route,55,0.0,0.0
+LeWM,1,teleport route,60,0.0,0.34
+LeWM,1,teleport route,65,0.0,0.35
+LeWM,1,teleport route,70,0.0,0.35
+LeWM,1,teleport route,75,0.0,0.35
+LeWM,1,teleport route,80,0.0,0.35
+LeWM,1,teleport route,85,0.0,0.35
+LeWM,1,teleport route,90,0.0,0.35
+LeWM,1,teleport route,95,0.0,0.35
+LeWM,1,teleport route,100,0.0,0.35
+LeWM,1,teleport route,105,0.0,0.35
+LeWM,1,teleport route,110,0.0,0.35
+LeWM,1,teleport route,115,0.0,0.35
+LeWM,1,teleport route,120,0.0,0.36
+LeWM,1,teleport route,125,0.0,0.42
+LeWM,1,teleport route,130,0.0,0.42
+LeWM,1,teleport route,135,0.0,0.42
+LeWM,1,teleport route,140,0.0,0.42
+LeWM,1,teleport route,145,0.0,0.42
+LeWM,1,teleport route,150,0.0,0.42
+LeWM,1,teleport route,155,0.0,0.42
+LeWM,1,teleport route,160,0.0,0.42
+LeWM,1,teleport route,165,0.0,0.42
+LeWM,1,teleport route,170,0.0,0.42
+LeWM,1,teleport route,175,0.0,0.42
+LeWM,1,teleport route,180,0.0,0.42
+LeWM,1,teleport route,185,0.0,0.45
+LeWM,1,teleport route,190,0.0,0.47
+LeWM,1,teleport route,195,0.0,0.47
+LeWM,1,teleport route,200,0.0,0.47
+LeWM,1,detour,5,0.0,0.0
+LeWM,1,detour,10,0.0,0.0
+LeWM,1,detour,15,0.0,0.0
+LeWM,1,detour,20,0.0,0.0
+LeWM,1,detour,25,0.0,0.0
+LeWM,1,detour,30,0.0,0.0
+LeWM,1,detour,35,0.0,0.0
+LeWM,1,detour,40,0.0,0.0
+LeWM,1,detour,45,0.0,0.0
+LeWM,1,detour,50,0.0,0.0
+LeWM,1,detour,55,0.0,0.0
+LeWM,1,detour,60,0.0,0.0
+LeWM,1,detour,65,0.0,0.0
+LeWM,1,detour,70,0.0,0.0
+LeWM,1,detour,75,0.0,0.0
+LeWM,1,detour,80,0.86,0.88
+LeWM,1,detour,85,0.98,1.0
+LeWM,1,detour,90,0.98,1.0
+LeWM,1,detour,95,0.99,1.0
+LeWM,1,detour,100,0.99,1.0
+LeWM,1,detour,105,0.99,1.0
+LeWM,1,detour,110,0.99,1.0
+LeWM,1,detour,115,0.99,1.0
+LeWM,1,detour,120,0.99,1.0
+LeWM,1,detour,125,0.99,1.0
+LeWM,1,detour,130,0.99,1.0
+LeWM,1,detour,135,0.99,1.0
+LeWM,1,detour,140,0.99,1.0
+LeWM,1,detour,145,0.99,1.0
+LeWM,1,detour,150,0.99,1.0
+LeWM,1,detour,155,0.99,1.0
+LeWM,1,detour,160,0.99,1.0
+LeWM,1,detour,165,0.99,1.0
+LeWM,1,detour,170,0.99,1.0
+LeWM,1,detour,175,0.99,1.0
+LeWM,1,detour,180,0.99,1.0
+LeWM,1,detour,185,0.99,1.0
+LeWM,1,detour,190,0.99,1.0
+LeWM,1,detour,195,0.99,1.0
+LeWM,1,detour,200,0.99,1.0
+LeWM,2,teleport route,5,0.0,0.0
+LeWM,2,teleport route,10,0.0,0.0
+LeWM,2,teleport route,15,0.0,0.0
+LeWM,2,teleport route,20,0.0,0.0
+LeWM,2,teleport route,25,0.0,0.0
+LeWM,2,teleport route,30,0.0,0.0
+LeWM,2,teleport route,35,0.0,0.0
+LeWM,2,teleport route,40,0.0,0.0
+LeWM,2,teleport route,45,0.0,0.0
+LeWM,2,teleport route,50,0.0,0.0
+LeWM,2,teleport route,55,0.66,0.84
+LeWM,2,teleport route,60,0.92,1.0
+LeWM,2,teleport route,65,0.97,1.0
+LeWM,2,teleport route,70,0.97,1.0
+LeWM,2,teleport route,75,0.98,1.0
+LeWM,2,teleport route,80,0.98,1.0
+LeWM,2,teleport route,85,1.0,1.0
+LeWM,2,teleport route,90,1.0,1.0
+LeWM,2,teleport route,95,1.0,1.0
+LeWM,2,teleport route,100,1.0,1.0
+LeWM,2,teleport route,105,1.0,1.0
+LeWM,2,teleport route,110,1.0,1.0
+LeWM,2,teleport route,115,1.0,1.0
+LeWM,2,teleport route,120,1.0,1.0
+LeWM,2,teleport route,125,1.0,1.0
+LeWM,2,teleport route,130,1.0,1.0
+LeWM,2,teleport route,135,1.0,1.0
+LeWM,2,teleport route,140,1.0,1.0
+LeWM,2,teleport route,145,1.0,1.0
+LeWM,2,teleport route,150,1.0,1.0
+LeWM,2,teleport route,155,1.0,1.0
+LeWM,2,teleport route,160,1.0,1.0
+LeWM,2,teleport route,165,1.0,1.0
+LeWM,2,teleport route,170,1.0,1.0
+LeWM,2,teleport route,175,1.0,1.0
+LeWM,2,teleport route,180,1.0,1.0
+LeWM,2,teleport route,185,1.0,1.0
+LeWM,2,teleport route,190,1.0,1.0
+LeWM,2,teleport route,195,1.0,1.0
+LeWM,2,teleport route,200,1.0,1.0
+LeWM,2,detour,5,0.0,0.0
+LeWM,2,detour,10,0.0,0.0
+LeWM,2,detour,15,0.0,0.0
+LeWM,2,detour,20,0.0,0.0
+LeWM,2,detour,25,0.0,0.0
+LeWM,2,detour,30,0.0,0.0
+LeWM,2,detour,35,0.0,0.0
+LeWM,2,detour,40,0.0,0.0
+LeWM,2,detour,45,0.0,0.0
+LeWM,2,detour,50,0.0,0.0
+LeWM,2,detour,55,0.66,0.84
+LeWM,2,detour,60,0.93,1.0
+LeWM,2,detour,65,0.98,1.0
+LeWM,2,detour,70,0.99,1.0
+LeWM,2,detour,75,0.99,1.0
+LeWM,2,detour,80,1.0,1.0
+LeWM,2,detour,85,1.0,1.0
+LeWM,2,detour,90,1.0,1.0
+LeWM,2,detour,95,1.0,1.0
+LeWM,2,detour,100,1.0,1.0
+LeWM,2,detour,105,1.0,1.0
+LeWM,2,detour,110,1.0,1.0
+LeWM,2,detour,115,1.0,1.0
+LeWM,2,detour,120,1.0,1.0
+LeWM,2,detour,125,1.0,1.0
+LeWM,2,detour,130,1.0,1.0
+LeWM,2,detour,135,1.0,1.0
+LeWM,2,detour,140,1.0,1.0
+LeWM,2,detour,145,1.0,1.0
+LeWM,2,detour,150,1.0,1.0
+LeWM,2,detour,155,1.0,1.0
+LeWM,2,detour,160,1.0,1.0
+LeWM,2,detour,165,1.0,1.0
+LeWM,2,detour,170,1.0,1.0
+LeWM,2,detour,175,1.0,1.0
+LeWM,2,detour,180,1.0,1.0
+LeWM,2,detour,185,1.0,1.0
+LeWM,2,detour,190,1.0,1.0
+LeWM,2,detour,195,1.0,1.0
+LeWM,2,detour,200,1.0,1.0
+LeWM,3,teleport route,5,0.0,0.04
+LeWM,3,teleport route,10,0.14,0.41
+LeWM,3,teleport route,15,0.62,0.48
+LeWM,3,teleport route,20,0.75,0.49
+LeWM,3,teleport route,25,0.87,0.49
+LeWM,3,teleport route,30,0.92,0.49
+LeWM,3,teleport route,35,0.94,0.49
+LeWM,3,teleport route,40,0.96,0.49
+LeWM,3,teleport route,45,0.98,0.49
+LeWM,3,teleport route,50,0.98,0.49
+LeWM,3,teleport route,55,0.98,0.49
+LeWM,3,teleport route,60,0.99,0.49
+LeWM,3,teleport route,65,0.99,0.49
+LeWM,3,teleport route,70,0.99,0.49
+LeWM,3,teleport route,75,0.99,0.49
+LeWM,3,teleport route,80,0.99,0.49
+LeWM,3,teleport route,85,0.99,0.49
+LeWM,3,teleport route,90,0.99,0.49
+LeWM,3,teleport route,95,0.99,0.49
+LeWM,3,teleport route,100,0.99,0.49
+LeWM,3,teleport route,105,0.99,0.49
+LeWM,3,teleport route,110,0.99,0.49
+LeWM,3,teleport route,115,0.99,0.49
+LeWM,3,teleport route,120,0.99,0.49
+LeWM,3,teleport route,125,0.99,0.49
+LeWM,3,teleport route,130,0.99,0.49
+LeWM,3,teleport route,135,0.99,0.49
+LeWM,3,teleport route,140,0.99,0.49
+LeWM,3,teleport route,145,0.99,0.49
+LeWM,3,teleport route,150,0.99,0.49
+LeWM,3,teleport route,155,0.99,0.49
+LeWM,3,teleport route,160,0.99,0.49
+LeWM,3,teleport route,165,0.99,0.49
+LeWM,3,teleport route,170,0.99,0.49
+LeWM,3,teleport route,175,0.99,0.49
+LeWM,3,teleport route,180,0.99,0.49
+LeWM,3,teleport route,185,0.99,0.49
+LeWM,3,teleport route,190,0.99,0.49
+LeWM,3,teleport route,195,0.99,0.49
+LeWM,3,teleport route,200,0.99,0.49
+LeWM,3,detour,5,0.0,0.0
+LeWM,3,detour,10,0.0,0.0
+LeWM,3,detour,15,0.0,0.0
+LeWM,3,detour,20,0.0,0.0
+LeWM,3,detour,25,0.0,0.0
+LeWM,3,detour,30,0.0,0.0
+LeWM,3,detour,35,0.0,0.0
+LeWM,3,detour,40,0.0,0.0
+LeWM,3,detour,45,0.0,0.0
+LeWM,3,detour,50,0.21,0.34
+LeWM,3,detour,55,0.96,0.95
+LeWM,3,detour,60,1.0,0.95
+LeWM,3,detour,65,1.0,0.95
+LeWM,3,detour,70,1.0,0.95
+LeWM,3,detour,75,1.0,0.95
+LeWM,3,detour,80,1.0,0.95
+LeWM,3,detour,85,1.0,0.95
+LeWM,3,detour,90,1.0,0.95
+LeWM,3,detour,95,1.0,0.95
+LeWM,3,detour,100,1.0,0.95
+LeWM,3,detour,105,1.0,0.95
+LeWM,3,detour,110,1.0,0.95
+LeWM,3,detour,115,1.0,0.95
+LeWM,3,detour,120,1.0,0.95
+LeWM,3,detour,125,1.0,0.95
+LeWM,3,detour,130,1.0,0.95
+LeWM,3,detour,135,1.0,0.95
+LeWM,3,detour,140,1.0,0.95
+LeWM,3,detour,145,1.0,0.95
+LeWM,3,detour,150,1.0,0.95
+LeWM,3,detour,155,1.0,0.95
+LeWM,3,detour,160,1.0,0.95
+LeWM,3,detour,165,1.0,0.95
+LeWM,3,detour,170,1.0,0.95
+LeWM,3,detour,175,1.0,0.95
+LeWM,3,detour,180,1.0,0.95
+LeWM,3,detour,185,1.0,0.95
+LeWM,3,detour,190,1.0,0.95
+LeWM,3,detour,195,1.0,0.95
+LeWM,3,detour,200,1.0,0.95
+LeWM,4,teleport route,5,0.0,0.0
+LeWM,4,teleport route,10,0.0,0.05
+LeWM,4,teleport route,15,0.12,0.4
+LeWM,4,teleport route,20,0.49,0.46
+LeWM,4,teleport route,25,0.65,0.46
+LeWM,4,teleport route,30,0.75,0.46
+LeWM,4,teleport route,35,0.8,0.46
+LeWM,4,teleport route,40,0.85,0.46
+LeWM,4,teleport route,45,0.88,0.46
+LeWM,4,teleport route,50,0.92,0.46
+LeWM,4,teleport route,55,0.95,0.46
+LeWM,4,teleport route,60,0.96,0.46
+LeWM,4,teleport route,65,0.97,0.46
+LeWM,4,teleport route,70,0.98,0.46
+LeWM,4,teleport route,75,0.98,0.46
+LeWM,4,teleport route,80,0.98,0.46
+LeWM,4,teleport route,85,0.98,0.46
+LeWM,4,teleport route,90,0.98,0.46
+LeWM,4,teleport route,95,0.98,0.46
+LeWM,4,teleport route,100,0.98,0.46
+LeWM,4,teleport route,105,0.98,0.46
+LeWM,4,teleport route,110,0.98,0.46
+LeWM,4,teleport route,115,0.98,0.46
+LeWM,4,teleport route,120,0.98,0.46
+LeWM,4,teleport route,125,0.98,0.46
+LeWM,4,teleport route,130,0.98,0.46
+LeWM,4,teleport route,135,0.98,0.46
+LeWM,4,teleport route,140,0.98,0.46
+LeWM,4,teleport route,145,0.98,0.46
+LeWM,4,teleport route,150,0.98,0.46
+LeWM,4,teleport route,155,0.98,0.46
+LeWM,4,teleport route,160,0.98,0.46
+LeWM,4,teleport route,165,0.98,0.46
+LeWM,4,teleport route,170,0.98,0.46
+LeWM,4,teleport route,175,0.98,0.46
+LeWM,4,teleport route,180,0.98,0.46
+LeWM,4,teleport route,185,0.98,0.46
+LeWM,4,teleport route,190,0.98,0.46
+LeWM,4,teleport route,195,0.98,0.46
+LeWM,4,teleport route,200,0.98,0.46
+LeWM,4,detour,5,0.0,0.0
+LeWM,4,detour,10,0.0,0.0
+LeWM,4,detour,15,0.0,0.0
+LeWM,4,detour,20,0.0,0.0
+LeWM,4,detour,25,0.0,0.0
+LeWM,4,detour,30,0.0,0.0
+LeWM,4,detour,35,0.0,0.0
+LeWM,4,detour,40,0.0,0.0
+LeWM,4,detour,45,0.0,0.0
+LeWM,4,detour,50,0.0,0.0
+LeWM,4,detour,55,0.0,0.0
+LeWM,4,detour,60,0.0,0.0
+LeWM,4,detour,65,0.0,0.0
+LeWM,4,detour,70,0.0,0.0
+LeWM,4,detour,75,0.0,0.0
+LeWM,4,detour,80,0.0,0.0
+LeWM,4,detour,85,0.0,0.0
+LeWM,4,detour,90,0.52,0.57
+LeWM,4,detour,95,0.97,1.0
+LeWM,4,detour,100,0.97,1.0
+LeWM,4,detour,105,0.99,1.0
+LeWM,4,detour,110,1.0,1.0
+LeWM,4,detour,115,1.0,1.0
+LeWM,4,detour,120,1.0,1.0
+LeWM,4,detour,125,1.0,1.0
+LeWM,4,detour,130,1.0,1.0
+LeWM,4,detour,135,1.0,1.0
+LeWM,4,detour,140,1.0,1.0
+LeWM,4,detour,145,1.0,1.0
+LeWM,4,detour,150,1.0,1.0
+LeWM,4,detour,155,1.0,1.0
+LeWM,4,detour,160,1.0,1.0
+LeWM,4,detour,165,1.0,1.0
+LeWM,4,detour,170,1.0,1.0
+LeWM,4,detour,175,1.0,1.0
+LeWM,4,detour,180,1.0,1.0
+LeWM,4,detour,185,1.0,1.0
+LeWM,4,detour,190,1.0,1.0
+LeWM,4,detour,195,1.0,1.0
+LeWM,4,detour,200,1.0,1.0
+LeWM,5,teleport route,5,0.0,0.03
+LeWM,5,teleport route,10,0.05,0.35
+LeWM,5,teleport route,15,0.43,0.35
+LeWM,5,teleport route,20,0.44,0.35
+LeWM,5,teleport route,25,0.44,0.35
+LeWM,5,teleport route,30,0.44,0.35
+LeWM,5,teleport route,35,0.44,0.35
+LeWM,5,teleport route,40,0.44,0.35
+LeWM,5,teleport route,45,0.44,0.35
+LeWM,5,teleport route,50,0.44,0.35
+LeWM,5,teleport route,55,0.44,0.35
+LeWM,5,teleport route,60,0.44,0.35
+LeWM,5,teleport route,65,0.44,0.35
+LeWM,5,teleport route,70,0.44,0.45
+LeWM,5,teleport route,75,0.44,0.46
+LeWM,5,teleport route,80,0.44,0.46
+LeWM,5,teleport route,85,0.44,0.46
+LeWM,5,teleport route,90,0.44,0.46
+LeWM,5,teleport route,95,0.44,0.46
+LeWM,5,teleport route,100,0.44,0.46
+LeWM,5,teleport route,105,0.44,0.46
+LeWM,5,teleport route,110,0.44,0.46
+LeWM,5,teleport route,115,0.44,0.46
+LeWM,5,teleport route,120,0.44,0.46
+LeWM,5,teleport route,125,0.44,0.46
+LeWM,5,teleport route,130,0.44,0.46
+LeWM,5,teleport route,135,0.44,0.49
+LeWM,5,teleport route,140,0.44,0.49
+LeWM,5,teleport route,145,0.44,0.49
+LeWM,5,teleport route,150,0.44,0.49
+LeWM,5,teleport route,155,0.44,0.49
+LeWM,5,teleport route,160,0.44,0.49
+LeWM,5,teleport route,165,0.44,0.49
+LeWM,5,teleport route,170,0.44,0.49
+LeWM,5,teleport route,175,0.44,0.49
+LeWM,5,teleport route,180,0.44,0.49
+LeWM,5,teleport route,185,0.44,0.49
+LeWM,5,teleport route,190,0.44,0.49
+LeWM,5,teleport route,195,0.44,0.49
+LeWM,5,teleport route,200,0.44,0.49
+LeWM,5,detour,5,0.0,0.0
+LeWM,5,detour,10,0.0,0.0
+LeWM,5,detour,15,0.0,0.0
+LeWM,5,detour,20,0.0,0.0
+LeWM,5,detour,25,0.0,0.0
+LeWM,5,detour,30,0.0,0.0
+LeWM,5,detour,35,0.0,0.0
+LeWM,5,detour,40,0.0,0.0
+LeWM,5,detour,45,0.0,0.0
+LeWM,5,detour,50,0.0,0.0
+LeWM,5,detour,55,0.0,0.0
+LeWM,5,detour,60,0.0,0.0
+LeWM,5,detour,65,0.0,0.0
+LeWM,5,detour,70,0.0,0.0
+LeWM,5,detour,75,0.0,0.0
+LeWM,5,detour,80,0.0,0.0
+LeWM,5,detour,85,0.0,0.0
+LeWM,5,detour,90,0.0,0.0
+LeWM,5,detour,95,0.56,0.25
+LeWM,5,detour,100,0.97,1.0
+LeWM,5,detour,105,0.97,1.0
+LeWM,5,detour,110,0.97,1.0
+LeWM,5,detour,115,0.97,1.0
+LeWM,5,detour,120,0.97,1.0
+LeWM,5,detour,125,0.97,1.0
+LeWM,5,detour,130,0.97,1.0
+LeWM,5,detour,135,0.97,1.0
+LeWM,5,detour,140,0.97,1.0
+LeWM,5,detour,145,0.97,1.0
+LeWM,5,detour,150,0.97,1.0
+LeWM,5,detour,155,0.97,1.0
+LeWM,5,detour,160,0.97,1.0
+LeWM,5,detour,165,0.97,1.0
+LeWM,5,detour,170,0.97,1.0
+LeWM,5,detour,175,0.97,1.0
+LeWM,5,detour,180,0.97,1.0
+LeWM,5,detour,185,0.97,1.0
+LeWM,5,detour,190,0.97,1.0
+LeWM,5,detour,195,0.97,1.0
+LeWM,5,detour,200,0.97,1.0
+LeWM + Gaussian noise,1,teleport route,5,0.0,0.0
+LeWM + Gaussian noise,1,teleport route,10,0.0,0.0
+LeWM + Gaussian noise,1,teleport route,15,0.0,0.0
+LeWM + Gaussian noise,1,teleport route,20,0.0,0.0
+LeWM + Gaussian noise,1,teleport route,25,0.0,0.0
+LeWM + Gaussian noise,1,teleport route,30,0.0,0.0
+LeWM + Gaussian noise,1,teleport route,35,0.0,0.0
+LeWM + Gaussian noise,1,teleport route,40,0.0,0.0
+LeWM + Gaussian noise,1,teleport route,45,0.0,0.0
+LeWM + Gaussian noise,1,teleport route,50,0.0,0.0
+LeWM + Gaussian noise,1,teleport route,55,0.0,0.0
+LeWM + Gaussian noise,1,teleport route,60,0.004375,0.34
+LeWM + Gaussian noise,1,teleport route,65,0.1075,0.35
+LeWM + Gaussian noise,1,teleport route,70,0.206875,0.35
+LeWM + Gaussian noise,1,teleport route,75,0.21,0.35
+LeWM + Gaussian noise,1,teleport route,80,0.210625,0.35
+LeWM + Gaussian noise,1,teleport route,85,0.210625,0.35
+LeWM + Gaussian noise,1,teleport route,90,0.210625,0.35
+LeWM + Gaussian noise,1,teleport route,95,0.210625,0.35
+LeWM + Gaussian noise,1,teleport route,100,0.210625,0.35
+LeWM + Gaussian noise,1,teleport route,105,0.210625,0.35
+LeWM + Gaussian noise,1,teleport route,110,0.210625,0.35
+LeWM + Gaussian noise,1,teleport route,115,0.210625,0.35
+LeWM + Gaussian noise,1,teleport route,120,0.210625,0.36
+LeWM + Gaussian noise,1,teleport route,125,0.2125,0.42
+LeWM + Gaussian noise,1,teleport route,130,0.2725,0.42
+LeWM + Gaussian noise,1,teleport route,135,0.35875,0.42
+LeWM + Gaussian noise,1,teleport route,140,0.36875,0.42
+LeWM + Gaussian noise,1,teleport route,145,0.36875,0.42
+LeWM + Gaussian noise,1,teleport route,150,0.36875,0.42
+LeWM + Gaussian noise,1,teleport route,155,0.36875,0.42
+LeWM + Gaussian noise,1,teleport route,160,0.36875,0.42
+LeWM + Gaussian noise,1,teleport route,165,0.36875,0.42
+LeWM + Gaussian noise,1,teleport route,170,0.36875,0.42
+LeWM + Gaussian noise,1,teleport route,175,0.36875,0.42
+LeWM + Gaussian noise,1,teleport route,180,0.36875,0.42
+LeWM + Gaussian noise,1,teleport route,185,0.36875,0.45
+LeWM + Gaussian noise,1,teleport route,190,0.370625,0.47
+LeWM + Gaussian noise,1,teleport route,195,0.395,0.47
+LeWM + Gaussian noise,1,teleport route,200,0.455625,0.47
+LeWM + Gaussian noise,1,detour,5,0.0,0.0
+LeWM + Gaussian noise,1,detour,10,0.0,0.0
+LeWM + Gaussian noise,1,detour,15,0.0,0.0
+LeWM + Gaussian noise,1,detour,20,0.0,0.0
+LeWM + Gaussian noise,1,detour,25,0.0,0.0
+LeWM + Gaussian noise,1,detour,30,0.0,0.0
+LeWM + Gaussian noise,1,detour,35,0.0,0.0
+LeWM + Gaussian noise,1,detour,40,0.0,0.0
+LeWM + Gaussian noise,1,detour,45,0.0,0.0
+LeWM + Gaussian noise,1,detour,50,0.0,0.0
+LeWM + Gaussian noise,1,detour,55,0.0,0.0
+LeWM + Gaussian noise,1,detour,60,0.0,0.0
+LeWM + Gaussian noise,1,detour,65,0.0,0.0
+LeWM + Gaussian noise,1,detour,70,0.0,0.0
+LeWM + Gaussian noise,1,detour,75,0.0,0.0
+LeWM + Gaussian noise,1,detour,80,0.779375,0.88
+LeWM + Gaussian noise,1,detour,85,0.98875,1.0
+LeWM + Gaussian noise,1,detour,90,0.995625,1.0
+LeWM + Gaussian noise,1,detour,95,0.999375,1.0
+LeWM + Gaussian noise,1,detour,100,1.0,1.0
+LeWM + Gaussian noise,1,detour,105,1.0,1.0
+LeWM + Gaussian noise,1,detour,110,1.0,1.0
+LeWM + Gaussian noise,1,detour,115,1.0,1.0
+LeWM + Gaussian noise,1,detour,120,1.0,1.0
+LeWM + Gaussian noise,1,detour,125,1.0,1.0
+LeWM + Gaussian noise,1,detour,130,1.0,1.0
+LeWM + Gaussian noise,1,detour,135,1.0,1.0
+LeWM + Gaussian noise,1,detour,140,1.0,1.0
+LeWM + Gaussian noise,1,detour,145,1.0,1.0
+LeWM + Gaussian noise,1,detour,150,1.0,1.0
+LeWM + Gaussian noise,1,detour,155,1.0,1.0
+LeWM + Gaussian noise,1,detour,160,1.0,1.0
+LeWM + Gaussian noise,1,detour,165,1.0,1.0
+LeWM + Gaussian noise,1,detour,170,1.0,1.0
+LeWM + Gaussian noise,1,detour,175,1.0,1.0
+LeWM + Gaussian noise,1,detour,180,1.0,1.0
+LeWM + Gaussian noise,1,detour,185,1.0,1.0
+LeWM + Gaussian noise,1,detour,190,1.0,1.0
+LeWM + Gaussian noise,1,detour,195,1.0,1.0
+LeWM + Gaussian noise,1,detour,200,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,5,0.0,0.0
+LeWM + Gaussian noise,2,teleport route,10,0.0,0.0
+LeWM + Gaussian noise,2,teleport route,15,0.0,0.0
+LeWM + Gaussian noise,2,teleport route,20,0.0,0.0
+LeWM + Gaussian noise,2,teleport route,25,0.0,0.0
+LeWM + Gaussian noise,2,teleport route,30,0.0,0.0
+LeWM + Gaussian noise,2,teleport route,35,0.0,0.0
+LeWM + Gaussian noise,2,teleport route,40,0.0,0.0
+LeWM + Gaussian noise,2,teleport route,45,0.0,0.0
+LeWM + Gaussian noise,2,teleport route,50,0.0,0.0
+LeWM + Gaussian noise,2,teleport route,55,0.588125,0.84
+LeWM + Gaussian noise,2,teleport route,60,0.97875,1.0
+LeWM + Gaussian noise,2,teleport route,65,0.99375,1.0
+LeWM + Gaussian noise,2,teleport route,70,0.995,1.0
+LeWM + Gaussian noise,2,teleport route,75,0.996875,1.0
+LeWM + Gaussian noise,2,teleport route,80,0.9975,1.0
+LeWM + Gaussian noise,2,teleport route,85,0.99875,1.0
+LeWM + Gaussian noise,2,teleport route,90,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,95,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,100,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,105,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,110,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,115,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,120,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,125,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,130,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,135,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,140,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,145,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,150,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,155,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,160,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,165,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,170,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,175,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,180,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,185,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,190,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,195,1.0,1.0
+LeWM + Gaussian noise,2,teleport route,200,1.0,1.0
+LeWM + Gaussian noise,2,detour,5,0.0,0.0
+LeWM + Gaussian noise,2,detour,10,0.0,0.0
+LeWM + Gaussian noise,2,detour,15,0.0,0.0
+LeWM + Gaussian noise,2,detour,20,0.0,0.0
+LeWM + Gaussian noise,2,detour,25,0.0,0.0
+LeWM + Gaussian noise,2,detour,30,0.0,0.0
+LeWM + Gaussian noise,2,detour,35,0.0,0.0
+LeWM + Gaussian noise,2,detour,40,0.0,0.0
+LeWM + Gaussian noise,2,detour,45,0.0,0.0
+LeWM + Gaussian noise,2,detour,50,0.0,0.0
+LeWM + Gaussian noise,2,detour,55,0.571875,0.84
+LeWM + Gaussian noise,2,detour,60,0.97625,1.0
+LeWM + Gaussian noise,2,detour,65,0.993125,1.0
+LeWM + Gaussian noise,2,detour,70,0.995625,1.0
+LeWM + Gaussian noise,2,detour,75,0.996875,1.0
+LeWM + Gaussian noise,2,detour,80,0.99875,1.0
+LeWM + Gaussian noise,2,detour,85,0.999375,1.0
+LeWM + Gaussian noise,2,detour,90,1.0,1.0
+LeWM + Gaussian noise,2,detour,95,1.0,1.0
+LeWM + Gaussian noise,2,detour,100,1.0,1.0
+LeWM + Gaussian noise,2,detour,105,1.0,1.0
+LeWM + Gaussian noise,2,detour,110,1.0,1.0
+LeWM + Gaussian noise,2,detour,115,1.0,1.0
+LeWM + Gaussian noise,2,detour,120,1.0,1.0
+LeWM + Gaussian noise,2,detour,125,1.0,1.0
+LeWM + Gaussian noise,2,detour,130,1.0,1.0
+LeWM + Gaussian noise,2,detour,135,1.0,1.0
+LeWM + Gaussian noise,2,detour,140,1.0,1.0
+LeWM + Gaussian noise,2,detour,145,1.0,1.0
+LeWM + Gaussian noise,2,detour,150,1.0,1.0
+LeWM + Gaussian noise,2,detour,155,1.0,1.0
+LeWM + Gaussian noise,2,detour,160,1.0,1.0
+LeWM + Gaussian noise,2,detour,165,1.0,1.0
+LeWM + Gaussian noise,2,detour,170,1.0,1.0
+LeWM + Gaussian noise,2,detour,175,1.0,1.0
+LeWM + Gaussian noise,2,detour,180,1.0,1.0
+LeWM + Gaussian noise,2,detour,185,1.0,1.0
+LeWM + Gaussian noise,2,detour,190,1.0,1.0
+LeWM + Gaussian noise,2,detour,195,1.0,1.0
+LeWM + Gaussian noise,2,detour,200,1.0,1.0
+LeWM + Gaussian noise,3,teleport route,5,0.0,0.04
+LeWM + Gaussian noise,3,teleport route,10,0.14375,0.41
+LeWM + Gaussian noise,3,teleport route,15,0.681875,0.48
+LeWM + Gaussian noise,3,teleport route,20,0.8,0.49
+LeWM + Gaussian noise,3,teleport route,25,0.88875,0.49
+LeWM + Gaussian noise,3,teleport route,30,0.936875,0.49
+LeWM + Gaussian noise,3,teleport route,35,0.960625,0.49
+LeWM + Gaussian noise,3,teleport route,40,0.976875,0.49
+LeWM + Gaussian noise,3,teleport route,45,0.984375,0.49
+LeWM + Gaussian noise,3,teleport route,50,0.990625,0.49
+LeWM + Gaussian noise,3,teleport route,55,0.99375,0.49
+LeWM + Gaussian noise,3,teleport route,60,0.995625,0.49
+LeWM + Gaussian noise,3,teleport route,65,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,70,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,75,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,80,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,85,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,90,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,95,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,100,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,105,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,110,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,115,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,120,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,125,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,130,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,135,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,140,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,145,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,150,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,155,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,160,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,165,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,170,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,175,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,180,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,185,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,190,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,195,0.9975,0.49
+LeWM + Gaussian noise,3,teleport route,200,0.9975,0.49
+LeWM + Gaussian noise,3,detour,5,0.0,0.0
+LeWM + Gaussian noise,3,detour,10,0.0,0.0
+LeWM + Gaussian noise,3,detour,15,0.0,0.0
+LeWM + Gaussian noise,3,detour,20,0.0,0.0
+LeWM + Gaussian noise,3,detour,25,0.0,0.0
+LeWM + Gaussian noise,3,detour,30,0.0,0.0
+LeWM + Gaussian noise,3,detour,35,0.0,0.0
+LeWM + Gaussian noise,3,detour,40,0.0,0.0
+LeWM + Gaussian noise,3,detour,45,0.0,0.0
+LeWM + Gaussian noise,3,detour,50,0.29875,0.34
+LeWM + Gaussian noise,3,detour,55,0.96875,0.95
+LeWM + Gaussian noise,3,detour,60,0.9925,0.95
+LeWM + Gaussian noise,3,detour,65,0.99625,0.95
+LeWM + Gaussian noise,3,detour,70,0.998125,0.95
+LeWM + Gaussian noise,3,detour,75,0.999375,0.95
+LeWM + Gaussian noise,3,detour,80,0.999375,0.95
+LeWM + Gaussian noise,3,detour,85,0.999375,0.95
+LeWM + Gaussian noise,3,detour,90,1.0,0.95
+LeWM + Gaussian noise,3,detour,95,1.0,0.95
+LeWM + Gaussian noise,3,detour,100,1.0,0.95
+LeWM + Gaussian noise,3,detour,105,1.0,0.95
+LeWM + Gaussian noise,3,detour,110,1.0,0.95
+LeWM + Gaussian noise,3,detour,115,1.0,0.95
+LeWM + Gaussian noise,3,detour,120,1.0,0.95
+LeWM + Gaussian noise,3,detour,125,1.0,0.95
+LeWM + Gaussian noise,3,detour,130,1.0,0.95
+LeWM + Gaussian noise,3,detour,135,1.0,0.95
+LeWM + Gaussian noise,3,detour,140,1.0,0.95
+LeWM + Gaussian noise,3,detour,145,1.0,0.95
+LeWM + Gaussian noise,3,detour,150,1.0,0.95
+LeWM + Gaussian noise,3,detour,155,1.0,0.95
+LeWM + Gaussian noise,3,detour,160,1.0,0.95
+LeWM + Gaussian noise,3,detour,165,1.0,0.95
+LeWM + Gaussian noise,3,detour,170,1.0,0.95
+LeWM + Gaussian noise,3,detour,175,1.0,0.95
+LeWM + Gaussian noise,3,detour,180,1.0,0.95
+LeWM + Gaussian noise,3,detour,185,1.0,0.95
+LeWM + Gaussian noise,3,detour,190,1.0,0.95
+LeWM + Gaussian noise,3,detour,195,1.0,0.95
+LeWM + Gaussian noise,3,detour,200,1.0,0.95
+LeWM + Gaussian noise,4,teleport route,5,0.0,0.0
+LeWM + Gaussian noise,4,teleport route,10,0.000625,0.05
+LeWM + Gaussian noise,4,teleport route,15,0.121875,0.4
+LeWM + Gaussian noise,4,teleport route,20,0.523125,0.46
+LeWM + Gaussian noise,4,teleport route,25,0.723125,0.46
+LeWM + Gaussian noise,4,teleport route,30,0.850625,0.46
+LeWM + Gaussian noise,4,teleport route,35,0.915625,0.46
+LeWM + Gaussian noise,4,teleport route,40,0.958125,0.46
+LeWM + Gaussian noise,4,teleport route,45,0.975,0.46
+LeWM + Gaussian noise,4,teleport route,50,0.985,0.46
+LeWM + Gaussian noise,4,teleport route,55,0.988125,0.46
+LeWM + Gaussian noise,4,teleport route,60,0.991875,0.46
+LeWM + Gaussian noise,4,teleport route,65,0.991875,0.46
+LeWM + Gaussian noise,4,teleport route,70,0.991875,0.46
+LeWM + Gaussian noise,4,teleport route,75,0.9925,0.46
+LeWM + Gaussian noise,4,teleport route,80,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,85,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,90,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,95,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,100,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,105,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,110,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,115,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,120,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,125,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,130,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,135,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,140,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,145,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,150,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,155,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,160,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,165,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,170,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,175,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,180,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,185,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,190,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,195,0.993125,0.46
+LeWM + Gaussian noise,4,teleport route,200,0.993125,0.46
+LeWM + Gaussian noise,4,detour,5,0.0,0.0
+LeWM + Gaussian noise,4,detour,10,0.0,0.0
+LeWM + Gaussian noise,4,detour,15,0.0,0.0
+LeWM + Gaussian noise,4,detour,20,0.0,0.0
+LeWM + Gaussian noise,4,detour,25,0.0,0.0
+LeWM + Gaussian noise,4,detour,30,0.0,0.0
+LeWM + Gaussian noise,4,detour,35,0.0,0.0
+LeWM + Gaussian noise,4,detour,40,0.0,0.0
+LeWM + Gaussian noise,4,detour,45,0.0,0.0
+LeWM + Gaussian noise,4,detour,50,0.0,0.0
+LeWM + Gaussian noise,4,detour,55,0.0,0.0
+LeWM + Gaussian noise,4,detour,60,0.0,0.0
+LeWM + Gaussian noise,4,detour,65,0.0,0.0
+LeWM + Gaussian noise,4,detour,70,0.0,0.0
+LeWM + Gaussian noise,4,detour,75,0.0,0.0
+LeWM + Gaussian noise,4,detour,80,0.0,0.0
+LeWM + Gaussian noise,4,detour,85,0.0,0.0
+LeWM + Gaussian noise,4,detour,90,0.526875,0.57
+LeWM + Gaussian noise,4,detour,95,0.983125,1.0
+LeWM + Gaussian noise,4,detour,100,0.9975,1.0
+LeWM + Gaussian noise,4,detour,105,0.99875,1.0
+LeWM + Gaussian noise,4,detour,110,1.0,1.0
+LeWM + Gaussian noise,4,detour,115,1.0,1.0
+LeWM + Gaussian noise,4,detour,120,1.0,1.0
+LeWM + Gaussian noise,4,detour,125,1.0,1.0
+LeWM + Gaussian noise,4,detour,130,1.0,1.0
+LeWM + Gaussian noise,4,detour,135,1.0,1.0
+LeWM + Gaussian noise,4,detour,140,1.0,1.0
+LeWM + Gaussian noise,4,detour,145,1.0,1.0
+LeWM + Gaussian noise,4,detour,150,1.0,1.0
+LeWM + Gaussian noise,4,detour,155,1.0,1.0
+LeWM + Gaussian noise,4,detour,160,1.0,1.0
+LeWM + Gaussian noise,4,detour,165,1.0,1.0
+LeWM + Gaussian noise,4,detour,170,1.0,1.0
+LeWM + Gaussian noise,4,detour,175,1.0,1.0
+LeWM + Gaussian noise,4,detour,180,1.0,1.0
+LeWM + Gaussian noise,4,detour,185,1.0,1.0
+LeWM + Gaussian noise,4,detour,190,1.0,1.0
+LeWM + Gaussian noise,4,detour,195,1.0,1.0
+LeWM + Gaussian noise,4,detour,200,1.0,1.0
+LeWM + Gaussian noise,5,teleport route,5,0.0,0.03
+LeWM + Gaussian noise,5,teleport route,10,0.071875,0.35
+LeWM + Gaussian noise,5,teleport route,15,0.415625,0.35
+LeWM + Gaussian noise,5,teleport route,20,0.436875,0.35
+LeWM + Gaussian noise,5,teleport route,25,0.438125,0.35
+LeWM + Gaussian noise,5,teleport route,30,0.44125,0.35
+LeWM + Gaussian noise,5,teleport route,35,0.441875,0.35
+LeWM + Gaussian noise,5,teleport route,40,0.441875,0.35
+LeWM + Gaussian noise,5,teleport route,45,0.441875,0.35
+LeWM + Gaussian noise,5,teleport route,50,0.441875,0.35
+LeWM + Gaussian noise,5,teleport route,55,0.441875,0.35
+LeWM + Gaussian noise,5,teleport route,60,0.441875,0.35
+LeWM + Gaussian noise,5,teleport route,65,0.441875,0.35
+LeWM + Gaussian noise,5,teleport route,70,0.443125,0.45
+LeWM + Gaussian noise,5,teleport route,75,0.475,0.46
+LeWM + Gaussian noise,5,teleport route,80,0.5525,0.46
+LeWM + Gaussian noise,5,teleport route,85,0.57125,0.46
+LeWM + Gaussian noise,5,teleport route,90,0.573125,0.46
+LeWM + Gaussian noise,5,teleport route,95,0.57375,0.46
+LeWM + Gaussian noise,5,teleport route,100,0.57375,0.46
+LeWM + Gaussian noise,5,teleport route,105,0.57375,0.46
+LeWM + Gaussian noise,5,teleport route,110,0.57375,0.46
+LeWM + Gaussian noise,5,teleport route,115,0.57375,0.46
+LeWM + Gaussian noise,5,teleport route,120,0.57375,0.46
+LeWM + Gaussian noise,5,teleport route,125,0.57375,0.46
+LeWM + Gaussian noise,5,teleport route,130,0.57375,0.46
+LeWM + Gaussian noise,5,teleport route,135,0.57375,0.49
+LeWM + Gaussian noise,5,teleport route,140,0.58625,0.49
+LeWM + Gaussian noise,5,teleport route,145,0.631875,0.49
+LeWM + Gaussian noise,5,teleport route,150,0.650625,0.49
+LeWM + Gaussian noise,5,teleport route,155,0.65625,0.49
+LeWM + Gaussian noise,5,teleport route,160,0.656875,0.49
+LeWM + Gaussian noise,5,teleport route,165,0.656875,0.49
+LeWM + Gaussian noise,5,teleport route,170,0.6575,0.49
+LeWM + Gaussian noise,5,teleport route,175,0.6575,0.49
+LeWM + Gaussian noise,5,teleport route,180,0.6575,0.49
+LeWM + Gaussian noise,5,teleport route,185,0.6575,0.49
+LeWM + Gaussian noise,5,teleport route,190,0.6575,0.49
+LeWM + Gaussian noise,5,teleport route,195,0.6575,0.49
+LeWM + Gaussian noise,5,teleport route,200,0.6575,0.49
+LeWM + Gaussian noise,5,detour,5,0.0,0.0
+LeWM + Gaussian noise,5,detour,10,0.0,0.0
+LeWM + Gaussian noise,5,detour,15,0.0,0.0
+LeWM + Gaussian noise,5,detour,20,0.0,0.0
+LeWM + Gaussian noise,5,detour,25,0.0,0.0
+LeWM + Gaussian noise,5,detour,30,0.0,0.0
+LeWM + Gaussian noise,5,detour,35,0.0,0.0
+LeWM + Gaussian noise,5,detour,40,0.0,0.0
+LeWM + Gaussian noise,5,detour,45,0.0,0.0
+LeWM + Gaussian noise,5,detour,50,0.0,0.0
+LeWM + Gaussian noise,5,detour,55,0.0,0.0
+LeWM + Gaussian noise,5,detour,60,0.0,0.0
+LeWM + Gaussian noise,5,detour,65,0.0,0.0
+LeWM + Gaussian noise,5,detour,70,0.0,0.0
+LeWM + Gaussian noise,5,detour,75,0.0,0.0
+LeWM + Gaussian noise,5,detour,80,0.0,0.0
+LeWM + Gaussian noise,5,detour,85,0.0,0.0
+LeWM + Gaussian noise,5,detour,90,0.0,0.0
+LeWM + Gaussian noise,5,detour,95,0.30875,0.25
+LeWM + Gaussian noise,5,detour,100,0.9825,1.0
+LeWM + Gaussian noise,5,detour,105,0.9975,1.0
+LeWM + Gaussian noise,5,detour,110,1.0,1.0
+LeWM + Gaussian noise,5,detour,115,1.0,1.0
+LeWM + Gaussian noise,5,detour,120,1.0,1.0
+LeWM + Gaussian noise,5,detour,125,1.0,1.0
+LeWM + Gaussian noise,5,detour,130,1.0,1.0
+LeWM + Gaussian noise,5,detour,135,1.0,1.0
+LeWM + Gaussian noise,5,detour,140,1.0,1.0
+LeWM + Gaussian noise,5,detour,145,1.0,1.0
+LeWM + Gaussian noise,5,detour,150,1.0,1.0
+LeWM + Gaussian noise,5,detour,155,1.0,1.0
+LeWM + Gaussian noise,5,detour,160,1.0,1.0
+LeWM + Gaussian noise,5,detour,165,1.0,1.0
+LeWM + Gaussian noise,5,detour,170,1.0,1.0
+LeWM + Gaussian noise,5,detour,175,1.0,1.0
+LeWM + Gaussian noise,5,detour,180,1.0,1.0
+LeWM + Gaussian noise,5,detour,185,1.0,1.0
+LeWM + Gaussian noise,5,detour,190,1.0,1.0
+LeWM + Gaussian noise,5,detour,195,1.0,1.0
+LeWM + Gaussian noise,5,detour,200,1.0,1.0
+seq-flow K=2,1,teleport route,5,0.0,0.0
+seq-flow K=2,1,teleport route,10,0.0,0.0
+seq-flow K=2,1,teleport route,15,0.0,0.0
+seq-flow K=2,1,teleport route,20,0.0,0.0
+seq-flow K=2,1,teleport route,25,0.0,0.0
+seq-flow K=2,1,teleport route,30,0.0,0.0
+seq-flow K=2,1,teleport route,35,0.0,0.0
+seq-flow K=2,1,teleport route,40,0.0,0.0
+seq-flow K=2,1,teleport route,45,0.0,0.0
+seq-flow K=2,1,teleport route,50,0.0,0.0
+seq-flow K=2,1,teleport route,55,0.0,0.0
+seq-flow K=2,1,teleport route,60,0.2275,0.34
+seq-flow K=2,1,teleport route,65,0.26625,0.35
+seq-flow K=2,1,teleport route,70,0.26625,0.35
+seq-flow K=2,1,teleport route,75,0.26625,0.35
+seq-flow K=2,1,teleport route,80,0.2675,0.35
+seq-flow K=2,1,teleport route,85,0.2725,0.35
+seq-flow K=2,1,teleport route,90,0.27375,0.35
+seq-flow K=2,1,teleport route,95,0.27625,0.35
+seq-flow K=2,1,teleport route,100,0.278125,0.35
+seq-flow K=2,1,teleport route,105,0.27875,0.35
+seq-flow K=2,1,teleport route,110,0.27875,0.35
+seq-flow K=2,1,teleport route,115,0.28,0.35
+seq-flow K=2,1,teleport route,120,0.299375,0.36
+seq-flow K=2,1,teleport route,125,0.369375,0.42
+seq-flow K=2,1,teleport route,130,0.37375,0.42
+seq-flow K=2,1,teleport route,135,0.374375,0.42
+seq-flow K=2,1,teleport route,140,0.375625,0.42
+seq-flow K=2,1,teleport route,145,0.3775,0.42
+seq-flow K=2,1,teleport route,150,0.380625,0.42
+seq-flow K=2,1,teleport route,155,0.38125,0.42
+seq-flow K=2,1,teleport route,160,0.381875,0.42
+seq-flow K=2,1,teleport route,165,0.381875,0.42
+seq-flow K=2,1,teleport route,170,0.3825,0.42
+seq-flow K=2,1,teleport route,175,0.383125,0.42
+seq-flow K=2,1,teleport route,180,0.384375,0.42
+seq-flow K=2,1,teleport route,185,0.40625,0.45
+seq-flow K=2,1,teleport route,190,0.410625,0.47
+seq-flow K=2,1,teleport route,195,0.4125,0.47
+seq-flow K=2,1,teleport route,200,0.41375,0.47
+seq-flow K=2,1,detour,5,0.0,0.0
+seq-flow K=2,1,detour,10,0.0,0.0
+seq-flow K=2,1,detour,15,0.0,0.0
+seq-flow K=2,1,detour,20,0.0,0.0
+seq-flow K=2,1,detour,25,0.0,0.0
+seq-flow K=2,1,detour,30,0.0,0.0
+seq-flow K=2,1,detour,35,0.0,0.0
+seq-flow K=2,1,detour,40,0.0,0.0
+seq-flow K=2,1,detour,45,0.0,0.0
+seq-flow K=2,1,detour,50,0.0,0.0
+seq-flow K=2,1,detour,55,0.0,0.0
+seq-flow K=2,1,detour,60,0.0,0.0
+seq-flow K=2,1,detour,65,0.0,0.0
+seq-flow K=2,1,detour,70,0.0,0.0
+seq-flow K=2,1,detour,75,0.0,0.0
+seq-flow K=2,1,detour,80,0.89125,0.88
+seq-flow K=2,1,detour,85,0.975625,1.0
+seq-flow K=2,1,detour,90,0.9925,1.0
+seq-flow K=2,1,detour,95,0.996875,1.0
+seq-flow K=2,1,detour,100,0.9975,1.0
+seq-flow K=2,1,detour,105,0.998125,1.0
+seq-flow K=2,1,detour,110,0.998125,1.0
+seq-flow K=2,1,detour,115,0.998125,1.0
+seq-flow K=2,1,detour,120,0.998125,1.0
+seq-flow K=2,1,detour,125,0.998125,1.0
+seq-flow K=2,1,detour,130,0.998125,1.0
+seq-flow K=2,1,detour,135,0.998125,1.0
+seq-flow K=2,1,detour,140,0.998125,1.0
+seq-flow K=2,1,detour,145,0.998125,1.0
+seq-flow K=2,1,detour,150,0.998125,1.0
+seq-flow K=2,1,detour,155,0.998125,1.0
+seq-flow K=2,1,detour,160,0.998125,1.0
+seq-flow K=2,1,detour,165,0.998125,1.0
+seq-flow K=2,1,detour,170,0.998125,1.0
+seq-flow K=2,1,detour,175,0.998125,1.0
+seq-flow K=2,1,detour,180,0.998125,1.0
+seq-flow K=2,1,detour,185,0.998125,1.0
+seq-flow K=2,1,detour,190,0.998125,1.0
+seq-flow K=2,1,detour,195,0.998125,1.0
+seq-flow K=2,1,detour,200,0.99875,1.0
+seq-flow K=2,2,teleport route,5,0.0,0.0
+seq-flow K=2,2,teleport route,10,0.0,0.0
+seq-flow K=2,2,teleport route,15,0.0,0.0
+seq-flow K=2,2,teleport route,20,0.0,0.0
+seq-flow K=2,2,teleport route,25,0.0,0.0
+seq-flow K=2,2,teleport route,30,0.0,0.0
+seq-flow K=2,2,teleport route,35,0.0,0.0
+seq-flow K=2,2,teleport route,40,0.0,0.0
+seq-flow K=2,2,teleport route,45,0.0,0.0
+seq-flow K=2,2,teleport route,50,0.0,0.0
+seq-flow K=2,2,teleport route,55,0.84,0.84
+seq-flow K=2,2,teleport route,60,1.0,1.0
+seq-flow K=2,2,teleport route,65,1.0,1.0
+seq-flow K=2,2,teleport route,70,1.0,1.0
+seq-flow K=2,2,teleport route,75,1.0,1.0
+seq-flow K=2,2,teleport route,80,1.0,1.0
+seq-flow K=2,2,teleport route,85,1.0,1.0
+seq-flow K=2,2,teleport route,90,1.0,1.0
+seq-flow K=2,2,teleport route,95,1.0,1.0
+seq-flow K=2,2,teleport route,100,1.0,1.0
+seq-flow K=2,2,teleport route,105,1.0,1.0
+seq-flow K=2,2,teleport route,110,1.0,1.0
+seq-flow K=2,2,teleport route,115,1.0,1.0
+seq-flow K=2,2,teleport route,120,1.0,1.0
+seq-flow K=2,2,teleport route,125,1.0,1.0
+seq-flow K=2,2,teleport route,130,1.0,1.0
+seq-flow K=2,2,teleport route,135,1.0,1.0
+seq-flow K=2,2,teleport route,140,1.0,1.0
+seq-flow K=2,2,teleport route,145,1.0,1.0
+seq-flow K=2,2,teleport route,150,1.0,1.0
+seq-flow K=2,2,teleport route,155,1.0,1.0
+seq-flow K=2,2,teleport route,160,1.0,1.0
+seq-flow K=2,2,teleport route,165,1.0,1.0
+seq-flow K=2,2,teleport route,170,1.0,1.0
+seq-flow K=2,2,teleport route,175,1.0,1.0
+seq-flow K=2,2,teleport route,180,1.0,1.0
+seq-flow K=2,2,teleport route,185,1.0,1.0
+seq-flow K=2,2,teleport route,190,1.0,1.0
+seq-flow K=2,2,teleport route,195,1.0,1.0
+seq-flow K=2,2,teleport route,200,1.0,1.0
+seq-flow K=2,2,detour,5,0.0,0.0
+seq-flow K=2,2,detour,10,0.0,0.0
+seq-flow K=2,2,detour,15,0.0,0.0
+seq-flow K=2,2,detour,20,0.0,0.0
+seq-flow K=2,2,detour,25,0.0,0.0
+seq-flow K=2,2,detour,30,0.0,0.0
+seq-flow K=2,2,detour,35,0.0,0.0
+seq-flow K=2,2,detour,40,0.0,0.0
+seq-flow K=2,2,detour,45,0.0,0.0
+seq-flow K=2,2,detour,50,0.0,0.0
+seq-flow K=2,2,detour,55,0.851875,0.84
+seq-flow K=2,2,detour,60,0.99875,1.0
+seq-flow K=2,2,detour,65,0.999375,1.0
+seq-flow K=2,2,detour,70,1.0,1.0
+seq-flow K=2,2,detour,75,1.0,1.0
+seq-flow K=2,2,detour,80,1.0,1.0
+seq-flow K=2,2,detour,85,1.0,1.0
+seq-flow K=2,2,detour,90,1.0,1.0
+seq-flow K=2,2,detour,95,1.0,1.0
+seq-flow K=2,2,detour,100,1.0,1.0
+seq-flow K=2,2,detour,105,1.0,1.0
+seq-flow K=2,2,detour,110,1.0,1.0
+seq-flow K=2,2,detour,115,1.0,1.0
+seq-flow K=2,2,detour,120,1.0,1.0
+seq-flow K=2,2,detour,125,1.0,1.0
+seq-flow K=2,2,detour,130,1.0,1.0
+seq-flow K=2,2,detour,135,1.0,1.0
+seq-flow K=2,2,detour,140,1.0,1.0
+seq-flow K=2,2,detour,145,1.0,1.0
+seq-flow K=2,2,detour,150,1.0,1.0
+seq-flow K=2,2,detour,155,1.0,1.0
+seq-flow K=2,2,detour,160,1.0,1.0
+seq-flow K=2,2,detour,165,1.0,1.0
+seq-flow K=2,2,detour,170,1.0,1.0
+seq-flow K=2,2,detour,175,1.0,1.0
+seq-flow K=2,2,detour,180,1.0,1.0
+seq-flow K=2,2,detour,185,1.0,1.0
+seq-flow K=2,2,detour,190,1.0,1.0
+seq-flow K=2,2,detour,195,1.0,1.0
+seq-flow K=2,2,detour,200,1.0,1.0
+seq-flow K=2,3,teleport route,5,0.013125,0.04
+seq-flow K=2,3,teleport route,10,0.326875,0.41
+seq-flow K=2,3,teleport route,15,0.4025,0.48
+seq-flow K=2,3,teleport route,20,0.41625,0.49
+seq-flow K=2,3,teleport route,25,0.419375,0.49
+seq-flow K=2,3,teleport route,30,0.420625,0.49
+seq-flow K=2,3,teleport route,35,0.425625,0.49
+seq-flow K=2,3,teleport route,40,0.44125,0.49
+seq-flow K=2,3,teleport route,45,0.445,0.49
+seq-flow K=2,3,teleport route,50,0.44625,0.49
+seq-flow K=2,3,teleport route,55,0.446875,0.49
+seq-flow K=2,3,teleport route,60,0.446875,0.49
+seq-flow K=2,3,teleport route,65,0.449375,0.49
+seq-flow K=2,3,teleport route,70,0.45,0.49
+seq-flow K=2,3,teleport route,75,0.45,0.49
+seq-flow K=2,3,teleport route,80,0.45,0.49
+seq-flow K=2,3,teleport route,85,0.45,0.49
+seq-flow K=2,3,teleport route,90,0.45,0.49
+seq-flow K=2,3,teleport route,95,0.45,0.49
+seq-flow K=2,3,teleport route,100,0.45,0.49
+seq-flow K=2,3,teleport route,105,0.45,0.49
+seq-flow K=2,3,teleport route,110,0.450625,0.49
+seq-flow K=2,3,teleport route,115,0.450625,0.49
+seq-flow K=2,3,teleport route,120,0.45125,0.49
+seq-flow K=2,3,teleport route,125,0.45125,0.49
+seq-flow K=2,3,teleport route,130,0.45125,0.49
+seq-flow K=2,3,teleport route,135,0.45125,0.49
+seq-flow K=2,3,teleport route,140,0.45125,0.49
+seq-flow K=2,3,teleport route,145,0.45125,0.49
+seq-flow K=2,3,teleport route,150,0.45125,0.49
+seq-flow K=2,3,teleport route,155,0.45125,0.49
+seq-flow K=2,3,teleport route,160,0.45125,0.49
+seq-flow K=2,3,teleport route,165,0.4525,0.49
+seq-flow K=2,3,teleport route,170,0.4525,0.49
+seq-flow K=2,3,teleport route,175,0.4525,0.49
+seq-flow K=2,3,teleport route,180,0.45375,0.49
+seq-flow K=2,3,teleport route,185,0.45375,0.49
+seq-flow K=2,3,teleport route,190,0.45375,0.49
+seq-flow K=2,3,teleport route,195,0.45375,0.49
+seq-flow K=2,3,teleport route,200,0.45375,0.49
+seq-flow K=2,3,detour,5,0.0,0.0
+seq-flow K=2,3,detour,10,0.0,0.0
+seq-flow K=2,3,detour,15,0.0,0.0
+seq-flow K=2,3,detour,20,0.0,0.0
+seq-flow K=2,3,detour,25,0.0,0.0
+seq-flow K=2,3,detour,30,0.0,0.0
+seq-flow K=2,3,detour,35,0.0,0.0
+seq-flow K=2,3,detour,40,0.0,0.0
+seq-flow K=2,3,detour,45,0.0,0.0
+seq-flow K=2,3,detour,50,0.529375,0.34
+seq-flow K=2,3,detour,55,0.98125,0.95
+seq-flow K=2,3,detour,60,0.99125,0.95
+seq-flow K=2,3,detour,65,0.993125,0.95
+seq-flow K=2,3,detour,70,0.993125,0.95
+seq-flow K=2,3,detour,75,0.993125,0.95
+seq-flow K=2,3,detour,80,0.993125,0.95
+seq-flow K=2,3,detour,85,0.993125,0.95
+seq-flow K=2,3,detour,90,0.993125,0.95
+seq-flow K=2,3,detour,95,0.993125,0.95
+seq-flow K=2,3,detour,100,0.993125,0.95
+seq-flow K=2,3,detour,105,0.993125,0.95
+seq-flow K=2,3,detour,110,0.993125,0.95
+seq-flow K=2,3,detour,115,0.993125,0.95
+seq-flow K=2,3,detour,120,0.993125,0.95
+seq-flow K=2,3,detour,125,0.993125,0.95
+seq-flow K=2,3,detour,130,0.99375,0.95
+seq-flow K=2,3,detour,135,0.99375,0.95
+seq-flow K=2,3,detour,140,0.995,0.95
+seq-flow K=2,3,detour,145,0.995625,0.95
+seq-flow K=2,3,detour,150,0.995625,0.95
+seq-flow K=2,3,detour,155,0.995625,0.95
+seq-flow K=2,3,detour,160,0.995625,0.95
+seq-flow K=2,3,detour,165,0.995625,0.95
+seq-flow K=2,3,detour,170,0.99625,0.95
+seq-flow K=2,3,detour,175,0.99625,0.95
+seq-flow K=2,3,detour,180,0.99625,0.95
+seq-flow K=2,3,detour,185,0.99625,0.95
+seq-flow K=2,3,detour,190,0.99625,0.95
+seq-flow K=2,3,detour,195,0.99625,0.95
+seq-flow K=2,3,detour,200,0.99625,0.95
+seq-flow K=2,4,teleport route,5,0.0,0.0
+seq-flow K=2,4,teleport route,10,0.078125,0.05
+seq-flow K=2,4,teleport route,15,0.356875,0.4
+seq-flow K=2,4,teleport route,20,0.410625,0.46
+seq-flow K=2,4,teleport route,25,0.421875,0.46
+seq-flow K=2,4,teleport route,30,0.424375,0.46
+seq-flow K=2,4,teleport route,35,0.426875,0.46
+seq-flow K=2,4,teleport route,40,0.434375,0.46
+seq-flow K=2,4,teleport route,45,0.44875,0.46
+seq-flow K=2,4,teleport route,50,0.45875,0.46
+seq-flow K=2,4,teleport route,55,0.460625,0.46
+seq-flow K=2,4,teleport route,60,0.460625,0.46
+seq-flow K=2,4,teleport route,65,0.46125,0.46
+seq-flow K=2,4,teleport route,70,0.4625,0.46
+seq-flow K=2,4,teleport route,75,0.4625,0.46
+seq-flow K=2,4,teleport route,80,0.46375,0.46
+seq-flow K=2,4,teleport route,85,0.46375,0.46
+seq-flow K=2,4,teleport route,90,0.464375,0.46
+seq-flow K=2,4,teleport route,95,0.464375,0.46
+seq-flow K=2,4,teleport route,100,0.466875,0.46
+seq-flow K=2,4,teleport route,105,0.4675,0.46
+seq-flow K=2,4,teleport route,110,0.4675,0.46
+seq-flow K=2,4,teleport route,115,0.4675,0.46
+seq-flow K=2,4,teleport route,120,0.468125,0.46
+seq-flow K=2,4,teleport route,125,0.468125,0.46
+seq-flow K=2,4,teleport route,130,0.46875,0.46
+seq-flow K=2,4,teleport route,135,0.46875,0.46
+seq-flow K=2,4,teleport route,140,0.46875,0.46
+seq-flow K=2,4,teleport route,145,0.469375,0.46
+seq-flow K=2,4,teleport route,150,0.47,0.46
+seq-flow K=2,4,teleport route,155,0.470625,0.46
+seq-flow K=2,4,teleport route,160,0.470625,0.46
+seq-flow K=2,4,teleport route,165,0.470625,0.46
+seq-flow K=2,4,teleport route,170,0.470625,0.46
+seq-flow K=2,4,teleport route,175,0.470625,0.46
+seq-flow K=2,4,teleport route,180,0.470625,0.46
+seq-flow K=2,4,teleport route,185,0.470625,0.46
+seq-flow K=2,4,teleport route,190,0.470625,0.46
+seq-flow K=2,4,teleport route,195,0.470625,0.46
+seq-flow K=2,4,teleport route,200,0.470625,0.46
+seq-flow K=2,4,detour,5,0.0,0.0
+seq-flow K=2,4,detour,10,0.0,0.0
+seq-flow K=2,4,detour,15,0.0,0.0
+seq-flow K=2,4,detour,20,0.0,0.0
+seq-flow K=2,4,detour,25,0.0,0.0
+seq-flow K=2,4,detour,30,0.0,0.0
+seq-flow K=2,4,detour,35,0.0,0.0
+seq-flow K=2,4,detour,40,0.0,0.0
+seq-flow K=2,4,detour,45,0.0,0.0
+seq-flow K=2,4,detour,50,0.0,0.0
+seq-flow K=2,4,detour,55,0.0,0.0
+seq-flow K=2,4,detour,60,0.0,0.0
+seq-flow K=2,4,detour,65,0.0,0.0
+seq-flow K=2,4,detour,70,0.0,0.0
+seq-flow K=2,4,detour,75,0.0,0.0
+seq-flow K=2,4,detour,80,0.0,0.0
+seq-flow K=2,4,detour,85,0.0,0.0
+seq-flow K=2,4,detour,90,0.604375,0.57
+seq-flow K=2,4,detour,95,0.985625,1.0
+seq-flow K=2,4,detour,100,0.988125,1.0
+seq-flow K=2,4,detour,105,0.99125,1.0
+seq-flow K=2,4,detour,110,0.9975,1.0
+seq-flow K=2,4,detour,115,0.998125,1.0
+seq-flow K=2,4,detour,120,0.998125,1.0
+seq-flow K=2,4,detour,125,0.998125,1.0
+seq-flow K=2,4,detour,130,0.998125,1.0
+seq-flow K=2,4,detour,135,0.998125,1.0
+seq-flow K=2,4,detour,140,0.99875,1.0
+seq-flow K=2,4,detour,145,0.99875,1.0
+seq-flow K=2,4,detour,150,0.999375,1.0
+seq-flow K=2,4,detour,155,0.999375,1.0
+seq-flow K=2,4,detour,160,0.999375,1.0
+seq-flow K=2,4,detour,165,1.0,1.0
+seq-flow K=2,4,detour,170,1.0,1.0
+seq-flow K=2,4,detour,175,1.0,1.0
+seq-flow K=2,4,detour,180,1.0,1.0
+seq-flow K=2,4,detour,185,1.0,1.0
+seq-flow K=2,4,detour,190,1.0,1.0
+seq-flow K=2,4,detour,195,1.0,1.0
+seq-flow K=2,4,detour,200,1.0,1.0
+seq-flow K=2,5,teleport route,5,0.015,0.03
+seq-flow K=2,5,teleport route,10,0.27125,0.35
+seq-flow K=2,5,teleport route,15,0.281875,0.35
+seq-flow K=2,5,teleport route,20,0.281875,0.35
+seq-flow K=2,5,teleport route,25,0.281875,0.35
+seq-flow K=2,5,teleport route,30,0.28375,0.35
+seq-flow K=2,5,teleport route,35,0.285,0.35
+seq-flow K=2,5,teleport route,40,0.285625,0.35
+seq-flow K=2,5,teleport route,45,0.285625,0.35
+seq-flow K=2,5,teleport route,50,0.28625,0.35
+seq-flow K=2,5,teleport route,55,0.28625,0.35
+seq-flow K=2,5,teleport route,60,0.286875,0.35
+seq-flow K=2,5,teleport route,65,0.286875,0.35
+seq-flow K=2,5,teleport route,70,0.35625,0.45
+seq-flow K=2,5,teleport route,75,0.374375,0.46
+seq-flow K=2,5,teleport route,80,0.375625,0.46
+seq-flow K=2,5,teleport route,85,0.376875,0.46
+seq-flow K=2,5,teleport route,90,0.378125,0.46
+seq-flow K=2,5,teleport route,95,0.380625,0.46
+seq-flow K=2,5,teleport route,100,0.380625,0.46
+seq-flow K=2,5,teleport route,105,0.38125,0.46
+seq-flow K=2,5,teleport route,110,0.38125,0.46
+seq-flow K=2,5,teleport route,115,0.38125,0.46
+seq-flow K=2,5,teleport route,120,0.3825,0.46
+seq-flow K=2,5,teleport route,125,0.38375,0.46
+seq-flow K=2,5,teleport route,130,0.389375,0.46
+seq-flow K=2,5,teleport route,135,0.405625,0.49
+seq-flow K=2,5,teleport route,140,0.408125,0.49
+seq-flow K=2,5,teleport route,145,0.40875,0.49
+seq-flow K=2,5,teleport route,150,0.410625,0.49
+seq-flow K=2,5,teleport route,155,0.41125,0.49
+seq-flow K=2,5,teleport route,160,0.41125,0.49
+seq-flow K=2,5,teleport route,165,0.41125,0.49
+seq-flow K=2,5,teleport route,170,0.411875,0.49
+seq-flow K=2,5,teleport route,175,0.4125,0.49
+seq-flow K=2,5,teleport route,180,0.4125,0.49
+seq-flow K=2,5,teleport route,185,0.4125,0.49
+seq-flow K=2,5,teleport route,190,0.4125,0.49
+seq-flow K=2,5,teleport route,195,0.41875,0.49
+seq-flow K=2,5,teleport route,200,0.421875,0.49
+seq-flow K=2,5,detour,5,0.0,0.0
+seq-flow K=2,5,detour,10,0.0,0.0
+seq-flow K=2,5,detour,15,0.0,0.0
+seq-flow K=2,5,detour,20,0.0,0.0
+seq-flow K=2,5,detour,25,0.0,0.0
+seq-flow K=2,5,detour,30,0.0,0.0
+seq-flow K=2,5,detour,35,0.0,0.0
+seq-flow K=2,5,detour,40,0.0,0.0
+seq-flow K=2,5,detour,45,0.0,0.0
+seq-flow K=2,5,detour,50,0.0,0.0
+seq-flow K=2,5,detour,55,0.0,0.0
+seq-flow K=2,5,detour,60,0.0,0.0
+seq-flow K=2,5,detour,65,0.0,0.0
+seq-flow K=2,5,detour,70,0.0,0.0
+seq-flow K=2,5,detour,75,0.0,0.0
+seq-flow K=2,5,detour,80,0.0,0.0
+seq-flow K=2,5,detour,85,0.0,0.0
+seq-flow K=2,5,detour,90,0.0,0.0
+seq-flow K=2,5,detour,95,0.425,0.25
+seq-flow K=2,5,detour,100,0.964375,1.0
+seq-flow K=2,5,detour,105,0.986875,1.0
+seq-flow K=2,5,detour,110,0.9925,1.0
+seq-flow K=2,5,detour,115,0.99375,1.0
+seq-flow K=2,5,detour,120,0.99625,1.0
+seq-flow K=2,5,detour,125,0.9975,1.0
+seq-flow K=2,5,detour,130,0.9975,1.0
+seq-flow K=2,5,detour,135,0.9975,1.0
+seq-flow K=2,5,detour,140,0.9975,1.0
+seq-flow K=2,5,detour,145,0.9975,1.0
+seq-flow K=2,5,detour,150,0.9975,1.0
+seq-flow K=2,5,detour,155,0.9975,1.0
+seq-flow K=2,5,detour,160,0.9975,1.0
+seq-flow K=2,5,detour,165,0.9975,1.0
+seq-flow K=2,5,detour,170,0.9975,1.0
+seq-flow K=2,5,detour,175,0.9975,1.0
+seq-flow K=2,5,detour,180,0.9975,1.0
+seq-flow K=2,5,detour,185,0.9975,1.0
+seq-flow K=2,5,detour,190,0.9975,1.0
+seq-flow K=2,5,detour,195,0.9975,1.0
+seq-flow K=2,5,detour,200,0.9975,1.0
+seq-flow K=4,1,teleport route,5,0.0,0.0
+seq-flow K=4,1,teleport route,10,0.0,0.0
+seq-flow K=4,1,teleport route,15,0.0,0.0
+seq-flow K=4,1,teleport route,20,0.0,0.0
+seq-flow K=4,1,teleport route,25,0.0,0.0
+seq-flow K=4,1,teleport route,30,0.0,0.0
+seq-flow K=4,1,teleport route,35,0.0,0.0
+seq-flow K=4,1,teleport route,40,0.0,0.0
+seq-flow K=4,1,teleport route,45,0.0,0.0
+seq-flow K=4,1,teleport route,50,0.0,0.0
+seq-flow K=4,1,teleport route,55,0.0,0.0
+seq-flow K=4,1,teleport route,60,0.269375,0.34
+seq-flow K=4,1,teleport route,65,0.286875,0.35
+seq-flow K=4,1,teleport route,70,0.28875,0.35
+seq-flow K=4,1,teleport route,75,0.28875,0.35
+seq-flow K=4,1,teleport route,80,0.28875,0.35
+seq-flow K=4,1,teleport route,85,0.28875,0.35
+seq-flow K=4,1,teleport route,90,0.28875,0.35
+seq-flow K=4,1,teleport route,95,0.28875,0.35
+seq-flow K=4,1,teleport route,100,0.28875,0.35
+seq-flow K=4,1,teleport route,105,0.28875,0.35
+seq-flow K=4,1,teleport route,110,0.28875,0.35
+seq-flow K=4,1,teleport route,115,0.28875,0.35
+seq-flow K=4,1,teleport route,120,0.31,0.36
+seq-flow K=4,1,teleport route,125,0.375,0.42
+seq-flow K=4,1,teleport route,130,0.376875,0.42
+seq-flow K=4,1,teleport route,135,0.376875,0.42
+seq-flow K=4,1,teleport route,140,0.3775,0.42
+seq-flow K=4,1,teleport route,145,0.3775,0.42
+seq-flow K=4,1,teleport route,150,0.3775,0.42
+seq-flow K=4,1,teleport route,155,0.3775,0.42
+seq-flow K=4,1,teleport route,160,0.378125,0.42
+seq-flow K=4,1,teleport route,165,0.378125,0.42
+seq-flow K=4,1,teleport route,170,0.378125,0.42
+seq-flow K=4,1,teleport route,175,0.378125,0.42
+seq-flow K=4,1,teleport route,180,0.37875,0.42
+seq-flow K=4,1,teleport route,185,0.403125,0.45
+seq-flow K=4,1,teleport route,190,0.405625,0.47
+seq-flow K=4,1,teleport route,195,0.405625,0.47
+seq-flow K=4,1,teleport route,200,0.405625,0.47
+seq-flow K=4,1,detour,5,0.0,0.0
+seq-flow K=4,1,detour,10,0.0,0.0
+seq-flow K=4,1,detour,15,0.0,0.0
+seq-flow K=4,1,detour,20,0.0,0.0
+seq-flow K=4,1,detour,25,0.0,0.0
+seq-flow K=4,1,detour,30,0.0,0.0
+seq-flow K=4,1,detour,35,0.0,0.0
+seq-flow K=4,1,detour,40,0.0,0.0
+seq-flow K=4,1,detour,45,0.0,0.0
+seq-flow K=4,1,detour,50,0.0,0.0
+seq-flow K=4,1,detour,55,0.0,0.0
+seq-flow K=4,1,detour,60,0.0,0.0
+seq-flow K=4,1,detour,65,0.0,0.0
+seq-flow K=4,1,detour,70,0.0,0.0
+seq-flow K=4,1,detour,75,0.0,0.0
+seq-flow K=4,1,detour,80,0.865625,0.88
+seq-flow K=4,1,detour,85,0.97875,1.0
+seq-flow K=4,1,detour,90,0.98625,1.0
+seq-flow K=4,1,detour,95,0.989375,1.0
+seq-flow K=4,1,detour,100,0.989375,1.0
+seq-flow K=4,1,detour,105,0.989375,1.0
+seq-flow K=4,1,detour,110,0.989375,1.0
+seq-flow K=4,1,detour,115,0.989375,1.0
+seq-flow K=4,1,detour,120,0.989375,1.0
+seq-flow K=4,1,detour,125,0.989375,1.0
+seq-flow K=4,1,detour,130,0.989375,1.0
+seq-flow K=4,1,detour,135,0.989375,1.0
+seq-flow K=4,1,detour,140,0.989375,1.0
+seq-flow K=4,1,detour,145,0.989375,1.0
+seq-flow K=4,1,detour,150,0.989375,1.0
+seq-flow K=4,1,detour,155,0.990625,1.0
+seq-flow K=4,1,detour,160,0.99125,1.0
+seq-flow K=4,1,detour,165,0.99125,1.0
+seq-flow K=4,1,detour,170,0.99125,1.0
+seq-flow K=4,1,detour,175,0.99125,1.0
+seq-flow K=4,1,detour,180,0.99125,1.0
+seq-flow K=4,1,detour,185,0.991875,1.0
+seq-flow K=4,1,detour,190,0.991875,1.0
+seq-flow K=4,1,detour,195,0.9925,1.0
+seq-flow K=4,1,detour,200,0.993125,1.0
+seq-flow K=4,2,teleport route,5,0.0,0.0
+seq-flow K=4,2,teleport route,10,0.0,0.0
+seq-flow K=4,2,teleport route,15,0.0,0.0
+seq-flow K=4,2,teleport route,20,0.0,0.0
+seq-flow K=4,2,teleport route,25,0.0,0.0
+seq-flow K=4,2,teleport route,30,0.0,0.0
+seq-flow K=4,2,teleport route,35,0.0,0.0
+seq-flow K=4,2,teleport route,40,0.0,0.0
+seq-flow K=4,2,teleport route,45,0.0,0.0
+seq-flow K=4,2,teleport route,50,0.0,0.0
+seq-flow K=4,2,teleport route,55,0.7675,0.84
+seq-flow K=4,2,teleport route,60,1.0,1.0
+seq-flow K=4,2,teleport route,65,1.0,1.0
+seq-flow K=4,2,teleport route,70,1.0,1.0
+seq-flow K=4,2,teleport route,75,1.0,1.0
+seq-flow K=4,2,teleport route,80,1.0,1.0
+seq-flow K=4,2,teleport route,85,1.0,1.0
+seq-flow K=4,2,teleport route,90,1.0,1.0
+seq-flow K=4,2,teleport route,95,1.0,1.0
+seq-flow K=4,2,teleport route,100,1.0,1.0
+seq-flow K=4,2,teleport route,105,1.0,1.0
+seq-flow K=4,2,teleport route,110,1.0,1.0
+seq-flow K=4,2,teleport route,115,1.0,1.0
+seq-flow K=4,2,teleport route,120,1.0,1.0
+seq-flow K=4,2,teleport route,125,1.0,1.0
+seq-flow K=4,2,teleport route,130,1.0,1.0
+seq-flow K=4,2,teleport route,135,1.0,1.0
+seq-flow K=4,2,teleport route,140,1.0,1.0
+seq-flow K=4,2,teleport route,145,1.0,1.0
+seq-flow K=4,2,teleport route,150,1.0,1.0
+seq-flow K=4,2,teleport route,155,1.0,1.0
+seq-flow K=4,2,teleport route,160,1.0,1.0
+seq-flow K=4,2,teleport route,165,1.0,1.0
+seq-flow K=4,2,teleport route,170,1.0,1.0
+seq-flow K=4,2,teleport route,175,1.0,1.0
+seq-flow K=4,2,teleport route,180,1.0,1.0
+seq-flow K=4,2,teleport route,185,1.0,1.0
+seq-flow K=4,2,teleport route,190,1.0,1.0
+seq-flow K=4,2,teleport route,195,1.0,1.0
+seq-flow K=4,2,teleport route,200,1.0,1.0
+seq-flow K=4,2,detour,5,0.0,0.0
+seq-flow K=4,2,detour,10,0.0,0.0
+seq-flow K=4,2,detour,15,0.0,0.0
+seq-flow K=4,2,detour,20,0.0,0.0
+seq-flow K=4,2,detour,25,0.0,0.0
+seq-flow K=4,2,detour,30,0.0,0.0
+seq-flow K=4,2,detour,35,0.0,0.0
+seq-flow K=4,2,detour,40,0.0,0.0
+seq-flow K=4,2,detour,45,0.0,0.0
+seq-flow K=4,2,detour,50,0.0,0.0
+seq-flow K=4,2,detour,55,0.756875,0.84
+seq-flow K=4,2,detour,60,1.0,1.0
+seq-flow K=4,2,detour,65,1.0,1.0
+seq-flow K=4,2,detour,70,1.0,1.0
+seq-flow K=4,2,detour,75,1.0,1.0
+seq-flow K=4,2,detour,80,1.0,1.0
+seq-flow K=4,2,detour,85,1.0,1.0
+seq-flow K=4,2,detour,90,1.0,1.0
+seq-flow K=4,2,detour,95,1.0,1.0
+seq-flow K=4,2,detour,100,1.0,1.0
+seq-flow K=4,2,detour,105,1.0,1.0
+seq-flow K=4,2,detour,110,1.0,1.0
+seq-flow K=4,2,detour,115,1.0,1.0
+seq-flow K=4,2,detour,120,1.0,1.0
+seq-flow K=4,2,detour,125,1.0,1.0
+seq-flow K=4,2,detour,130,1.0,1.0
+seq-flow K=4,2,detour,135,1.0,1.0
+seq-flow K=4,2,detour,140,1.0,1.0
+seq-flow K=4,2,detour,145,1.0,1.0
+seq-flow K=4,2,detour,150,1.0,1.0
+seq-flow K=4,2,detour,155,1.0,1.0
+seq-flow K=4,2,detour,160,1.0,1.0
+seq-flow K=4,2,detour,165,1.0,1.0
+seq-flow K=4,2,detour,170,1.0,1.0
+seq-flow K=4,2,detour,175,1.0,1.0
+seq-flow K=4,2,detour,180,1.0,1.0
+seq-flow K=4,2,detour,185,1.0,1.0
+seq-flow K=4,2,detour,190,1.0,1.0
+seq-flow K=4,2,detour,195,1.0,1.0
+seq-flow K=4,2,detour,200,1.0,1.0
+seq-flow K=4,3,teleport route,5,0.010625,0.04
+seq-flow K=4,3,teleport route,10,0.3675,0.41
+seq-flow K=4,3,teleport route,15,0.425,0.48
+seq-flow K=4,3,teleport route,20,0.435,0.49
+seq-flow K=4,3,teleport route,25,0.435625,0.49
+seq-flow K=4,3,teleport route,30,0.43625,0.49
+seq-flow K=4,3,teleport route,35,0.436875,0.49
+seq-flow K=4,3,teleport route,40,0.436875,0.49
+seq-flow K=4,3,teleport route,45,0.4375,0.49
+seq-flow K=4,3,teleport route,50,0.4375,0.49
+seq-flow K=4,3,teleport route,55,0.4375,0.49
+seq-flow K=4,3,teleport route,60,0.438125,0.49
+seq-flow K=4,3,teleport route,65,0.438125,0.49
+seq-flow K=4,3,teleport route,70,0.438125,0.49
+seq-flow K=4,3,teleport route,75,0.438125,0.49
+seq-flow K=4,3,teleport route,80,0.438125,0.49
+seq-flow K=4,3,teleport route,85,0.438125,0.49
+seq-flow K=4,3,teleport route,90,0.438125,0.49
+seq-flow K=4,3,teleport route,95,0.438125,0.49
+seq-flow K=4,3,teleport route,100,0.438125,0.49
+seq-flow K=4,3,teleport route,105,0.438125,0.49
+seq-flow K=4,3,teleport route,110,0.438125,0.49
+seq-flow K=4,3,teleport route,115,0.438125,0.49
+seq-flow K=4,3,teleport route,120,0.43875,0.49
+seq-flow K=4,3,teleport route,125,0.43875,0.49
+seq-flow K=4,3,teleport route,130,0.43875,0.49
+seq-flow K=4,3,teleport route,135,0.43875,0.49
+seq-flow K=4,3,teleport route,140,0.43875,0.49
+seq-flow K=4,3,teleport route,145,0.43875,0.49
+seq-flow K=4,3,teleport route,150,0.43875,0.49
+seq-flow K=4,3,teleport route,155,0.43875,0.49
+seq-flow K=4,3,teleport route,160,0.43875,0.49
+seq-flow K=4,3,teleport route,165,0.439375,0.49
+seq-flow K=4,3,teleport route,170,0.439375,0.49
+seq-flow K=4,3,teleport route,175,0.439375,0.49
+seq-flow K=4,3,teleport route,180,0.439375,0.49
+seq-flow K=4,3,teleport route,185,0.439375,0.49
+seq-flow K=4,3,teleport route,190,0.439375,0.49
+seq-flow K=4,3,teleport route,195,0.439375,0.49
+seq-flow K=4,3,teleport route,200,0.439375,0.49
+seq-flow K=4,3,detour,5,0.0,0.0
+seq-flow K=4,3,detour,10,0.0,0.0
+seq-flow K=4,3,detour,15,0.0,0.0
+seq-flow K=4,3,detour,20,0.0,0.0
+seq-flow K=4,3,detour,25,0.0,0.0
+seq-flow K=4,3,detour,30,0.0,0.0
+seq-flow K=4,3,detour,35,0.0,0.0
+seq-flow K=4,3,detour,40,0.0,0.0
+seq-flow K=4,3,detour,45,0.0,0.0
+seq-flow K=4,3,detour,50,0.555625,0.34
+seq-flow K=4,3,detour,55,0.984375,0.95
+seq-flow K=4,3,detour,60,0.99,0.95
+seq-flow K=4,3,detour,65,0.991875,0.95
+seq-flow K=4,3,detour,70,0.991875,0.95
+seq-flow K=4,3,detour,75,0.991875,0.95
+seq-flow K=4,3,detour,80,0.991875,0.95
+seq-flow K=4,3,detour,85,0.991875,0.95
+seq-flow K=4,3,detour,90,0.991875,0.95
+seq-flow K=4,3,detour,95,0.991875,0.95
+seq-flow K=4,3,detour,100,0.991875,0.95
+seq-flow K=4,3,detour,105,0.991875,0.95
+seq-flow K=4,3,detour,110,0.991875,0.95
+seq-flow K=4,3,detour,115,0.991875,0.95
+seq-flow K=4,3,detour,120,0.99375,0.95
+seq-flow K=4,3,detour,125,0.994375,0.95
+seq-flow K=4,3,detour,130,0.994375,0.95
+seq-flow K=4,3,detour,135,0.994375,0.95
+seq-flow K=4,3,detour,140,0.995,0.95
+seq-flow K=4,3,detour,145,0.995625,0.95
+seq-flow K=4,3,detour,150,0.995625,0.95
+seq-flow K=4,3,detour,155,0.995625,0.95
+seq-flow K=4,3,detour,160,0.995625,0.95
+seq-flow K=4,3,detour,165,0.99625,0.95
+seq-flow K=4,3,detour,170,0.996875,0.95
+seq-flow K=4,3,detour,175,0.9975,0.95
+seq-flow K=4,3,detour,180,0.9975,0.95
+seq-flow K=4,3,detour,185,0.9975,0.95
+seq-flow K=4,3,detour,190,0.9975,0.95
+seq-flow K=4,3,detour,195,0.998125,0.95
+seq-flow K=4,3,detour,200,0.998125,0.95
+seq-flow K=4,4,teleport route,5,0.0,0.0
+seq-flow K=4,4,teleport route,10,0.089375,0.05
+seq-flow K=4,4,teleport route,15,0.420625,0.4
+seq-flow K=4,4,teleport route,20,0.470625,0.46
+seq-flow K=4,4,teleport route,25,0.476875,0.46
+seq-flow K=4,4,teleport route,30,0.478125,0.46
+seq-flow K=4,4,teleport route,35,0.47875,0.46
+seq-flow K=4,4,teleport route,40,0.47875,0.46
+seq-flow K=4,4,teleport route,45,0.479375,0.46
+seq-flow K=4,4,teleport route,50,0.479375,0.46
+seq-flow K=4,4,teleport route,55,0.479375,0.46
+seq-flow K=4,4,teleport route,60,0.479375,0.46
+seq-flow K=4,4,teleport route,65,0.479375,0.46
+seq-flow K=4,4,teleport route,70,0.479375,0.46
+seq-flow K=4,4,teleport route,75,0.479375,0.46
+seq-flow K=4,4,teleport route,80,0.48,0.46
+seq-flow K=4,4,teleport route,85,0.48,0.46
+seq-flow K=4,4,teleport route,90,0.48,0.46
+seq-flow K=4,4,teleport route,95,0.48,0.46
+seq-flow K=4,4,teleport route,100,0.48,0.46
+seq-flow K=4,4,teleport route,105,0.48,0.46
+seq-flow K=4,4,teleport route,110,0.48,0.46
+seq-flow K=4,4,teleport route,115,0.48,0.46
+seq-flow K=4,4,teleport route,120,0.48,0.46
+seq-flow K=4,4,teleport route,125,0.48,0.46
+seq-flow K=4,4,teleport route,130,0.48,0.46
+seq-flow K=4,4,teleport route,135,0.48,0.46
+seq-flow K=4,4,teleport route,140,0.48,0.46
+seq-flow K=4,4,teleport route,145,0.48,0.46
+seq-flow K=4,4,teleport route,150,0.48,0.46
+seq-flow K=4,4,teleport route,155,0.48,0.46
+seq-flow K=4,4,teleport route,160,0.48,0.46
+seq-flow K=4,4,teleport route,165,0.48,0.46
+seq-flow K=4,4,teleport route,170,0.48,0.46
+seq-flow K=4,4,teleport route,175,0.48,0.46
+seq-flow K=4,4,teleport route,180,0.48,0.46
+seq-flow K=4,4,teleport route,185,0.48,0.46
+seq-flow K=4,4,teleport route,190,0.48,0.46
+seq-flow K=4,4,teleport route,195,0.48,0.46
+seq-flow K=4,4,teleport route,200,0.48,0.46
+seq-flow K=4,4,detour,5,0.0,0.0
+seq-flow K=4,4,detour,10,0.0,0.0
+seq-flow K=4,4,detour,15,0.0,0.0
+seq-flow K=4,4,detour,20,0.0,0.0
+seq-flow K=4,4,detour,25,0.0,0.0
+seq-flow K=4,4,detour,30,0.0,0.0
+seq-flow K=4,4,detour,35,0.0,0.0
+seq-flow K=4,4,detour,40,0.0,0.0
+seq-flow K=4,4,detour,45,0.0,0.0
+seq-flow K=4,4,detour,50,0.0,0.0
+seq-flow K=4,4,detour,55,0.0,0.0
+seq-flow K=4,4,detour,60,0.0,0.0
+seq-flow K=4,4,detour,65,0.0,0.0
+seq-flow K=4,4,detour,70,0.0,0.0
+seq-flow K=4,4,detour,75,0.0,0.0
+seq-flow K=4,4,detour,80,0.0,0.0
+seq-flow K=4,4,detour,85,0.0,0.0
+seq-flow K=4,4,detour,90,0.4625,0.57
+seq-flow K=4,4,detour,95,0.9975,1.0
+seq-flow K=4,4,detour,100,0.9975,1.0
+seq-flow K=4,4,detour,105,0.998125,1.0
+seq-flow K=4,4,detour,110,0.999375,1.0
+seq-flow K=4,4,detour,115,0.999375,1.0
+seq-flow K=4,4,detour,120,0.999375,1.0
+seq-flow K=4,4,detour,125,0.999375,1.0
+seq-flow K=4,4,detour,130,0.999375,1.0
+seq-flow K=4,4,detour,135,1.0,1.0
+seq-flow K=4,4,detour,140,1.0,1.0
+seq-flow K=4,4,detour,145,1.0,1.0
+seq-flow K=4,4,detour,150,1.0,1.0
+seq-flow K=4,4,detour,155,1.0,1.0
+seq-flow K=4,4,detour,160,1.0,1.0
+seq-flow K=4,4,detour,165,1.0,1.0
+seq-flow K=4,4,detour,170,1.0,1.0
+seq-flow K=4,4,detour,175,1.0,1.0
+seq-flow K=4,4,detour,180,1.0,1.0
+seq-flow K=4,4,detour,185,1.0,1.0
+seq-flow K=4,4,detour,190,1.0,1.0
+seq-flow K=4,4,detour,195,1.0,1.0
+seq-flow K=4,4,detour,200,1.0,1.0
+seq-flow K=4,5,teleport route,5,0.030625,0.03
+seq-flow K=4,5,teleport route,10,0.2875,0.35
+seq-flow K=4,5,teleport route,15,0.290625,0.35
+seq-flow K=4,5,teleport route,20,0.291875,0.35
+seq-flow K=4,5,teleport route,25,0.2925,0.35
+seq-flow K=4,5,teleport route,30,0.2925,0.35
+seq-flow K=4,5,teleport route,35,0.2925,0.35
+seq-flow K=4,5,teleport route,40,0.294375,0.35
+seq-flow K=4,5,teleport route,45,0.294375,0.35
+seq-flow K=4,5,teleport route,50,0.294375,0.35
+seq-flow K=4,5,teleport route,55,0.294375,0.35
+seq-flow K=4,5,teleport route,60,0.294375,0.35
+seq-flow K=4,5,teleport route,65,0.295,0.35
+seq-flow K=4,5,teleport route,70,0.368125,0.45
+seq-flow K=4,5,teleport route,75,0.37125,0.46
+seq-flow K=4,5,teleport route,80,0.37125,0.46
+seq-flow K=4,5,teleport route,85,0.37125,0.46
+seq-flow K=4,5,teleport route,90,0.37125,0.46
+seq-flow K=4,5,teleport route,95,0.37125,0.46
+seq-flow K=4,5,teleport route,100,0.37125,0.46
+seq-flow K=4,5,teleport route,105,0.37125,0.46
+seq-flow K=4,5,teleport route,110,0.37125,0.46
+seq-flow K=4,5,teleport route,115,0.37125,0.46
+seq-flow K=4,5,teleport route,120,0.37125,0.46
+seq-flow K=4,5,teleport route,125,0.37125,0.46
+seq-flow K=4,5,teleport route,130,0.386875,0.46
+seq-flow K=4,5,teleport route,135,0.4025,0.49
+seq-flow K=4,5,teleport route,140,0.4025,0.49
+seq-flow K=4,5,teleport route,145,0.4025,0.49
+seq-flow K=4,5,teleport route,150,0.4025,0.49
+seq-flow K=4,5,teleport route,155,0.4025,0.49
+seq-flow K=4,5,teleport route,160,0.4025,0.49
+seq-flow K=4,5,teleport route,165,0.403125,0.49
+seq-flow K=4,5,teleport route,170,0.403125,0.49
+seq-flow K=4,5,teleport route,175,0.403125,0.49
+seq-flow K=4,5,teleport route,180,0.403125,0.49
+seq-flow K=4,5,teleport route,185,0.403125,0.49
+seq-flow K=4,5,teleport route,190,0.403125,0.49
+seq-flow K=4,5,teleport route,195,0.410625,0.49
+seq-flow K=4,5,teleport route,200,0.410625,0.49
+seq-flow K=4,5,detour,5,0.0,0.0
+seq-flow K=4,5,detour,10,0.0,0.0
+seq-flow K=4,5,detour,15,0.0,0.0
+seq-flow K=4,5,detour,20,0.0,0.0
+seq-flow K=4,5,detour,25,0.0,0.0
+seq-flow K=4,5,detour,30,0.0,0.0
+seq-flow K=4,5,detour,35,0.0,0.0
+seq-flow K=4,5,detour,40,0.0,0.0
+seq-flow K=4,5,detour,45,0.0,0.0
+seq-flow K=4,5,detour,50,0.0,0.0
+seq-flow K=4,5,detour,55,0.0,0.0
+seq-flow K=4,5,detour,60,0.0,0.0
+seq-flow K=4,5,detour,65,0.0,0.0
+seq-flow K=4,5,detour,70,0.0,0.0
+seq-flow K=4,5,detour,75,0.0,0.0
+seq-flow K=4,5,detour,80,0.0,0.0
+seq-flow K=4,5,detour,85,0.0,0.0
+seq-flow K=4,5,detour,90,0.0,0.0
+seq-flow K=4,5,detour,95,0.475,0.25
+seq-flow K=4,5,detour,100,0.955625,1.0
+seq-flow K=4,5,detour,105,0.978125,1.0
+seq-flow K=4,5,detour,110,0.9825,1.0
+seq-flow K=4,5,detour,115,0.985,1.0
+seq-flow K=4,5,detour,120,0.985,1.0
+seq-flow K=4,5,detour,125,0.985,1.0
+seq-flow K=4,5,detour,130,0.985,1.0
+seq-flow K=4,5,detour,135,0.985,1.0
+seq-flow K=4,5,detour,140,0.985,1.0
+seq-flow K=4,5,detour,145,0.985,1.0
+seq-flow K=4,5,detour,150,0.985,1.0
+seq-flow K=4,5,detour,155,0.985,1.0
+seq-flow K=4,5,detour,160,0.98625,1.0
+seq-flow K=4,5,detour,165,0.986875,1.0
+seq-flow K=4,5,detour,170,0.986875,1.0
+seq-flow K=4,5,detour,175,0.986875,1.0
+seq-flow K=4,5,detour,180,0.986875,1.0
+seq-flow K=4,5,detour,185,0.986875,1.0
+seq-flow K=4,5,detour,190,0.986875,1.0
+seq-flow K=4,5,detour,195,0.986875,1.0
+seq-flow K=4,5,detour,200,0.9875,1.0
+DF seq-flow K=2,1,teleport route,5,0.0,0.0
+DF seq-flow K=2,1,teleport route,10,0.0,0.0
+DF seq-flow K=2,1,teleport route,15,0.0,0.0
+DF seq-flow K=2,1,teleport route,20,0.0,0.0
+DF seq-flow K=2,1,teleport route,25,0.0,0.0
+DF seq-flow K=2,1,teleport route,30,0.0,0.0
+DF seq-flow K=2,1,teleport route,35,0.0,0.0
+DF seq-flow K=2,1,teleport route,40,0.0,0.0
+DF seq-flow K=2,1,teleport route,45,0.0,0.0
+DF seq-flow K=2,1,teleport route,50,0.0,0.0
+DF seq-flow K=2,1,teleport route,55,0.0,0.0
+DF seq-flow K=2,1,teleport route,60,0.22875,0.34
+DF seq-flow K=2,1,teleport route,65,0.285625,0.35
+DF seq-flow K=2,1,teleport route,70,0.28625,0.35
+DF seq-flow K=2,1,teleport route,75,0.290625,0.35
+DF seq-flow K=2,1,teleport route,80,0.2925,0.35
+DF seq-flow K=2,1,teleport route,85,0.294375,0.35
+DF seq-flow K=2,1,teleport route,90,0.298125,0.35
+DF seq-flow K=2,1,teleport route,95,0.29875,0.35
+DF seq-flow K=2,1,teleport route,100,0.299375,0.35
+DF seq-flow K=2,1,teleport route,105,0.299375,0.35
+DF seq-flow K=2,1,teleport route,110,0.299375,0.35
+DF seq-flow K=2,1,teleport route,115,0.299375,0.35
+DF seq-flow K=2,1,teleport route,120,0.308125,0.36
+DF seq-flow K=2,1,teleport route,125,0.379375,0.42
+DF seq-flow K=2,1,teleport route,130,0.384375,0.42
+DF seq-flow K=2,1,teleport route,135,0.385625,0.42
+DF seq-flow K=2,1,teleport route,140,0.3875,0.42
+DF seq-flow K=2,1,teleport route,145,0.388125,0.42
+DF seq-flow K=2,1,teleport route,150,0.39125,0.42
+DF seq-flow K=2,1,teleport route,155,0.393125,0.42
+DF seq-flow K=2,1,teleport route,160,0.393125,0.42
+DF seq-flow K=2,1,teleport route,165,0.393125,0.42
+DF seq-flow K=2,1,teleport route,170,0.39375,0.42
+DF seq-flow K=2,1,teleport route,175,0.39375,0.42
+DF seq-flow K=2,1,teleport route,180,0.39375,0.42
+DF seq-flow K=2,1,teleport route,185,0.4075,0.45
+DF seq-flow K=2,1,teleport route,190,0.409375,0.47
+DF seq-flow K=2,1,teleport route,195,0.41,0.47
+DF seq-flow K=2,1,teleport route,200,0.41125,0.47
+DF seq-flow K=2,1,detour,5,0.0,0.0
+DF seq-flow K=2,1,detour,10,0.0,0.0
+DF seq-flow K=2,1,detour,15,0.0,0.0
+DF seq-flow K=2,1,detour,20,0.0,0.0
+DF seq-flow K=2,1,detour,25,0.0,0.0
+DF seq-flow K=2,1,detour,30,0.0,0.0
+DF seq-flow K=2,1,detour,35,0.0,0.0
+DF seq-flow K=2,1,detour,40,0.0,0.0
+DF seq-flow K=2,1,detour,45,0.0,0.0
+DF seq-flow K=2,1,detour,50,0.0,0.0
+DF seq-flow K=2,1,detour,55,0.0,0.0
+DF seq-flow K=2,1,detour,60,0.0,0.0
+DF seq-flow K=2,1,detour,65,0.0,0.0
+DF seq-flow K=2,1,detour,70,0.0,0.0
+DF seq-flow K=2,1,detour,75,0.0,0.0
+DF seq-flow K=2,1,detour,80,0.835625,0.88
+DF seq-flow K=2,1,detour,85,0.985625,1.0
+DF seq-flow K=2,1,detour,90,0.986875,1.0
+DF seq-flow K=2,1,detour,95,0.988125,1.0
+DF seq-flow K=2,1,detour,100,0.989375,1.0
+DF seq-flow K=2,1,detour,105,0.99125,1.0
+DF seq-flow K=2,1,detour,110,0.993125,1.0
+DF seq-flow K=2,1,detour,115,0.99375,1.0
+DF seq-flow K=2,1,detour,120,0.995,1.0
+DF seq-flow K=2,1,detour,125,0.995,1.0
+DF seq-flow K=2,1,detour,130,0.995,1.0
+DF seq-flow K=2,1,detour,135,0.99625,1.0
+DF seq-flow K=2,1,detour,140,0.998125,1.0
+DF seq-flow K=2,1,detour,145,0.99875,1.0
+DF seq-flow K=2,1,detour,150,0.999375,1.0
+DF seq-flow K=2,1,detour,155,0.999375,1.0
+DF seq-flow K=2,1,detour,160,0.999375,1.0
+DF seq-flow K=2,1,detour,165,1.0,1.0
+DF seq-flow K=2,1,detour,170,1.0,1.0
+DF seq-flow K=2,1,detour,175,1.0,1.0
+DF seq-flow K=2,1,detour,180,1.0,1.0
+DF seq-flow K=2,1,detour,185,1.0,1.0
+DF seq-flow K=2,1,detour,190,1.0,1.0
+DF seq-flow K=2,1,detour,195,1.0,1.0
+DF seq-flow K=2,1,detour,200,1.0,1.0
+DF seq-flow K=2,2,teleport route,5,0.0,0.0
+DF seq-flow K=2,2,teleport route,10,0.0,0.0
+DF seq-flow K=2,2,teleport route,15,0.0,0.0
+DF seq-flow K=2,2,teleport route,20,0.0,0.0
+DF seq-flow K=2,2,teleport route,25,0.0,0.0
+DF seq-flow K=2,2,teleport route,30,0.0,0.0
+DF seq-flow K=2,2,teleport route,35,0.0,0.0
+DF seq-flow K=2,2,teleport route,40,0.0,0.0
+DF seq-flow K=2,2,teleport route,45,0.0,0.0
+DF seq-flow K=2,2,teleport route,50,0.0,0.0
+DF seq-flow K=2,2,teleport route,55,0.8025,0.84
+DF seq-flow K=2,2,teleport route,60,0.989375,1.0
+DF seq-flow K=2,2,teleport route,65,0.99375,1.0
+DF seq-flow K=2,2,teleport route,70,0.995,1.0
+DF seq-flow K=2,2,teleport route,75,0.9975,1.0
+DF seq-flow K=2,2,teleport route,80,0.998125,1.0
+DF seq-flow K=2,2,teleport route,85,0.998125,1.0
+DF seq-flow K=2,2,teleport route,90,0.998125,1.0
+DF seq-flow K=2,2,teleport route,95,0.998125,1.0
+DF seq-flow K=2,2,teleport route,100,0.99875,1.0
+DF seq-flow K=2,2,teleport route,105,0.999375,1.0
+DF seq-flow K=2,2,teleport route,110,0.999375,1.0
+DF seq-flow K=2,2,teleport route,115,0.999375,1.0
+DF seq-flow K=2,2,teleport route,120,1.0,1.0
+DF seq-flow K=2,2,teleport route,125,1.0,1.0
+DF seq-flow K=2,2,teleport route,130,1.0,1.0
+DF seq-flow K=2,2,teleport route,135,1.0,1.0
+DF seq-flow K=2,2,teleport route,140,1.0,1.0
+DF seq-flow K=2,2,teleport route,145,1.0,1.0
+DF seq-flow K=2,2,teleport route,150,1.0,1.0
+DF seq-flow K=2,2,teleport route,155,1.0,1.0
+DF seq-flow K=2,2,teleport route,160,1.0,1.0
+DF seq-flow K=2,2,teleport route,165,1.0,1.0
+DF seq-flow K=2,2,teleport route,170,1.0,1.0
+DF seq-flow K=2,2,teleport route,175,1.0,1.0
+DF seq-flow K=2,2,teleport route,180,1.0,1.0
+DF seq-flow K=2,2,teleport route,185,1.0,1.0
+DF seq-flow K=2,2,teleport route,190,1.0,1.0
+DF seq-flow K=2,2,teleport route,195,1.0,1.0
+DF seq-flow K=2,2,teleport route,200,1.0,1.0
+DF seq-flow K=2,2,detour,5,0.0,0.0
+DF seq-flow K=2,2,detour,10,0.0,0.0
+DF seq-flow K=2,2,detour,15,0.0,0.0
+DF seq-flow K=2,2,detour,20,0.0,0.0
+DF seq-flow K=2,2,detour,25,0.0,0.0
+DF seq-flow K=2,2,detour,30,0.0,0.0
+DF seq-flow K=2,2,detour,35,0.0,0.0
+DF seq-flow K=2,2,detour,40,0.0,0.0
+DF seq-flow K=2,2,detour,45,0.0,0.0
+DF seq-flow K=2,2,detour,50,0.0,0.0
+DF seq-flow K=2,2,detour,55,0.808125,0.84
+DF seq-flow K=2,2,detour,60,0.984375,1.0
+DF seq-flow K=2,2,detour,65,0.99125,1.0
+DF seq-flow K=2,2,detour,70,0.9925,1.0
+DF seq-flow K=2,2,detour,75,0.99375,1.0
+DF seq-flow K=2,2,detour,80,0.99375,1.0
+DF seq-flow K=2,2,detour,85,0.995,1.0
+DF seq-flow K=2,2,detour,90,0.9975,1.0
+DF seq-flow K=2,2,detour,95,0.99875,1.0
+DF seq-flow K=2,2,detour,100,0.99875,1.0
+DF seq-flow K=2,2,detour,105,0.999375,1.0
+DF seq-flow K=2,2,detour,110,0.999375,1.0
+DF seq-flow K=2,2,detour,115,1.0,1.0
+DF seq-flow K=2,2,detour,120,1.0,1.0
+DF seq-flow K=2,2,detour,125,1.0,1.0
+DF seq-flow K=2,2,detour,130,1.0,1.0
+DF seq-flow K=2,2,detour,135,1.0,1.0
+DF seq-flow K=2,2,detour,140,1.0,1.0
+DF seq-flow K=2,2,detour,145,1.0,1.0
+DF seq-flow K=2,2,detour,150,1.0,1.0
+DF seq-flow K=2,2,detour,155,1.0,1.0
+DF seq-flow K=2,2,detour,160,1.0,1.0
+DF seq-flow K=2,2,detour,165,1.0,1.0
+DF seq-flow K=2,2,detour,170,1.0,1.0
+DF seq-flow K=2,2,detour,175,1.0,1.0
+DF seq-flow K=2,2,detour,180,1.0,1.0
+DF seq-flow K=2,2,detour,185,1.0,1.0
+DF seq-flow K=2,2,detour,190,1.0,1.0
+DF seq-flow K=2,2,detour,195,1.0,1.0
+DF seq-flow K=2,2,detour,200,1.0,1.0
+DF seq-flow K=2,3,teleport route,5,0.010625,0.04
+DF seq-flow K=2,3,teleport route,10,0.304375,0.41
+DF seq-flow K=2,3,teleport route,15,0.37625,0.48
+DF seq-flow K=2,3,teleport route,20,0.394375,0.49
+DF seq-flow K=2,3,teleport route,25,0.396875,0.49
+DF seq-flow K=2,3,teleport route,30,0.398125,0.49
+DF seq-flow K=2,3,teleport route,35,0.40125,0.49
+DF seq-flow K=2,3,teleport route,40,0.40625,0.49
+DF seq-flow K=2,3,teleport route,45,0.406875,0.49
+DF seq-flow K=2,3,teleport route,50,0.4075,0.49
+DF seq-flow K=2,3,teleport route,55,0.408125,0.49
+DF seq-flow K=2,3,teleport route,60,0.408125,0.49
+DF seq-flow K=2,3,teleport route,65,0.408125,0.49
+DF seq-flow K=2,3,teleport route,70,0.40875,0.49
+DF seq-flow K=2,3,teleport route,75,0.40875,0.49
+DF seq-flow K=2,3,teleport route,80,0.40875,0.49
+DF seq-flow K=2,3,teleport route,85,0.40875,0.49
+DF seq-flow K=2,3,teleport route,90,0.40875,0.49
+DF seq-flow K=2,3,teleport route,95,0.409375,0.49
+DF seq-flow K=2,3,teleport route,100,0.409375,0.49
+DF seq-flow K=2,3,teleport route,105,0.409375,0.49
+DF seq-flow K=2,3,teleport route,110,0.409375,0.49
+DF seq-flow K=2,3,teleport route,115,0.41,0.49
+DF seq-flow K=2,3,teleport route,120,0.41,0.49
+DF seq-flow K=2,3,teleport route,125,0.41,0.49
+DF seq-flow K=2,3,teleport route,130,0.41,0.49
+DF seq-flow K=2,3,teleport route,135,0.41,0.49
+DF seq-flow K=2,3,teleport route,140,0.41,0.49
+DF seq-flow K=2,3,teleport route,145,0.41,0.49
+DF seq-flow K=2,3,teleport route,150,0.41,0.49
+DF seq-flow K=2,3,teleport route,155,0.41,0.49
+DF seq-flow K=2,3,teleport route,160,0.41,0.49
+DF seq-flow K=2,3,teleport route,165,0.41,0.49
+DF seq-flow K=2,3,teleport route,170,0.41,0.49
+DF seq-flow K=2,3,teleport route,175,0.41,0.49
+DF seq-flow K=2,3,teleport route,180,0.41,0.49
+DF seq-flow K=2,3,teleport route,185,0.41,0.49
+DF seq-flow K=2,3,teleport route,190,0.41,0.49
+DF seq-flow K=2,3,teleport route,195,0.41,0.49
+DF seq-flow K=2,3,teleport route,200,0.41,0.49
+DF seq-flow K=2,3,detour,5,0.0,0.0
+DF seq-flow K=2,3,detour,10,0.0,0.0
+DF seq-flow K=2,3,detour,15,0.0,0.0
+DF seq-flow K=2,3,detour,20,0.0,0.0
+DF seq-flow K=2,3,detour,25,0.0,0.0
+DF seq-flow K=2,3,detour,30,0.0,0.0
+DF seq-flow K=2,3,detour,35,0.0,0.0
+DF seq-flow K=2,3,detour,40,0.0,0.0
+DF seq-flow K=2,3,detour,45,0.0,0.0
+DF seq-flow K=2,3,detour,50,0.584375,0.34
+DF seq-flow K=2,3,detour,55,0.989375,0.95
+DF seq-flow K=2,3,detour,60,0.991875,0.95
+DF seq-flow K=2,3,detour,65,0.993125,0.95
+DF seq-flow K=2,3,detour,70,0.993125,0.95
+DF seq-flow K=2,3,detour,75,0.994375,0.95
+DF seq-flow K=2,3,detour,80,0.995,0.95
+DF seq-flow K=2,3,detour,85,0.995,0.95
+DF seq-flow K=2,3,detour,90,0.995,0.95
+DF seq-flow K=2,3,detour,95,0.995,0.95
+DF seq-flow K=2,3,detour,100,0.995,0.95
+DF seq-flow K=2,3,detour,105,0.995,0.95
+DF seq-flow K=2,3,detour,110,0.995,0.95
+DF seq-flow K=2,3,detour,115,0.995,0.95
+DF seq-flow K=2,3,detour,120,0.995,0.95
+DF seq-flow K=2,3,detour,125,0.995,0.95
+DF seq-flow K=2,3,detour,130,0.995,0.95
+DF seq-flow K=2,3,detour,135,0.995,0.95
+DF seq-flow K=2,3,detour,140,0.995,0.95
+DF seq-flow K=2,3,detour,145,0.995,0.95
+DF seq-flow K=2,3,detour,150,0.995,0.95
+DF seq-flow K=2,3,detour,155,0.995,0.95
+DF seq-flow K=2,3,detour,160,0.995,0.95
+DF seq-flow K=2,3,detour,165,0.995,0.95
+DF seq-flow K=2,3,detour,170,0.995,0.95
+DF seq-flow K=2,3,detour,175,0.995,0.95
+DF seq-flow K=2,3,detour,180,0.995,0.95
+DF seq-flow K=2,3,detour,185,0.995,0.95
+DF seq-flow K=2,3,detour,190,0.995,0.95
+DF seq-flow K=2,3,detour,195,0.995,0.95
+DF seq-flow K=2,3,detour,200,0.995,0.95
+DF seq-flow K=2,4,teleport route,5,0.0,0.0
+DF seq-flow K=2,4,teleport route,10,0.071875,0.05
+DF seq-flow K=2,4,teleport route,15,0.364375,0.4
+DF seq-flow K=2,4,teleport route,20,0.41625,0.46
+DF seq-flow K=2,4,teleport route,25,0.425,0.46
+DF seq-flow K=2,4,teleport route,30,0.425,0.46
+DF seq-flow K=2,4,teleport route,35,0.425625,0.46
+DF seq-flow K=2,4,teleport route,40,0.435,0.46
+DF seq-flow K=2,4,teleport route,45,0.436875,0.46
+DF seq-flow K=2,4,teleport route,50,0.4375,0.46
+DF seq-flow K=2,4,teleport route,55,0.4375,0.46
+DF seq-flow K=2,4,teleport route,60,0.4375,0.46
+DF seq-flow K=2,4,teleport route,65,0.4375,0.46
+DF seq-flow K=2,4,teleport route,70,0.438125,0.46
+DF seq-flow K=2,4,teleport route,75,0.438125,0.46
+DF seq-flow K=2,4,teleport route,80,0.438125,0.46
+DF seq-flow K=2,4,teleport route,85,0.438125,0.46
+DF seq-flow K=2,4,teleport route,90,0.43875,0.46
+DF seq-flow K=2,4,teleport route,95,0.439375,0.46
+DF seq-flow K=2,4,teleport route,100,0.44,0.46
+DF seq-flow K=2,4,teleport route,105,0.44,0.46
+DF seq-flow K=2,4,teleport route,110,0.44,0.46
+DF seq-flow K=2,4,teleport route,115,0.44,0.46
+DF seq-flow K=2,4,teleport route,120,0.440625,0.46
+DF seq-flow K=2,4,teleport route,125,0.440625,0.46
+DF seq-flow K=2,4,teleport route,130,0.440625,0.46
+DF seq-flow K=2,4,teleport route,135,0.440625,0.46
+DF seq-flow K=2,4,teleport route,140,0.440625,0.46
+DF seq-flow K=2,4,teleport route,145,0.440625,0.46
+DF seq-flow K=2,4,teleport route,150,0.440625,0.46
+DF seq-flow K=2,4,teleport route,155,0.440625,0.46
+DF seq-flow K=2,4,teleport route,160,0.440625,0.46
+DF seq-flow K=2,4,teleport route,165,0.440625,0.46
+DF seq-flow K=2,4,teleport route,170,0.440625,0.46
+DF seq-flow K=2,4,teleport route,175,0.440625,0.46
+DF seq-flow K=2,4,teleport route,180,0.440625,0.46
+DF seq-flow K=2,4,teleport route,185,0.440625,0.46
+DF seq-flow K=2,4,teleport route,190,0.440625,0.46
+DF seq-flow K=2,4,teleport route,195,0.440625,0.46
+DF seq-flow K=2,4,teleport route,200,0.440625,0.46
+DF seq-flow K=2,4,detour,5,0.0,0.0
+DF seq-flow K=2,4,detour,10,0.0,0.0
+DF seq-flow K=2,4,detour,15,0.0,0.0
+DF seq-flow K=2,4,detour,20,0.0,0.0
+DF seq-flow K=2,4,detour,25,0.0,0.0
+DF seq-flow K=2,4,detour,30,0.0,0.0
+DF seq-flow K=2,4,detour,35,0.0,0.0
+DF seq-flow K=2,4,detour,40,0.0,0.0
+DF seq-flow K=2,4,detour,45,0.0,0.0
+DF seq-flow K=2,4,detour,50,0.0,0.0
+DF seq-flow K=2,4,detour,55,0.0,0.0
+DF seq-flow K=2,4,detour,60,0.0,0.0
+DF seq-flow K=2,4,detour,65,0.0,0.0
+DF seq-flow K=2,4,detour,70,0.0,0.0
+DF seq-flow K=2,4,detour,75,0.0,0.0
+DF seq-flow K=2,4,detour,80,0.0,0.0
+DF seq-flow K=2,4,detour,85,0.0,0.0
+DF seq-flow K=2,4,detour,90,0.65125,0.57
+DF seq-flow K=2,4,detour,95,0.98375,1.0
+DF seq-flow K=2,4,detour,100,0.991875,1.0
+DF seq-flow K=2,4,detour,105,0.9925,1.0
+DF seq-flow K=2,4,detour,110,0.995625,1.0
+DF seq-flow K=2,4,detour,115,0.99625,1.0
+DF seq-flow K=2,4,detour,120,0.99625,1.0
+DF seq-flow K=2,4,detour,125,0.996875,1.0
+DF seq-flow K=2,4,detour,130,0.999375,1.0
+DF seq-flow K=2,4,detour,135,0.999375,1.0
+DF seq-flow K=2,4,detour,140,1.0,1.0
+DF seq-flow K=2,4,detour,145,1.0,1.0
+DF seq-flow K=2,4,detour,150,1.0,1.0
+DF seq-flow K=2,4,detour,155,1.0,1.0
+DF seq-flow K=2,4,detour,160,1.0,1.0
+DF seq-flow K=2,4,detour,165,1.0,1.0
+DF seq-flow K=2,4,detour,170,1.0,1.0
+DF seq-flow K=2,4,detour,175,1.0,1.0
+DF seq-flow K=2,4,detour,180,1.0,1.0
+DF seq-flow K=2,4,detour,185,1.0,1.0
+DF seq-flow K=2,4,detour,190,1.0,1.0
+DF seq-flow K=2,4,detour,195,1.0,1.0
+DF seq-flow K=2,4,detour,200,1.0,1.0
+DF seq-flow K=2,5,teleport route,5,0.021875,0.03
+DF seq-flow K=2,5,teleport route,10,0.269375,0.35
+DF seq-flow K=2,5,teleport route,15,0.27625,0.35
+DF seq-flow K=2,5,teleport route,20,0.279375,0.35
+DF seq-flow K=2,5,teleport route,25,0.280625,0.35
+DF seq-flow K=2,5,teleport route,30,0.281875,0.35
+DF seq-flow K=2,5,teleport route,35,0.284375,0.35
+DF seq-flow K=2,5,teleport route,40,0.28625,0.35
+DF seq-flow K=2,5,teleport route,45,0.2875,0.35
+DF seq-flow K=2,5,teleport route,50,0.2875,0.35
+DF seq-flow K=2,5,teleport route,55,0.2875,0.35
+DF seq-flow K=2,5,teleport route,60,0.2875,0.35
+DF seq-flow K=2,5,teleport route,65,0.2875,0.35
+DF seq-flow K=2,5,teleport route,70,0.341875,0.45
+DF seq-flow K=2,5,teleport route,75,0.35875,0.46
+DF seq-flow K=2,5,teleport route,80,0.361875,0.46
+DF seq-flow K=2,5,teleport route,85,0.363125,0.46
+DF seq-flow K=2,5,teleport route,90,0.36375,0.46
+DF seq-flow K=2,5,teleport route,95,0.365625,0.46
+DF seq-flow K=2,5,teleport route,100,0.366875,0.46
+DF seq-flow K=2,5,teleport route,105,0.3675,0.46
+DF seq-flow K=2,5,teleport route,110,0.36875,0.46
+DF seq-flow K=2,5,teleport route,115,0.36875,0.46
+DF seq-flow K=2,5,teleport route,120,0.36875,0.46
+DF seq-flow K=2,5,teleport route,125,0.369375,0.46
+DF seq-flow K=2,5,teleport route,130,0.375,0.46
+DF seq-flow K=2,5,teleport route,135,0.3925,0.49
+DF seq-flow K=2,5,teleport route,140,0.395625,0.49
+DF seq-flow K=2,5,teleport route,145,0.39625,0.49
+DF seq-flow K=2,5,teleport route,150,0.39625,0.49
+DF seq-flow K=2,5,teleport route,155,0.396875,0.49
+DF seq-flow K=2,5,teleport route,160,0.398125,0.49
+DF seq-flow K=2,5,teleport route,165,0.39875,0.49
+DF seq-flow K=2,5,teleport route,170,0.39875,0.49
+DF seq-flow K=2,5,teleport route,175,0.399375,0.49
+DF seq-flow K=2,5,teleport route,180,0.399375,0.49
+DF seq-flow K=2,5,teleport route,185,0.4,0.49
+DF seq-flow K=2,5,teleport route,190,0.4,0.49
+DF seq-flow K=2,5,teleport route,195,0.4025,0.49
+DF seq-flow K=2,5,teleport route,200,0.40375,0.49
+DF seq-flow K=2,5,detour,5,0.0,0.0
+DF seq-flow K=2,5,detour,10,0.0,0.0
+DF seq-flow K=2,5,detour,15,0.0,0.0
+DF seq-flow K=2,5,detour,20,0.0,0.0
+DF seq-flow K=2,5,detour,25,0.0,0.0
+DF seq-flow K=2,5,detour,30,0.0,0.0
+DF seq-flow K=2,5,detour,35,0.0,0.0
+DF seq-flow K=2,5,detour,40,0.0,0.0
+DF seq-flow K=2,5,detour,45,0.0,0.0
+DF seq-flow K=2,5,detour,50,0.0,0.0
+DF seq-flow K=2,5,detour,55,0.0,0.0
+DF seq-flow K=2,5,detour,60,0.0,0.0
+DF seq-flow K=2,5,detour,65,0.0,0.0
+DF seq-flow K=2,5,detour,70,0.0,0.0
+DF seq-flow K=2,5,detour,75,0.0,0.0
+DF seq-flow K=2,5,detour,80,0.0,0.0
+DF seq-flow K=2,5,detour,85,0.0,0.0
+DF seq-flow K=2,5,detour,90,0.0,0.0
+DF seq-flow K=2,5,detour,95,0.460625,0.25
+DF seq-flow K=2,5,detour,100,0.969375,1.0
+DF seq-flow K=2,5,detour,105,0.981875,1.0
+DF seq-flow K=2,5,detour,110,0.983125,1.0
+DF seq-flow K=2,5,detour,115,0.984375,1.0
+DF seq-flow K=2,5,detour,120,0.986875,1.0
+DF seq-flow K=2,5,detour,125,0.9875,1.0
+DF seq-flow K=2,5,detour,130,0.99,1.0
+DF seq-flow K=2,5,detour,135,0.9925,1.0
+DF seq-flow K=2,5,detour,140,0.993125,1.0
+DF seq-flow K=2,5,detour,145,0.995625,1.0
+DF seq-flow K=2,5,detour,150,0.996875,1.0
+DF seq-flow K=2,5,detour,155,0.9975,1.0
+DF seq-flow K=2,5,detour,160,0.9975,1.0
+DF seq-flow K=2,5,detour,165,0.9975,1.0
+DF seq-flow K=2,5,detour,170,0.9975,1.0
+DF seq-flow K=2,5,detour,175,0.998125,1.0
+DF seq-flow K=2,5,detour,180,0.99875,1.0
+DF seq-flow K=2,5,detour,185,0.99875,1.0
+DF seq-flow K=2,5,detour,190,0.99875,1.0
+DF seq-flow K=2,5,detour,195,0.99875,1.0
+DF seq-flow K=2,5,detour,200,1.0,1.0
+DF seq-flow K=4,1,teleport route,5,0.0,0.0
+DF seq-flow K=4,1,teleport route,10,0.0,0.0
+DF seq-flow K=4,1,teleport route,15,0.0,0.0
+DF seq-flow K=4,1,teleport route,20,0.0,0.0
+DF seq-flow K=4,1,teleport route,25,0.0,0.0
+DF seq-flow K=4,1,teleport route,30,0.0,0.0
+DF seq-flow K=4,1,teleport route,35,0.0,0.0
+DF seq-flow K=4,1,teleport route,40,0.0,0.0
+DF seq-flow K=4,1,teleport route,45,0.0,0.0
+DF seq-flow K=4,1,teleport route,50,0.0,0.0
+DF seq-flow K=4,1,teleport route,55,0.0,0.0
+DF seq-flow K=4,1,teleport route,60,0.265,0.34
+DF seq-flow K=4,1,teleport route,65,0.291875,0.35
+DF seq-flow K=4,1,teleport route,70,0.294375,0.35
+DF seq-flow K=4,1,teleport route,75,0.2975,0.35
+DF seq-flow K=4,1,teleport route,80,0.299375,0.35
+DF seq-flow K=4,1,teleport route,85,0.3,0.35
+DF seq-flow K=4,1,teleport route,90,0.300625,0.35
+DF seq-flow K=4,1,teleport route,95,0.301875,0.35
+DF seq-flow K=4,1,teleport route,100,0.301875,0.35
+DF seq-flow K=4,1,teleport route,105,0.301875,0.35
+DF seq-flow K=4,1,teleport route,110,0.301875,0.35
+DF seq-flow K=4,1,teleport route,115,0.301875,0.35
+DF seq-flow K=4,1,teleport route,120,0.311875,0.36
+DF seq-flow K=4,1,teleport route,125,0.385625,0.42
+DF seq-flow K=4,1,teleport route,130,0.389375,0.42
+DF seq-flow K=4,1,teleport route,135,0.389375,0.42
+DF seq-flow K=4,1,teleport route,140,0.39,0.42
+DF seq-flow K=4,1,teleport route,145,0.39,0.42
+DF seq-flow K=4,1,teleport route,150,0.39,0.42
+DF seq-flow K=4,1,teleport route,155,0.39,0.42
+DF seq-flow K=4,1,teleport route,160,0.39,0.42
+DF seq-flow K=4,1,teleport route,165,0.39,0.42
+DF seq-flow K=4,1,teleport route,170,0.39,0.42
+DF seq-flow K=4,1,teleport route,175,0.39,0.42
+DF seq-flow K=4,1,teleport route,180,0.39,0.42
+DF seq-flow K=4,1,teleport route,185,0.41375,0.45
+DF seq-flow K=4,1,teleport route,190,0.42,0.47
+DF seq-flow K=4,1,teleport route,195,0.420625,0.47
+DF seq-flow K=4,1,teleport route,200,0.420625,0.47
+DF seq-flow K=4,1,detour,5,0.0,0.0
+DF seq-flow K=4,1,detour,10,0.0,0.0
+DF seq-flow K=4,1,detour,15,0.0,0.0
+DF seq-flow K=4,1,detour,20,0.0,0.0
+DF seq-flow K=4,1,detour,25,0.0,0.0
+DF seq-flow K=4,1,detour,30,0.0,0.0
+DF seq-flow K=4,1,detour,35,0.0,0.0
+DF seq-flow K=4,1,detour,40,0.0,0.0
+DF seq-flow K=4,1,detour,45,0.0,0.0
+DF seq-flow K=4,1,detour,50,0.0,0.0
+DF seq-flow K=4,1,detour,55,0.0,0.0
+DF seq-flow K=4,1,detour,60,0.0,0.0
+DF seq-flow K=4,1,detour,65,0.0,0.0
+DF seq-flow K=4,1,detour,70,0.0,0.0
+DF seq-flow K=4,1,detour,75,0.0,0.0
+DF seq-flow K=4,1,detour,80,0.841875,0.88
+DF seq-flow K=4,1,detour,85,0.97375,1.0
+DF seq-flow K=4,1,detour,90,0.976875,1.0
+DF seq-flow K=4,1,detour,95,0.9775,1.0
+DF seq-flow K=4,1,detour,100,0.9825,1.0
+DF seq-flow K=4,1,detour,105,0.985625,1.0
+DF seq-flow K=4,1,detour,110,0.98875,1.0
+DF seq-flow K=4,1,detour,115,0.991875,1.0
+DF seq-flow K=4,1,detour,120,0.993125,1.0
+DF seq-flow K=4,1,detour,125,0.995625,1.0
+DF seq-flow K=4,1,detour,130,0.9975,1.0
+DF seq-flow K=4,1,detour,135,0.99875,1.0
+DF seq-flow K=4,1,detour,140,0.999375,1.0
+DF seq-flow K=4,1,detour,145,0.999375,1.0
+DF seq-flow K=4,1,detour,150,1.0,1.0
+DF seq-flow K=4,1,detour,155,1.0,1.0
+DF seq-flow K=4,1,detour,160,1.0,1.0
+DF seq-flow K=4,1,detour,165,1.0,1.0
+DF seq-flow K=4,1,detour,170,1.0,1.0
+DF seq-flow K=4,1,detour,175,1.0,1.0
+DF seq-flow K=4,1,detour,180,1.0,1.0
+DF seq-flow K=4,1,detour,185,1.0,1.0
+DF seq-flow K=4,1,detour,190,1.0,1.0
+DF seq-flow K=4,1,detour,195,1.0,1.0
+DF seq-flow K=4,1,detour,200,1.0,1.0
+DF seq-flow K=4,2,teleport route,5,0.0,0.0
+DF seq-flow K=4,2,teleport route,10,0.0,0.0
+DF seq-flow K=4,2,teleport route,15,0.0,0.0
+DF seq-flow K=4,2,teleport route,20,0.0,0.0
+DF seq-flow K=4,2,teleport route,25,0.0,0.0
+DF seq-flow K=4,2,teleport route,30,0.0,0.0
+DF seq-flow K=4,2,teleport route,35,0.0,0.0
+DF seq-flow K=4,2,teleport route,40,0.0,0.0
+DF seq-flow K=4,2,teleport route,45,0.0,0.0
+DF seq-flow K=4,2,teleport route,50,0.0,0.0
+DF seq-flow K=4,2,teleport route,55,0.81875,0.84
+DF seq-flow K=4,2,teleport route,60,0.986875,1.0
+DF seq-flow K=4,2,teleport route,65,0.998125,1.0
+DF seq-flow K=4,2,teleport route,70,1.0,1.0
+DF seq-flow K=4,2,teleport route,75,1.0,1.0
+DF seq-flow K=4,2,teleport route,80,1.0,1.0
+DF seq-flow K=4,2,teleport route,85,1.0,1.0
+DF seq-flow K=4,2,teleport route,90,1.0,1.0
+DF seq-flow K=4,2,teleport route,95,1.0,1.0
+DF seq-flow K=4,2,teleport route,100,1.0,1.0
+DF seq-flow K=4,2,teleport route,105,1.0,1.0
+DF seq-flow K=4,2,teleport route,110,1.0,1.0
+DF seq-flow K=4,2,teleport route,115,1.0,1.0
+DF seq-flow K=4,2,teleport route,120,1.0,1.0
+DF seq-flow K=4,2,teleport route,125,1.0,1.0
+DF seq-flow K=4,2,teleport route,130,1.0,1.0
+DF seq-flow K=4,2,teleport route,135,1.0,1.0
+DF seq-flow K=4,2,teleport route,140,1.0,1.0
+DF seq-flow K=4,2,teleport route,145,1.0,1.0
+DF seq-flow K=4,2,teleport route,150,1.0,1.0
+DF seq-flow K=4,2,teleport route,155,1.0,1.0
+DF seq-flow K=4,2,teleport route,160,1.0,1.0
+DF seq-flow K=4,2,teleport route,165,1.0,1.0
+DF seq-flow K=4,2,teleport route,170,1.0,1.0
+DF seq-flow K=4,2,teleport route,175,1.0,1.0
+DF seq-flow K=4,2,teleport route,180,1.0,1.0
+DF seq-flow K=4,2,teleport route,185,1.0,1.0
+DF seq-flow K=4,2,teleport route,190,1.0,1.0
+DF seq-flow K=4,2,teleport route,195,1.0,1.0
+DF seq-flow K=4,2,teleport route,200,1.0,1.0
+DF seq-flow K=4,2,detour,5,0.0,0.0
+DF seq-flow K=4,2,detour,10,0.0,0.0
+DF seq-flow K=4,2,detour,15,0.0,0.0
+DF seq-flow K=4,2,detour,20,0.0,0.0
+DF seq-flow K=4,2,detour,25,0.0,0.0
+DF seq-flow K=4,2,detour,30,0.0,0.0
+DF seq-flow K=4,2,detour,35,0.0,0.0
+DF seq-flow K=4,2,detour,40,0.0,0.0
+DF seq-flow K=4,2,detour,45,0.0,0.0
+DF seq-flow K=4,2,detour,50,0.0,0.0
+DF seq-flow K=4,2,detour,55,0.8125,0.84
+DF seq-flow K=4,2,detour,60,0.98875,1.0
+DF seq-flow K=4,2,detour,65,0.99875,1.0
+DF seq-flow K=4,2,detour,70,1.0,1.0
+DF seq-flow K=4,2,detour,75,1.0,1.0
+DF seq-flow K=4,2,detour,80,1.0,1.0
+DF seq-flow K=4,2,detour,85,1.0,1.0
+DF seq-flow K=4,2,detour,90,1.0,1.0
+DF seq-flow K=4,2,detour,95,1.0,1.0
+DF seq-flow K=4,2,detour,100,1.0,1.0
+DF seq-flow K=4,2,detour,105,1.0,1.0
+DF seq-flow K=4,2,detour,110,1.0,1.0
+DF seq-flow K=4,2,detour,115,1.0,1.0
+DF seq-flow K=4,2,detour,120,1.0,1.0
+DF seq-flow K=4,2,detour,125,1.0,1.0
+DF seq-flow K=4,2,detour,130,1.0,1.0
+DF seq-flow K=4,2,detour,135,1.0,1.0
+DF seq-flow K=4,2,detour,140,1.0,1.0
+DF seq-flow K=4,2,detour,145,1.0,1.0
+DF seq-flow K=4,2,detour,150,1.0,1.0
+DF seq-flow K=4,2,detour,155,1.0,1.0
+DF seq-flow K=4,2,detour,160,1.0,1.0
+DF seq-flow K=4,2,detour,165,1.0,1.0
+DF seq-flow K=4,2,detour,170,1.0,1.0
+DF seq-flow K=4,2,detour,175,1.0,1.0
+DF seq-flow K=4,2,detour,180,1.0,1.0
+DF seq-flow K=4,2,detour,185,1.0,1.0
+DF seq-flow K=4,2,detour,190,1.0,1.0
+DF seq-flow K=4,2,detour,195,1.0,1.0
+DF seq-flow K=4,2,detour,200,1.0,1.0
+DF seq-flow K=4,3,teleport route,5,0.01375,0.04
+DF seq-flow K=4,3,teleport route,10,0.366875,0.41
+DF seq-flow K=4,3,teleport route,15,0.425,0.48
+DF seq-flow K=4,3,teleport route,20,0.4325,0.49
+DF seq-flow K=4,3,teleport route,25,0.435625,0.49
+DF seq-flow K=4,3,teleport route,30,0.43625,0.49
+DF seq-flow K=4,3,teleport route,35,0.436875,0.49
+DF seq-flow K=4,3,teleport route,40,0.436875,0.49
+DF seq-flow K=4,3,teleport route,45,0.4375,0.49
+DF seq-flow K=4,3,teleport route,50,0.4375,0.49
+DF seq-flow K=4,3,teleport route,55,0.4375,0.49
+DF seq-flow K=4,3,teleport route,60,0.4375,0.49
+DF seq-flow K=4,3,teleport route,65,0.4375,0.49
+DF seq-flow K=4,3,teleport route,70,0.4375,0.49
+DF seq-flow K=4,3,teleport route,75,0.4375,0.49
+DF seq-flow K=4,3,teleport route,80,0.4375,0.49
+DF seq-flow K=4,3,teleport route,85,0.4375,0.49
+DF seq-flow K=4,3,teleport route,90,0.4375,0.49
+DF seq-flow K=4,3,teleport route,95,0.4375,0.49
+DF seq-flow K=4,3,teleport route,100,0.438125,0.49
+DF seq-flow K=4,3,teleport route,105,0.43875,0.49
+DF seq-flow K=4,3,teleport route,110,0.43875,0.49
+DF seq-flow K=4,3,teleport route,115,0.43875,0.49
+DF seq-flow K=4,3,teleport route,120,0.43875,0.49
+DF seq-flow K=4,3,teleport route,125,0.43875,0.49
+DF seq-flow K=4,3,teleport route,130,0.43875,0.49
+DF seq-flow K=4,3,teleport route,135,0.43875,0.49
+DF seq-flow K=4,3,teleport route,140,0.43875,0.49
+DF seq-flow K=4,3,teleport route,145,0.43875,0.49
+DF seq-flow K=4,3,teleport route,150,0.43875,0.49
+DF seq-flow K=4,3,teleport route,155,0.43875,0.49
+DF seq-flow K=4,3,teleport route,160,0.43875,0.49
+DF seq-flow K=4,3,teleport route,165,0.43875,0.49
+DF seq-flow K=4,3,teleport route,170,0.43875,0.49
+DF seq-flow K=4,3,teleport route,175,0.43875,0.49
+DF seq-flow K=4,3,teleport route,180,0.43875,0.49
+DF seq-flow K=4,3,teleport route,185,0.43875,0.49
+DF seq-flow K=4,3,teleport route,190,0.43875,0.49
+DF seq-flow K=4,3,teleport route,195,0.43875,0.49
+DF seq-flow K=4,3,teleport route,200,0.43875,0.49
+DF seq-flow K=4,3,detour,5,0.0,0.0
+DF seq-flow K=4,3,detour,10,0.0,0.0
+DF seq-flow K=4,3,detour,15,0.0,0.0
+DF seq-flow K=4,3,detour,20,0.0,0.0
+DF seq-flow K=4,3,detour,25,0.0,0.0
+DF seq-flow K=4,3,detour,30,0.0,0.0
+DF seq-flow K=4,3,detour,35,0.0,0.0
+DF seq-flow K=4,3,detour,40,0.0,0.0
+DF seq-flow K=4,3,detour,45,0.0,0.0
+DF seq-flow K=4,3,detour,50,0.575,0.34
+DF seq-flow K=4,3,detour,55,0.97375,0.95
+DF seq-flow K=4,3,detour,60,0.9875,0.95
+DF seq-flow K=4,3,detour,65,0.990625,0.95
+DF seq-flow K=4,3,detour,70,0.991875,0.95
+DF seq-flow K=4,3,detour,75,0.991875,0.95
+DF seq-flow K=4,3,detour,80,0.991875,0.95
+DF seq-flow K=4,3,detour,85,0.991875,0.95
+DF seq-flow K=4,3,detour,90,0.991875,0.95
+DF seq-flow K=4,3,detour,95,0.991875,0.95
+DF seq-flow K=4,3,detour,100,0.991875,0.95
+DF seq-flow K=4,3,detour,105,0.9925,0.95
+DF seq-flow K=4,3,detour,110,0.9925,0.95
+DF seq-flow K=4,3,detour,115,0.9925,0.95
+DF seq-flow K=4,3,detour,120,0.9925,0.95
+DF seq-flow K=4,3,detour,125,0.9925,0.95
+DF seq-flow K=4,3,detour,130,0.9925,0.95
+DF seq-flow K=4,3,detour,135,0.9925,0.95
+DF seq-flow K=4,3,detour,140,0.9925,0.95
+DF seq-flow K=4,3,detour,145,0.9925,0.95
+DF seq-flow K=4,3,detour,150,0.9925,0.95
+DF seq-flow K=4,3,detour,155,0.9925,0.95
+DF seq-flow K=4,3,detour,160,0.9925,0.95
+DF seq-flow K=4,3,detour,165,0.9925,0.95
+DF seq-flow K=4,3,detour,170,0.9925,0.95
+DF seq-flow K=4,3,detour,175,0.9925,0.95
+DF seq-flow K=4,3,detour,180,0.9925,0.95
+DF seq-flow K=4,3,detour,185,0.9925,0.95
+DF seq-flow K=4,3,detour,190,0.9925,0.95
+DF seq-flow K=4,3,detour,195,0.9925,0.95
+DF seq-flow K=4,3,detour,200,0.9925,0.95
+DF seq-flow K=4,4,teleport route,5,0.0,0.0
+DF seq-flow K=4,4,teleport route,10,0.105,0.05
+DF seq-flow K=4,4,teleport route,15,0.401875,0.4
+DF seq-flow K=4,4,teleport route,20,0.438125,0.46
+DF seq-flow K=4,4,teleport route,25,0.444375,0.46
+DF seq-flow K=4,4,teleport route,30,0.444375,0.46
+DF seq-flow K=4,4,teleport route,35,0.444375,0.46
+DF seq-flow K=4,4,teleport route,40,0.445,0.46
+DF seq-flow K=4,4,teleport route,45,0.445,0.46
+DF seq-flow K=4,4,teleport route,50,0.445,0.46
+DF seq-flow K=4,4,teleport route,55,0.445,0.46
+DF seq-flow K=4,4,teleport route,60,0.445,0.46
+DF seq-flow K=4,4,teleport route,65,0.44625,0.46
+DF seq-flow K=4,4,teleport route,70,0.44625,0.46
+DF seq-flow K=4,4,teleport route,75,0.44625,0.46
+DF seq-flow K=4,4,teleport route,80,0.44625,0.46
+DF seq-flow K=4,4,teleport route,85,0.44625,0.46
+DF seq-flow K=4,4,teleport route,90,0.44625,0.46
+DF seq-flow K=4,4,teleport route,95,0.44625,0.46
+DF seq-flow K=4,4,teleport route,100,0.44625,0.46
+DF seq-flow K=4,4,teleport route,105,0.44625,0.46
+DF seq-flow K=4,4,teleport route,110,0.44625,0.46
+DF seq-flow K=4,4,teleport route,115,0.44625,0.46
+DF seq-flow K=4,4,teleport route,120,0.44625,0.46
+DF seq-flow K=4,4,teleport route,125,0.44625,0.46
+DF seq-flow K=4,4,teleport route,130,0.44625,0.46
+DF seq-flow K=4,4,teleport route,135,0.44625,0.46
+DF seq-flow K=4,4,teleport route,140,0.44625,0.46
+DF seq-flow K=4,4,teleport route,145,0.44625,0.46
+DF seq-flow K=4,4,teleport route,150,0.44625,0.46
+DF seq-flow K=4,4,teleport route,155,0.44625,0.46
+DF seq-flow K=4,4,teleport route,160,0.44625,0.46
+DF seq-flow K=4,4,teleport route,165,0.44625,0.46
+DF seq-flow K=4,4,teleport route,170,0.44625,0.46
+DF seq-flow K=4,4,teleport route,175,0.44625,0.46
+DF seq-flow K=4,4,teleport route,180,0.44625,0.46
+DF seq-flow K=4,4,teleport route,185,0.44625,0.46
+DF seq-flow K=4,4,teleport route,190,0.44625,0.46
+DF seq-flow K=4,4,teleport route,195,0.44625,0.46
+DF seq-flow K=4,4,teleport route,200,0.44625,0.46
+DF seq-flow K=4,4,detour,5,0.0,0.0
+DF seq-flow K=4,4,detour,10,0.0,0.0
+DF seq-flow K=4,4,detour,15,0.0,0.0
+DF seq-flow K=4,4,detour,20,0.0,0.0
+DF seq-flow K=4,4,detour,25,0.0,0.0
+DF seq-flow K=4,4,detour,30,0.0,0.0
+DF seq-flow K=4,4,detour,35,0.0,0.0
+DF seq-flow K=4,4,detour,40,0.0,0.0
+DF seq-flow K=4,4,detour,45,0.0,0.0
+DF seq-flow K=4,4,detour,50,0.0,0.0
+DF seq-flow K=4,4,detour,55,0.0,0.0
+DF seq-flow K=4,4,detour,60,0.0,0.0
+DF seq-flow K=4,4,detour,65,0.0,0.0
+DF seq-flow K=4,4,detour,70,0.0,0.0
+DF seq-flow K=4,4,detour,75,0.0,0.0
+DF seq-flow K=4,4,detour,80,0.0,0.0
+DF seq-flow K=4,4,detour,85,0.0,0.0
+DF seq-flow K=4,4,detour,90,0.605625,0.57
+DF seq-flow K=4,4,detour,95,0.985625,1.0
+DF seq-flow K=4,4,detour,100,0.9975,1.0
+DF seq-flow K=4,4,detour,105,0.99875,1.0
+DF seq-flow K=4,4,detour,110,0.99875,1.0
+DF seq-flow K=4,4,detour,115,0.99875,1.0
+DF seq-flow K=4,4,detour,120,0.99875,1.0
+DF seq-flow K=4,4,detour,125,0.99875,1.0
+DF seq-flow K=4,4,detour,130,0.99875,1.0
+DF seq-flow K=4,4,detour,135,0.99875,1.0
+DF seq-flow K=4,4,detour,140,0.99875,1.0
+DF seq-flow K=4,4,detour,145,0.99875,1.0
+DF seq-flow K=4,4,detour,150,0.99875,1.0
+DF seq-flow K=4,4,detour,155,0.99875,1.0
+DF seq-flow K=4,4,detour,160,0.99875,1.0
+DF seq-flow K=4,4,detour,165,0.99875,1.0
+DF seq-flow K=4,4,detour,170,0.99875,1.0
+DF seq-flow K=4,4,detour,175,0.99875,1.0
+DF seq-flow K=4,4,detour,180,0.99875,1.0
+DF seq-flow K=4,4,detour,185,0.99875,1.0
+DF seq-flow K=4,4,detour,190,0.99875,1.0
+DF seq-flow K=4,4,detour,195,0.99875,1.0
+DF seq-flow K=4,4,detour,200,0.99875,1.0
+DF seq-flow K=4,5,teleport route,5,0.03125,0.03
+DF seq-flow K=4,5,teleport route,10,0.279375,0.35
+DF seq-flow K=4,5,teleport route,15,0.28375,0.35
+DF seq-flow K=4,5,teleport route,20,0.28875,0.35
+DF seq-flow K=4,5,teleport route,25,0.29125,0.35
+DF seq-flow K=4,5,teleport route,30,0.2925,0.35
+DF seq-flow K=4,5,teleport route,35,0.2925,0.35
+DF seq-flow K=4,5,teleport route,40,0.29375,0.35
+DF seq-flow K=4,5,teleport route,45,0.294375,0.35
+DF seq-flow K=4,5,teleport route,50,0.295,0.35
+DF seq-flow K=4,5,teleport route,55,0.295625,0.35
+DF seq-flow K=4,5,teleport route,60,0.29625,0.35
+DF seq-flow K=4,5,teleport route,65,0.29625,0.35
+DF seq-flow K=4,5,teleport route,70,0.369375,0.45
+DF seq-flow K=4,5,teleport route,75,0.37625,0.46
+DF seq-flow K=4,5,teleport route,80,0.376875,0.46
+DF seq-flow K=4,5,teleport route,85,0.3775,0.46
+DF seq-flow K=4,5,teleport route,90,0.37875,0.46
+DF seq-flow K=4,5,teleport route,95,0.37875,0.46
+DF seq-flow K=4,5,teleport route,100,0.379375,0.46
+DF seq-flow K=4,5,teleport route,105,0.379375,0.46
+DF seq-flow K=4,5,teleport route,110,0.379375,0.46
+DF seq-flow K=4,5,teleport route,115,0.38,0.46
+DF seq-flow K=4,5,teleport route,120,0.38,0.46
+DF seq-flow K=4,5,teleport route,125,0.38,0.46
+DF seq-flow K=4,5,teleport route,130,0.390625,0.46
+DF seq-flow K=4,5,teleport route,135,0.4075,0.49
+DF seq-flow K=4,5,teleport route,140,0.4075,0.49
+DF seq-flow K=4,5,teleport route,145,0.409375,0.49
+DF seq-flow K=4,5,teleport route,150,0.41,0.49
+DF seq-flow K=4,5,teleport route,155,0.41,0.49
+DF seq-flow K=4,5,teleport route,160,0.41,0.49
+DF seq-flow K=4,5,teleport route,165,0.41,0.49
+DF seq-flow K=4,5,teleport route,170,0.41,0.49
+DF seq-flow K=4,5,teleport route,175,0.41,0.49
+DF seq-flow K=4,5,teleport route,180,0.41,0.49
+DF seq-flow K=4,5,teleport route,185,0.41,0.49
+DF seq-flow K=4,5,teleport route,190,0.41,0.49
+DF seq-flow K=4,5,teleport route,195,0.4175,0.49
+DF seq-flow K=4,5,teleport route,200,0.41875,0.49
+DF seq-flow K=4,5,detour,5,0.0,0.0
+DF seq-flow K=4,5,detour,10,0.0,0.0
+DF seq-flow K=4,5,detour,15,0.0,0.0
+DF seq-flow K=4,5,detour,20,0.0,0.0
+DF seq-flow K=4,5,detour,25,0.0,0.0
+DF seq-flow K=4,5,detour,30,0.0,0.0
+DF seq-flow K=4,5,detour,35,0.0,0.0
+DF seq-flow K=4,5,detour,40,0.0,0.0
+DF seq-flow K=4,5,detour,45,0.0,0.0
+DF seq-flow K=4,5,detour,50,0.0,0.0
+DF seq-flow K=4,5,detour,55,0.0,0.0
+DF seq-flow K=4,5,detour,60,0.0,0.0
+DF seq-flow K=4,5,detour,65,0.0,0.0
+DF seq-flow K=4,5,detour,70,0.0,0.0
+DF seq-flow K=4,5,detour,75,0.0,0.0
+DF seq-flow K=4,5,detour,80,0.0,0.0
+DF seq-flow K=4,5,detour,85,0.0,0.0
+DF seq-flow K=4,5,detour,90,0.0,0.0
+DF seq-flow K=4,5,detour,95,0.445,0.25
+DF seq-flow K=4,5,detour,100,0.978125,1.0
+DF seq-flow K=4,5,detour,105,0.980625,1.0
+DF seq-flow K=4,5,detour,110,0.9825,1.0
+DF seq-flow K=4,5,detour,115,0.98875,1.0
+DF seq-flow K=4,5,detour,120,0.99375,1.0
+DF seq-flow K=4,5,detour,125,0.994375,1.0
+DF seq-flow K=4,5,detour,130,0.99625,1.0
+DF seq-flow K=4,5,detour,135,0.996875,1.0
+DF seq-flow K=4,5,detour,140,0.9975,1.0
+DF seq-flow K=4,5,detour,145,0.998125,1.0
+DF seq-flow K=4,5,detour,150,0.99875,1.0
+DF seq-flow K=4,5,detour,155,0.999375,1.0
+DF seq-flow K=4,5,detour,160,0.999375,1.0
+DF seq-flow K=4,5,detour,165,0.999375,1.0
+DF seq-flow K=4,5,detour,170,0.999375,1.0
+DF seq-flow K=4,5,detour,175,1.0,1.0
+DF seq-flow K=4,5,detour,180,1.0,1.0
+DF seq-flow K=4,5,detour,185,1.0,1.0
+DF seq-flow K=4,5,detour,190,1.0,1.0
+DF seq-flow K=4,5,detour,195,1.0,1.0
+DF seq-flow K=4,5,detour,200,1.0,1.0

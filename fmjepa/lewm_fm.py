@@ -17,6 +17,7 @@ import copy
 import functools
 import json
 import math
+import os
 import sys
 import time
 from pathlib import Path
@@ -33,8 +34,8 @@ import stable_pretraining as spt  # noqa: E402
 from module import ARPredictor, Embedder, MLP, SIGReg  # noqa: E402
 from train import Data, to_img, ridge_fit, ridge_pred, r2, GROUPS, eff_rank, FS  # noqa: E402
 
-RUNS = ROOT / "runs"
-CKPT = Path.home() / ".stable_worldmodel/fmjepa_ckpt"
+RUNS = Path(os.environ.get("FMJEPA_RUNS", ROOT / "runs"))  # v2 reruns write elsewhere, keeping the archive intact
+CKPT = Path(os.environ.get("FMJEPA_CKPT", Path.home() / ".stable_worldmodel/fmjepa_ckpt"))
 
 
 def temb(s, dim=128):
@@ -407,7 +408,7 @@ class LeWMFM(nn.Module):
         return super().load_state_dict(sd, strict=strict, **kw)
 
     def __init__(self, enc="det", pred="det", D=192, H=3, img=112, K_enc=2, K_pred=4, A=2, head="mlp",
-                 share=True, df=False, shortcut=False, pred_direct=False, flow_depth=4):
+                 share=True, df=False, shortcut=False, pred_direct=False, flow_depth=4, grad_ckpt=True):
         super().__init__()
         self.shortcut = shortcut
         # pred_direct: no action transformer. The flow network itself is the dynamics model: conditioned on the
@@ -457,8 +458,10 @@ class LeWMFM(nn.Module):
             num_frames=H, input_dim=D, hidden_dim=D, output_dim=D, depth=6, heads=16, mlp_dim=2048, dim_head=64,
             dropout=0.1, emb_dropout=0.0)
         self.action_encoder = Embedder(input_dim=FS * A, emb_dim=D)
-        # activation checkpointing: keeps LeWM's true batch (SIGReg is a batch statistic) on a 4 GB GPU
-        self.encoder.gradient_checkpointing_enable()
+        # activation checkpointing: keeps LeWM's true batch (SIGReg is a batch statistic) on a 4 GB GPU. It recomputes
+        # the encoder's forward pass in the backward pass, so turn it off (--no_grad_ckpt) wherever memory allows.
+        if grad_ckpt:
+            self.encoder.gradient_checkpointing_enable()
         # LeWM's projections are always present; "fm" adds a flow head that generates the latent from noise,
         # conditioned on the (BatchNorm-normalised) LeWM projection.
         self.projector = MLP(D, 2048, D, norm_fn=nn.BatchNorm1d)
@@ -772,6 +775,12 @@ def make_data(kind, H):
     if kind in ("antmaze", "pointmaze", "teleport"):
         from ogb_data import OGBData, NAMES
         return OGBData(H, NAMES[kind])
+    if kind == "lewm_pusht":  # LeWM's own Push-T data, split and loader order at 224 px (lewm_data.py)
+        from lewm_data import LeWMPushT
+        return LeWMPushT(H)
+    if kind == "lewm_teleport":  # OGBench point-maze teleport, 64 px frames -> 112 px, LeWM pipeline (teleport_data.py)
+        from teleport_data import LeWMTeleport
+        return LeWMTeleport(H)
     return Data(H)
 
 
@@ -792,7 +801,7 @@ def recalib_bn(model, data, dev, n_batches=16, bs=128):
     rng = np.random.RandomState(123)
     for _ in range(n_batches):
         pix, act, _ = data.get(rng.choice(data.train_starts, bs, replace=False), P=model.H)
-        img = to_img(pix.flatten(0, 1), dev)
+        img = to_img(pix.flatten(0, 1), dev, size=model.img)
         with torch.autocast("cuda", dtype=torch.bfloat16):
             z = model.encode(img).view(bs, model.H + 1, -1)
             model.pred_cond(model.hist_in(z[:, :model.H]), act[:, :model.H].to(dev))
@@ -820,7 +829,7 @@ def evaluate(model, data, dev, n_val=1024, n_probe=6144, R=5):
         g.manual_seed(seed)
         out = []
         for i in range(0, len(pix_flat), 256):
-            x = to_img(pix_flat[i:i + 256], dev)
+            x = to_img(pix_flat[i:i + 256], dev, size=model.img)
             n = torch.randn(len(x), D, device=dev, generator=g)
             with torch.autocast("cuda", dtype=torch.bfloat16):
                 out.append(model.encode(x, n).float())
@@ -904,6 +913,34 @@ def evaluate(model, data, dev, n_val=1024, n_probe=6144, R=5):
     return res
 
 
+_VAL_STARTS = {}
+
+
+@torch.no_grad()
+def val_loss(model, data, sigreg, lam, bs, T, dev, seed, n_batches=8):
+    """Training objective on fixed validation windows (same forward pass as training, train-mode BatchNorm, no
+    gradient). The flow noise is drawn from a fixed seed and the global RNG state is restored afterwards, so the
+    training run's random stream is unchanged."""
+    key = id(data)
+    if key not in _VAL_STARTS:
+        _VAL_STARTS[key] = np.random.RandomState(7).choice(data.val_starts, n_batches * bs, replace=False)
+    starts = _VAL_STARTS[key]
+    cpu_state, cuda_state = torch.get_rng_state(), torch.cuda.get_rng_state()
+    torch.manual_seed(1234 + seed)
+    tot = {"val_loss": 0.0, "val_pred": 0.0, "val_sigreg": 0.0}
+    for i in range(n_batches):
+        pix, act, _ = data.get(starts[i * bs:(i + 1) * bs], P=T - 1)
+        img = to_img(pix.flatten(0, 1), dev, size=model.img)
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            loss, pred, sr, _ = train_loss(model, img, act.to(dev), sigreg, lam, bs, T)
+        tot["val_loss"] += float(loss) / n_batches
+        tot["val_pred"] += float(pred) / n_batches
+        tot["val_sigreg"] += float(sr) / n_batches
+    torch.set_rng_state(cpu_state)
+    torch.cuda.set_rng_state(cuda_state)
+    return tot
+
+
 def summarize(r):
     p, ro = r["probe"], r["rollout"]
     g = list(p)
@@ -957,7 +994,19 @@ def main():
     ap.add_argument("--K_pred", type=int, default=4)
     ap.add_argument("--eval_every", type=int, default=2000)
     ap.add_argument("--save", action="store_true")
-    ap.add_argument("--data", default="pusht", choices=["pusht", "antmaze", "pointmaze", "teleport"])
+    ap.add_argument("--data", default="pusht", choices=["pusht", "antmaze", "pointmaze", "teleport", "lewm_pusht", "lewm_teleport"])
+    ap.add_argument("--epochs", type=float, default=0.0,
+                    help="> 0: train for this many epochs of the data's training split (overrides --steps)")
+    ap.add_argument("--no_grad_ckpt", action="store_true", help="no activation checkpointing (faster, more memory)")
+    ap.add_argument("--compile", action="store_true", help="torch.compile the encoder and the predictor (in place)")
+    ap.add_argument("--ckpt_every", type=int, default=0,
+                    help="> 0: save a resumable checkpoint every N steps; a restarted run resumes from it")
+    ap.add_argument("--snap_every", type=int, default=0,
+                    help="> 0: also keep a weights-only snapshot <name>_step<N>.pt every N steps (for evaluation over "
+                         "training; BN statistics are not recalibrated, evaluation scripts do that)")
+    ap.add_argument("--val_every", type=int, default=0,
+                    help="> 0: every N steps, training loss on fixed validation windows (val_loss, val_pred, val_sigreg in "
+                         "log.jsonl); in-training evaluations are also saved to eval.jsonl")
     ap.add_argument("--sched", default="const", choices=["const", "cos"])  # cos: LeWM's 1% linear warmup + cosine
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--sr_warmup", type=int, default=0, help="first N steps: SIGReg-only loss")
@@ -983,11 +1032,15 @@ def main():
     dev = "cuda"
     out = RUNS / args.name
     out.mkdir(parents=True, exist_ok=True)
-    (out / "args.json").write_text(json.dumps(vars(args), indent=1))
     data = make_data(args.data, args.H)  # windows of H+1 frames, H actions
+    if args.epochs > 0:
+        args.steps = int(round(args.epochs * data.steps_per_epoch(args.bs)))
+        print(f"{args.epochs} epochs x {data.steps_per_epoch(args.bs)} steps = {args.steps} steps", flush=True)
+    (out / "args.json").write_text(json.dumps(vars(args), indent=1))
     model = LeWMFM(args.enc, args.pred, H=args.H, K_enc=args.K_enc, K_pred=args.K_pred,
                    A=getattr(data, "A", 2), head=args.flow_head, share=not args.unshared, df=args.df,
-                   shortcut=args.shortcut, pred_direct=args.pred_direct, flow_depth=args.flow_depth).to(dev)
+                   shortcut=args.shortcut, pred_direct=args.pred_direct, flow_depth=args.flow_depth,
+                   img=getattr(data, "img", 112), grad_ckpt=not args.no_grad_ckpt).to(dev)
     model.tau_ctx, model.df_tau_min = args.tau_ctx, args.df_tau_min
     model.history_mask_prob = args.history_mask_prob
     model.enc_fm_w = args.enc_fm
@@ -1024,15 +1077,35 @@ def main():
         sch = torch.optim.lr_scheduler.LambdaLR(opt, f)
     else:
         sch = None
-    log = open(out / "log.jsonl", "w")
-    it_data = data.loader(args.bs, args.seed)
+    if args.compile:  # in place (nn.Module.compile), so state_dict keys are unchanged
+        model.encoder.compile()
+        for m in (model.predictor, model.pred_flow):
+            if m is not None:
+                m.compile()
+    start_it, resume = 0, CKPT / f"{args.name}.resume.pt"
+    if args.ckpt_every > 0 and resume.exists():
+        rs = torch.load(resume, map_location=dev, weights_only=False)
+        model.load_state_dict(rs["model"])
+        opt.load_state_dict(rs["opt"])
+        if sch is not None:
+            sch.load_state_dict(rs["sch"])
+        torch.set_rng_state(rs["rng_cpu"])
+        torch.cuda.set_rng_state(rs["rng_cuda"])
+        start_it = rs["it"]
+        print(f"resumed from {resume} at step {start_it}", flush=True)
+    log = open(out / "log.jsonl", "a" if start_it else "w")
+    try:
+        it_data = data.loader(args.bs, args.seed, skip=start_it)
+    except TypeError:  # loaders without resume support (112 px caches)
+        it_data = data.loader(args.bs, args.seed)
     T = args.H + 1
     t0 = time.time()
-    for it in range(args.steps):
+    t_win, it_win = time.time(), start_it
+    for it in range(start_it, args.steps):
         if args.mse_decay == "cos":  # strong predictive pull early (what to encode), none late (keeps branches)
             model.pred_mse = args.pred_mse * 0.5 * (1 + math.cos(math.pi * it / args.steps))
         pix, act = next(it_data)
-        img = to_img(pix.flatten(0, 1), dev)
+        img = to_img(pix.flatten(0, 1), dev, size=model.img)
         act = act.to(dev, non_blocking=True)
         with torch.autocast("cuda", dtype=torch.bfloat16):
             loss, pred, sr, z = train_loss(model, img, act, sigreg, args.lam, args.bs, T)
@@ -1049,16 +1122,42 @@ def main():
                 for pe, pm in zip(model.ema_flow.parameters(), model.pred_flow.parameters()):
                     pe.lerp_(pm, 1 - 0.999)
         if it % 100 == 0 or it == args.steps - 1:
+            now = time.time()
             rec = {"it": it, "loss": loss.item(), "pred": pred.item(), "sigreg": sr.item(), "gn": float(gn),
-                   "z_std": float(z.detach().float().std((0, 1)).mean()), "sec": time.time() - t0}
+                   "z_std": float(z.detach().float().std((0, 1)).mean()), "sec": now - t0,
+                   "steps_per_s": (it - it_win) / max(now - t_win, 1e-9),
+                   "max_mem_gb": torch.cuda.max_memory_allocated() / 1e9}
+            t_win, it_win = now, it
             log.write(json.dumps(rec) + "\n")
             log.flush()
+            if it % 1000 == 0:
+                print(f"it {it} loss {rec['loss']:.4f} pred {rec['pred']:.4f} sigreg {rec['sigreg']:.3f} "
+                      f"{rec['steps_per_s']:.2f} it/s mem {rec['max_mem_gb']:.1f} GB", flush=True)
+        if args.ckpt_every > 0 and (it + 1) % args.ckpt_every == 0 and it + 1 < args.steps:
+            CKPT.mkdir(parents=True, exist_ok=True)
+            tmp = resume.with_suffix(".tmp")
+            torch.save({"model": model.state_dict(), "opt": opt.state_dict(),
+                        "sch": sch.state_dict() if sch is not None else None, "it": it + 1,
+                        "rng_cpu": torch.get_rng_state(), "rng_cuda": torch.cuda.get_rng_state(),
+                        "args": vars(args)}, tmp)
+            os.replace(tmp, resume)
+        if args.snap_every > 0 and (it + 1) % args.snap_every == 0 and it + 1 < args.steps:
+            CKPT.mkdir(parents=True, exist_ok=True)
+            torch.save({"model": model.state_dict(), "args": vars(args), "it": it + 1}, CKPT / f"{args.name}_step{it + 1}.pt")
+        if args.val_every > 0 and (it + 1) % args.val_every == 0:
+            vrec = {"it": it, **val_loss(model, data, sigreg, args.lam, args.bs, T, dev, args.seed)}
+            log.write(json.dumps(vrec) + "\n")
+            log.flush()
         if (it + 1) % args.eval_every == 0 and it + 1 < args.steps:
-            print(f"it {it + 1} " + summarize(evaluate(model, data, dev)), flush=True)
+            ev = evaluate(model, data, dev)
+            with open(out / "eval.jsonl", "a") as fe:
+                fe.write(json.dumps({"it": it + 1, **ev}) + "\n")
+            print(f"it {it + 1} " + summarize(ev), flush=True)
     res = evaluate(model, data, dev)  # recalibrates BN stats in place, so the saved model carries them
     if args.save:
         CKPT.mkdir(parents=True, exist_ok=True)
         torch.save({"model": model.state_dict(), "args": vars(args)}, CKPT / f"{args.name}.pt")
+        resume.unlink(missing_ok=True)
     res["train_sec"] = time.time() - t0
     (out / "result.json").write_text(json.dumps(res, indent=1))
     print("FINAL " + summarize(res), flush=True)

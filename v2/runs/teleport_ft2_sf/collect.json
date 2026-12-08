@@ -1,0 +1,66 @@
+{
+ "train": {
+  "policy": {
+   "episodes": 45,
+   "rows": 2387,
+   "decisions": 2342,
+   "success": 0.5555555555555556,
+   "stuck_end": 0.26666666666666666,
+   "teleports": 11,
+   "trapped_end": 0.08888888888888889,
+   "blocked_decisions": 787
+  },
+  "explore": {
+   "episodes": 90,
+   "rows": 9090,
+   "decisions": 9000,
+   "success": null,
+   "stuck_end": 0.15555555555555556,
+   "teleports": 40,
+   "trapped_end": 0.2111111111111111,
+   "blocked_decisions": 4029
+  }
+ },
+ "val": {
+  "policy": {
+   "episodes": 5,
+   "rows": 461,
+   "decisions": 456,
+   "success": 0.2,
+   "stuck_end": 0.4,
+   "teleports": 0,
+   "trapped_end": 0.0,
+   "blocked_decisions": 146
+  },
+  "explore": {
+   "episodes": 10,
+   "rows": 1010,
+   "decisions": 1000,
+   "success": null,
+   "stuck_end": 0.4,
+   "teleports": 1,
+   "trapped_end": 0.1,
+   "blocked_decisions": 411
+  }
+ },
+ "rows": {
+  "train": 11477,
+  "val": 1471
+ },
+ "files": [
+  "pointmaze_teleport_ar5_ftsf_train.h5",
+  "pointmaze_teleport_ar5_ftsf_val.h5"
+ ],
+ "collect": {
+  "policy_dec": 200,
+  "explore_dec": 100,
+  "hold": 10,
+  "stuck_dec": 10,
+  "stuck_move": 0.2
+ },
+ "probe": {
+  "c": 0.5,
+  "alpha": 0.0001
+ },
+ "sec": 192.70907974243164
+}

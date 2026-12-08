@@ -1,0 +1,278 @@
+{
+ "model": "lewm:TF_lewm_lam0.13@8",
+ "arm": "LeWM",
+ "lambda": 0.13,
+ "epoch": 8,
+ "facts": {
+  "n_jump_windows_train_split": 2215,
+  "n_windows_sampled": 1024,
+  "true_exit_counts_all": [
+   753,
+   719,
+   743
+  ],
+  "true_exit_counts_sampled": [
+   328,
+   347,
+   349
+  ],
+  "n_ordinary_windows": 1024,
+  "exit_frame_radius": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "n_ordinary_exit_frames": [
+   512,
+   512,
+   512
+  ],
+  "train_rows_within_3_of_exit": [
+   362639,
+   39309,
+   42782
+  ],
+  "train_rows": 2006000
+ },
+ "M": 16,
+ "Ks": [
+  4,
+  16,
+  64
+ ],
+ "errors": {},
+ "checkpoint": "/media/beegfs-new/users/divyam.c/personal/LeFlowWorldModel/home/.stable_worldmodel/checkpoints/TF_lewm_lam0.13/weights_epoch_8.pt",
+ "geometry": {
+  "D": 192,
+  "global_rms": 14.035281960470163,
+  "eff_rank_global": 113.67217192782701,
+  "noise_scale_sqrt2D": 19.595917942265423,
+  "within_exit_rms": [
+   11.59279600268484,
+   5.232498479366889,
+   2.6549811073700225
+  ],
+  "within_exit_r95": [
+   13.035344314825661,
+   13.061432590497759,
+   4.700466762941623
+  ],
+  "centroid_to_mean": [
+   6.29352689248749,
+   3.3310253608426694,
+   3.8765089430214856
+  ],
+  "mean_to_global_mean": 5.6848749072212055,
+  "centroid_to_global_mean": [
+   2.6524837083818293,
+   8.467137202531092,
+   9.16279750888934
+  ],
+  "pairs": {
+   "0-1": {
+    "dist": 9.294143307306758,
+    "dist_over_within": 1.1047822452345453,
+    "dist_over_global_rms": 0.6621985460273159,
+    "dist_over_noise": 0.47428976456676725,
+    "mahalanobis": 10.246111502349967,
+    "dist_over_std_along": 7.366760680394298,
+    "energy_top10_pcs": 0.014022801723828191,
+    "energy_top50_pcs": 0.24326688398076732
+   },
+   "0-2": {
+    "dist": 9.908373968971931,
+    "dist_over_within": 1.3908659424464815,
+    "dist_over_global_rms": 0.7059618750003377,
+    "dist_over_noise": 0.5056345917636791,
+    "mahalanobis": 11.711145961615996,
+    "dist_over_std_along": 7.8773004970995455,
+    "energy_top10_pcs": 0.021311166209177692,
+    "energy_top50_pcs": 0.24960443748046193
+   },
+   "1-2": {
+    "dist": 3.5549433657010514,
+    "dist_over_within": 0.9014142798363168,
+    "dist_over_global_rms": 0.25328620940522706,
+    "dist_over_noise": 0.18141244396791323,
+    "mahalanobis": 9.793367303186846,
+    "dist_over_std_along": 2.987728807365724,
+    "energy_top10_pcs": 0.015534569218489882,
+    "energy_top50_pcs": 0.14603843227476482
+   }
+  },
+  "pair_dist_over_within_mean": 1.1323541558391146,
+  "pair_dist_over_noise_mean": 0.3871122667661198,
+  "pair_dist_over_global_mean": 0.5404822101442935,
+  "step_median": 9.559586530985474,
+  "jump_copy_median": 15.151627532958297,
+  "pair_dist_over_step_mean": 0.793530158381363,
+  "landing_vs_ordinary_at_exit": {
+   "0": {
+    "dist": 0.8892579499848204,
+    "over_within": 0.07670780627718043,
+    "others": [
+     1,
+     2
+    ],
+    "landing_to_other_landing": [
+     9.294143307306758,
+     9.908373968971931
+    ],
+    "ordinary_to_other_landing": [
+     9.327703336833682,
+     9.938880208742647
+    ],
+    "shift_toward_other_landing": [
+     0.07588842471243235,
+     0.07024155473363693
+    ],
+    "shift_toward_landing_mean": 0.11537349459272331
+   },
+   "1": {
+    "dist": 8.925506871052104,
+    "over_within": 1.7057829842182877,
+    "others": [
+     0,
+     2
+    ],
+    "landing_to_other_landing": [
+     9.294143307306758,
+     3.5549433657010514
+    ],
+    "ordinary_to_other_landing": [
+     12.07018596363716,
+     12.159921164141629
+    ],
+    "shift_toward_other_landing": [
+     5.756869144514385,
+     8.83602493755004
+    ],
+    "shift_toward_landing_mean": 8.448455334558055
+   },
+   "2": {
+    "dist": 6.542127019087765,
+    "over_within": 2.4640955074698367,
+    "others": [
+     0,
+     1
+    ],
+    "landing_to_other_landing": [
+     9.908373968971931,
+     3.5549433657010514
+    ],
+    "ordinary_to_other_landing": [
+     11.129810443582038,
+     8.138583932298996
+    ],
+    "shift_toward_other_landing": [
+     3.077151766517437,
+     5.922304962724697
+    ],
+    "shift_toward_landing_mean": 5.592645650235831
+   },
+   "ordinary_pairs": {
+    "0-1": 12.09163194124627,
+    "0-2": 11.158818148112504,
+    "1-2": 14.098596352337347
+   }
+  },
+  "top_eigs_frac": [
+   0.012609537718159472,
+   0.012458546264974822,
+   0.012330654543427926,
+   0.012070927736790756,
+   0.01184349139939836,
+   0.011809298042737879,
+   0.011712234500687322,
+   0.011703884317376144,
+   0.011562592714210713,
+   0.01139944859558143
+  ],
+  "pooled_mean_weights": [
+   0.3399548532731377,
+   0.32460496613995515,
+   0.33544018058690717
+  ]
+ },
+ "belief": {
+  "weights_mean": [
+   0.8707330791507497,
+   0.18689270041159317,
+   -0.057625779562342896
+  ],
+  "residual_over_pair_dist": 0.49781513791613907,
+  "nearest_share": [
+   0.99609375,
+   0.00390625,
+   0.0
+  ]
+ },
+ "prediction_exits": {
+  "probe": {
+   "valid": 0.0029296875,
+   "windows_2plus_exits": 0.0,
+   "coverage_mean": 0.0029296875,
+   "exit_share_of_valid": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "latent": {
+   "share_nearest": [
+    0.99609375,
+    0.00390625,
+    0.0
+   ],
+   "near": 1.0,
+   "share_of_near": [
+    0.99609375,
+    0.00390625,
+    0.0
+   ],
+   "windows_2plus_near": 0.0
+  }
+ },
+ "pull_lewm": {
+  "0": {
+   "toward_exit": {
+    "1": 1.146847402004881,
+    "2": 0.9977804028731565
+   },
+   "toward_others_mean": 1.0723139024390187,
+   "toward_mean": 1.0881733897596304,
+   "toward_own": 11.469078803703047,
+   "norm": 12.149807395924595,
+   "n": 328
+  },
+  "1": {
+   "toward_exit": {
+    "0": 8.074621242226977,
+    "2": -0.1845237514492594
+   },
+   "toward_others_mean": 3.9450487453888585,
+   "toward_mean": 7.44422586970167,
+   "toward_own": 4.737922265743756,
+   "norm": 10.193095608197563,
+   "n": 347
+  },
+  "2": {
+   "toward_exit": {
+    "0": 8.836574845034283,
+    "1": 3.71298028096341
+   },
+   "toward_others_mean": 6.274777562998846,
+   "toward_mean": 8.66376803348455,
+   "toward_own": 2.5612226839518826,
+   "norm": 10.021185773656786,
+   "n": 349
+  },
+  "all_toward_others": 3.764046736942241
+ },
+ "loss_lewm": {
+  "jump": 0.6179120756947539,
+  "copy_jump": 1.336294209111455,
+  "ordinary": 0.001595570042715826
+ },
+ "sec": 34.76541519165039
+}
