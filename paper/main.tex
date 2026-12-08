@@ -232,15 +232,13 @@ Training on \cref{eq:ours} can reach a low prediction loss with a useless or deg
 (\cref{tab:failure}). Only R1 shows in the logged loss, as a saturated \SIGReg{} statistic; R2 and R3 show only in
 simple measurements on held-out frames, and R3 even lowers the prediction loss.
 
-\paragraph{Evidence} R1 and R2 appear in a small-scale study (112\,px, one run each, \cref{fig:collapse}), R3 at LeWM's
-scale. R1: with a
-velocity loss that also lets the gradient through the path point, the latents collapse within 200 steps (latent standard
-deviation $0.30\to0.07$) and the \SIGReg{} statistic saturates (panels a, b), while our x-prediction loss does not
-collapse. The same velocity loss with the stop-gradient does not collapse either (latent standard deviation 0.88--0.91),
-but x-prediction with the stop-gradient does at a very small weight ($\lambda=0.0045$: 0.08). R2: at large \SIGReg{}
-weights ($\lambda=0.5$ and 2; 2k steps, against 4k for the reference) the latents stay spread out (effective rank 83--89,
-against 23), but state probes reach $R^2\le0.21$, the one-step prediction error is 1.22--1.28 times that of copying the last
-latent, and shuffling the actions changes it by a factor of only 1.01 (panels c, d).
+\paragraph{Evidence} R1 and R2 appear in a small-scale study (112\,px, one run each), R3 at LeWM's scale. R1: with our
+loss and a very small \SIGReg{} weight ($\lambda=0.0045$), the latents collapse within 2k steps (latent standard deviation
+0.08, \SIGReg{} statistic 50, state probes near zero), while at $\lambda=0.025$ they spread out (latent standard deviation
+0.92, \SIGReg{} statistic 4.5). R2: at large \SIGReg{} weights ($\lambda=0.5$ and 2; 2k steps, against 4k for the
+reference) the latents stay spread out (effective rank 83--89, against 23), but state probes reach $R^2\le0.21$, the
+one-step prediction error is 1.22--1.28 times that of copying the last latent, and shuffling the actions changes it by a
+factor of only 1.01 (\cref{fig:collapse}).
 
 \begin{table*}[t]
 \centering\small
@@ -251,7 +249,7 @@ latent, and shuffling the actions changes it by a factor of only 1.01 (panels c,
 & Mode & Symptom & Detected by & Avoided by \\
 \midrule
 R1 & Global collapse & latents become constant & latent standard deviation; \SIGReg{} statistic saturates &
-stop-gradient path point; \SIGReg{} weight not too small \\
+\SIGReg{} weight not too small \\
 R2 & Content-free latents & latents carry little state, and the prediction ignores the action & state-probe $R^2$; error
 relative to copying the last latent & \SIGReg{} weight not too large \\
 R3 & Dimensional collapse & latents use few directions, and part of the state is encoded weakly or lost & effective rank of the latents;
@@ -260,12 +258,12 @@ state probe per factor & \SIGReg{} weight not too small \\
 \end{tabular}
 \end{table*}
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{figs/collapse_modes.pdf}
-\caption{Failure modes R1 and R2 in the small-scale study.}
+\includegraphics[width=\columnwidth]{figs/collapse_modes.pdf}
+\caption{Failure mode R2 in the small-scale study.}
 \label{fig:collapse}
-\end{figure*}
+\end{figure}
 
 A constant encoder makes the prediction loss zero, and latents that encode fewer factors make it smaller; \SIGReg{} is
 what keeps the latents spread over every direction. This is consistent with R1 at a very small weight and R3 at a small
@@ -538,7 +536,7 @@ self-distillation weight 1; AdamW $5\times10^{-5}$ \\
 \section{Design choices in the small-scale study}
 \label{sec:ablations}
 
-In the small-scale study (112\,px, 4k--20k steps, one run per setting): x-prediction trains where a velocity loss collapses or predicts poorly; logit-normal noise
+In the small-scale study (112\,px, 4k--20k steps, one run per setting): x-prediction trains where a velocity loss predicts poorly; logit-normal noise
 levels match uniform ones at 20k steps; and history noising (DF) lowers the multi-step prediction error on Push-T at every horizon.
 
 \section*{Acknowledgment}

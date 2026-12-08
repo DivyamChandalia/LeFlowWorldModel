@@ -45,45 +45,32 @@ def save(fig, name):
 
 # ---------------------------------------------------------------- F: all collapse modes with real data (Fig. 4)
 def fig_collapse_modes():
-    # R1 and R2 in the small-scale study (paper Fig. 3); revision 2 keeps only these four panels
-    fig, ax = plt.subplots(1, 4, figsize=(W2, 1.95), gridspec_kw=dict(width_ratios=[1.15, 1.15, 1, 1]))
-    fig.subplots_adjust(wspace=.55, bottom=.36, top=.86, left=.06, right=.99)
-    # (a, b) R1 on seq-flow: velocity loss with the gradient through the path point and uniform s (S_R1_vel, 2k steps)
-    # vs our x-prediction loss with the stop-gradient path point and logit-normal s (LC_flow_lam025_20k, first 2k steps);
-    # same lambda 0.025
-    runs = {"velocity loss, gradient through $x_s$, uniform $s$": ("S_R1_vel", VIO, "s"),
-            "x-prediction, stop-gradient $x_s$, logit-normal $s$ (ours)": ("LC_flow_lam025_20k", INK2, "D")}
-    for lab, (r, col, mk) in runs.items():
-        rec = [d for d in (json.loads(l) for l in open(FM / "runs" / r / "log.jsonl")) if d["it"] <= 2000]
-        it = [d["it"] for d in rec]
-        ax[0].plot(it, [d["z_std"] for d in rec], "-" + mk, color=col, label=lab, ms=2.5, markevery=2)
-        ax[1].plot(it, [d["sigreg"] for d in rec], "-" + mk, color=col, ms=2.5, markevery=2)
-    ax[0].set(xlabel="training step", ylabel="latent std per dim", title="(a) R1: latent spread", ylim=(-0.03, 1.05))
-    ax[1].set(xlabel="training step", ylabel="SIGReg statistic", title="(b) R1: SIGReg saturates", ylim=(0, 60))
-    ax[0].legend(loc="upper center", bbox_to_anchor=(1.25, -.3), ncol=1)
-    # (c, d) R2 on seq-flow: too much SIGReg (S_R3_lam05 / S_R3_lam2, 2k steps) vs the reference (LS_flow_lam025, 4k)
+    # R2 in the small-scale study (paper Fig. 3, one column): too much SIGReg (S_R3_lam05 / S_R3_lam2, 2k steps) against
+    # the reference seq-flow (LS_flow_lam025, 4k steps); revision 2 states R1 in the text only
+    fig, ax = plt.subplots(1, 2, figsize=(W1, 1.95))
+    fig.subplots_adjust(wspace=.45, bottom=.42, top=.86, left=.14, right=.99)
     rr = {"reference\n$\\lambda$=0.025": "LS_flow_lam025", "R2\n$\\lambda$=0.5": "S_R3_lam05", "R2\n$\\lambda$=2": "S_R3_lam2"}
     res = {k: json.load(open(FM / "runs" / v / "result.json")) for k, v in rr.items()}
     x = np.arange(3)
     for j, (key, lab) in enumerate((("agent", "agent position"), ("block", "block position"))):
         v = [max(res[k]["probe"][key], 0) for k in rr]
-        ax[2].bar(x + (j - .5) * .36, v, .34, color=[INK2, MUTED][j], label=lab)
-    ax[2].set_xticks(x, list(rr), fontsize=6)
-    ax[2].set(ylabel="state probe $R^2$", title="(c) R2 (Push-T): state probe", ylim=(0, 1.05))
-    ax[2].legend(loc="upper center", bbox_to_anchor=(.5, -.42), ncol=1, fontsize=5.8)
-    ax[2].grid(axis="x", visible=False)
+        ax[0].bar(x + (j - .5) * .36, v, .34, color=[INK2, MUTED][j], label=lab)
+    ax[0].set_xticks(x, list(rr), fontsize=6)
+    ax[0].set(ylabel="state probe $R^2$", title="(a) state probe", ylim=(0, 1.05))
+    ax[0].legend(loc="upper center", bbox_to_anchor=(.5, -.42), ncol=1, fontsize=5.8)
+    ax[0].grid(axis="x", visible=False)
     c1 = [res[k]["rollout"]["h1"]["copy_ratio"] for k in rr]
     sa = [res[k]["rollout"]["h1"]["shufA_ratio"] for k in rr]
-    ax[3].bar(x - .18, c1, .34, color=MUTED, label="error / copy-last error")
-    ax[3].bar(x + .18, sa, .34, color=VIO, label="shuffled-action / true-action error")
-    ax[3].axhline(1, color=INK2, lw=.6, ls=":")
+    ax[1].bar(x - .18, c1, .34, color=MUTED, label="error / copy-last error")
+    ax[1].bar(x + .18, sa, .34, color=VIO, label="shuffled-action / true-action error")
+    ax[1].axhline(1, color=INK2, lw=.6, ls=":")
     for i in range(3):
-        ax[3].text(x[i] - .18, c1[i] + .03, f"{c1[i]:.2f}", ha="center", fontsize=5.4, color=INK2)
-        ax[3].text(x[i] + .18, sa[i] + .03, f"{sa[i]:.2f}", ha="center", fontsize=5.4, color=INK2)
-    ax[3].set_xticks(x, list(rr), fontsize=6)
-    ax[3].set(title="(d) R2 (Push-T): prediction", ylim=(0, max(max(c1), max(sa)) * 1.2))
-    ax[3].legend(loc="upper center", bbox_to_anchor=(.5, -.42), ncol=1, fontsize=5.8)
-    ax[3].grid(axis="x", visible=False)
+        ax[1].text(x[i] - .18, c1[i] + .03, f"{c1[i]:.2f}", ha="center", fontsize=5.4, color=INK2)
+        ax[1].text(x[i] + .18, sa[i] + .03, f"{sa[i]:.2f}", ha="center", fontsize=5.4, color=INK2)
+    ax[1].set_xticks(x, list(rr), fontsize=6)
+    ax[1].set(title="(b) prediction", ylim=(0, max(max(c1), max(sa)) * 1.2))
+    ax[1].legend(loc="upper center", bbox_to_anchor=(.5, -.42), ncol=1, fontsize=5.8)
+    ax[1].grid(axis="x", visible=False)
     save(fig, "collapse_modes")
 
 
