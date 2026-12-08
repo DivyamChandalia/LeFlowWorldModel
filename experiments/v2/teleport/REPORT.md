@@ -632,3 +632,35 @@ decisions; unchanged), task 3 (seed 103000, 8) and task 4 (seed 104001, 11), the
 looping (the README's is `_ft`). Corrected models, samples reaching the goal on tasks 1 / 3 / 4: seq-flow 0.62 / 0.12 /
 0.50, DF 0.00 / 0.12 / 0.25, LeWM 0 / 0 / 0; flows never inside a wall, LeWM 0.02 / 0.25 / 0.18 of its positions.
 Before / after stills per task: `imagination_goal_compare_task{1,3,4}`.
+
+### Where seq-flow's corrected policy gets stuck (from the eval files, no new compute)
+Seq-flow pi1 never teleports, but it does not take detours either: at 15,000 updates its failed episodes end at the same
+wall cells (task 1 and 5: (7,6); task 3: (6,6); task 4: (6,1) / (7,2)), where its corrected model still predicts jumps
+that land on no exit (imagined success 91-100%, imagined jumps 63-100% "none" on tasks 1, 4, 5). It solved task 3 by the
+detour at 11,250 (40/40) before losing it. Training logs of seq-flow pi1 and DF pi1 are alike (critic converged, same
+returns, entropy, imagined success), so the run is not broken: the policy exploits wall errors left after one round.
+DF pi1 genuinely takes the detour on tasks 3 and 4 (100% / 97%, no teleport; oracle through the teleporter 46-49%), still
+teleports on task 1, and is stuck at (7,6) on task 5. Paper revision 2 now claims teleporter avoidance for DF's policy
+only; seq-flow's 0% trap rate is described as getting stuck before a teleporter.
+
+## Wide check: 500 random start-goal pairs (job `smoker`, CPU fp32, done 2026-12-08 21:28 IST)
+`fmjepa/teleport_ac_wide.py` (+ `_run.py`, `experiments/v2/teleport/ac_wide.sh`): the six final actor-critics (pi0 / pi1
+x LeWM, seq-flow, DF) and both OGBench oracles on 500 (start, goal) cell pairs drawn uniformly (seed 0) from the 42 open
+cells other than (1,7) and the two teleporter cells, start != goal, goal reachable without a teleporter (>= 2 cells; mean
+11.0); one episode per pair, seed 300000 + pair, identical for every row. `fmjepa/teleport_env.py` now accepts a
+(start_ij, goal_ij) task (OGBench task_info reset, same start noise). Table `v2/paper_data/teleport/ac_wide.{csv,md}`.
+
+| policy | success (500) | teleporter on oracle route (160) | no teleporter (340) | entered teleporter | trapped |
+|---|---|---|---|---|---|
+| oracle avoiding | 0.964 | 0.975 | 0.959 | 0.00 | 0.00 |
+| oracle taking | 0.778 | 0.394 | 0.959 | 0.32 | 0.19 |
+| LeWM pi0 / pi1 | 0.404 / 0.618 | 0.219 / 0.225 | 0.491 / 0.803 | 0.12 / 0.14 | 0.04 / 0.08 |
+| seq-flow pi0 / pi1 | 0.472 / 0.762 | 0.281 / 0.419 | 0.562 / 0.924 | 0.13 / 0.00 | 0.06 / 0.00 |
+| DF pi0 / pi1 | 0.378 / 0.830 | 0.169 / 0.550 | 0.476 / 0.962 | 0.14 / 0.05 | 0.07 / 0.02 |
+
+McNemar on the same pairs: DF pi0 vs LeWM pi0 20 vs 33 (p 0.098); seq-flow pi0 vs LeWM pi0 62 vs 28 (p 0.0004); DF pi1
+vs LeWM pi1 117 vs 11, seq-flow pi1 vs LeWM pi1 94 vs 22 (both p < 1e-4); DF pi1 vs pi0 238 vs 12.
+- The OGBench 5-task headline (DF pi0 40.6% vs LeWM 16.0%) does not hold over random pairs: it was task 2.
+- After correction both flow policies are clearly better, most where the teleporter is the risk (DF 55% vs LeWM 22.5%,
+  above the teleporter-taking oracle's 39%), and seq-flow pi1 (20.0% on the 5 tasks, stuck at walls there) succeeds on
+  76% of random pairs and never enters a teleporter. Paper revision 2 now reports these as the policy results.

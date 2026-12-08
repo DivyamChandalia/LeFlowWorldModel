@@ -1,0 +1,4674 @@
+{
+ "name": "lewm_pi1",
+ "run_dir": "v2/runs/teleport_ft2_lw/AC_TA5_lewm_lam0.13_ftdA",
+ "upd": 15000,
+ "spec": "lewm:TA5_lewm_lam0.13_ftdA",
+ "K": null,
+ "arm": "LeWM",
+ "device": "cpu-fp32",
+ "sec": 1008.6224455833435,
+ "episodes": [
+  {
+   "pair": 0,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300000
+  },
+  {
+   "pair": 1,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 35,
+   "seed": 300001
+  },
+  {
+   "pair": 2,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 28,
+   "seed": 300002
+  },
+  {
+   "pair": 3,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 11,
+   "seed": 300003
+  },
+  {
+   "pair": 4,
+   "success": false,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    1
+   ],
+   "decisions": 200,
+   "seed": 300004
+  },
+  {
+   "pair": 5,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300005
+  },
+  {
+   "pair": 6,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 5,
+   "seed": 300006
+  },
+  {
+   "pair": 7,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300007
+  },
+  {
+   "pair": 8,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300008
+  },
+  {
+   "pair": 9,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 13,
+   "seed": 300009
+  },
+  {
+   "pair": 10,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300010
+  },
+  {
+   "pair": 11,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 38,
+   "seed": 300011
+  },
+  {
+   "pair": 12,
+   "success": true,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    1
+   ],
+   "decisions": 17,
+   "seed": 300012
+  },
+  {
+   "pair": 13,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 25,
+   "seed": 300013
+  },
+  {
+   "pair": 14,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300014
+  },
+  {
+   "pair": 15,
+   "success": true,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    1
+   ],
+   "decisions": 45,
+   "seed": 300015
+  },
+  {
+   "pair": 16,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300016
+  },
+  {
+   "pair": 17,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300017
+  },
+  {
+   "pair": 18,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 20,
+   "seed": 300018
+  },
+  {
+   "pair": 19,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 38,
+   "seed": 300019
+  },
+  {
+   "pair": 20,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 25,
+   "seed": 300020
+  },
+  {
+   "pair": 21,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 32,
+   "seed": 300021
+  },
+  {
+   "pair": 22,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 42,
+   "seed": 300022
+  },
+  {
+   "pair": 23,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300023
+  },
+  {
+   "pair": 24,
+   "success": false,
+   "teleports": 2,
+   "trapped": true,
+   "exits": [
+    2,
+    0
+   ],
+   "decisions": 200,
+   "seed": 300024
+  },
+  {
+   "pair": 25,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 11,
+   "seed": 300025
+  },
+  {
+   "pair": 26,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300026
+  },
+  {
+   "pair": 27,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 17,
+   "seed": 300027
+  },
+  {
+   "pair": 28,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 7,
+   "seed": 300028
+  },
+  {
+   "pair": 29,
+   "success": true,
+   "teleports": 2,
+   "trapped": false,
+   "exits": [
+    1,
+    2
+   ],
+   "decisions": 17,
+   "seed": 300029
+  },
+  {
+   "pair": 30,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300030
+  },
+  {
+   "pair": 31,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300031
+  },
+  {
+   "pair": 32,
+   "success": true,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    1
+   ],
+   "decisions": 32,
+   "seed": 300032
+  },
+  {
+   "pair": 33,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 44,
+   "seed": 300033
+  },
+  {
+   "pair": 34,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 24,
+   "seed": 300034
+  },
+  {
+   "pair": 35,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 35,
+   "seed": 300035
+  },
+  {
+   "pair": 36,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 31,
+   "seed": 300036
+  },
+  {
+   "pair": 37,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 32,
+   "seed": 300037
+  },
+  {
+   "pair": 38,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 21,
+   "seed": 300038
+  },
+  {
+   "pair": 39,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300039
+  },
+  {
+   "pair": 40,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 30,
+   "seed": 300040
+  },
+  {
+   "pair": 41,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300041
+  },
+  {
+   "pair": 42,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 17,
+   "seed": 300042
+  },
+  {
+   "pair": 43,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 12,
+   "seed": 300043
+  },
+  {
+   "pair": 44,
+   "success": false,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    2
+   ],
+   "decisions": 200,
+   "seed": 300044
+  },
+  {
+   "pair": 45,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300045
+  },
+  {
+   "pair": 46,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 17,
+   "seed": 300046
+  },
+  {
+   "pair": 47,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 20,
+   "seed": 300047
+  },
+  {
+   "pair": 48,
+   "success": false,
+   "teleports": 2,
+   "trapped": true,
+   "exits": [
+    2,
+    0
+   ],
+   "decisions": 200,
+   "seed": 300048
+  },
+  {
+   "pair": 49,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 20,
+   "seed": 300049
+  },
+  {
+   "pair": 50,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 12,
+   "seed": 300050
+  },
+  {
+   "pair": 51,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300051
+  },
+  {
+   "pair": 52,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300052
+  },
+  {
+   "pair": 53,
+   "success": false,
+   "teleports": 2,
+   "trapped": true,
+   "exits": [
+    1,
+    0
+   ],
+   "decisions": 200,
+   "seed": 300053
+  },
+  {
+   "pair": 54,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 29,
+   "seed": 300054
+  },
+  {
+   "pair": 55,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 43,
+   "seed": 300055
+  },
+  {
+   "pair": 56,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 30,
+   "seed": 300056
+  },
+  {
+   "pair": 57,
+   "success": false,
+   "teleports": 2,
+   "trapped": true,
+   "exits": [
+    1,
+    0
+   ],
+   "decisions": 200,
+   "seed": 300057
+  },
+  {
+   "pair": 58,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300058
+  },
+  {
+   "pair": 59,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300059
+  },
+  {
+   "pair": 60,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 31,
+   "seed": 300060
+  },
+  {
+   "pair": 61,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300061
+  },
+  {
+   "pair": 62,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 17,
+   "seed": 300062
+  },
+  {
+   "pair": 63,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300063
+  },
+  {
+   "pair": 64,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300064
+  },
+  {
+   "pair": 65,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300065
+  },
+  {
+   "pair": 66,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300066
+  },
+  {
+   "pair": 67,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 17,
+   "seed": 300067
+  },
+  {
+   "pair": 68,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 23,
+   "seed": 300068
+  },
+  {
+   "pair": 69,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300069
+  },
+  {
+   "pair": 70,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 30,
+   "seed": 300070
+  },
+  {
+   "pair": 71,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300071
+  },
+  {
+   "pair": 72,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 13,
+   "seed": 300072
+  },
+  {
+   "pair": 73,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300073
+  },
+  {
+   "pair": 74,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 36,
+   "seed": 300074
+  },
+  {
+   "pair": 75,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300075
+  },
+  {
+   "pair": 76,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 39,
+   "seed": 300076
+  },
+  {
+   "pair": 77,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 19,
+   "seed": 300077
+  },
+  {
+   "pair": 78,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300078
+  },
+  {
+   "pair": 79,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300079
+  },
+  {
+   "pair": 80,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 13,
+   "seed": 300080
+  },
+  {
+   "pair": 81,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300081
+  },
+  {
+   "pair": 82,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 77,
+   "seed": 300082
+  },
+  {
+   "pair": 83,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 25,
+   "seed": 300083
+  },
+  {
+   "pair": 84,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 28,
+   "seed": 300084
+  },
+  {
+   "pair": 85,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300085
+  },
+  {
+   "pair": 86,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 38,
+   "seed": 300086
+  },
+  {
+   "pair": 87,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300087
+  },
+  {
+   "pair": 88,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 11,
+   "seed": 300088
+  },
+  {
+   "pair": 89,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300089
+  },
+  {
+   "pair": 90,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300090
+  },
+  {
+   "pair": 91,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300091
+  },
+  {
+   "pair": 92,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 22,
+   "seed": 300092
+  },
+  {
+   "pair": 93,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 23,
+   "seed": 300093
+  },
+  {
+   "pair": 94,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300094
+  },
+  {
+   "pair": 95,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300095
+  },
+  {
+   "pair": 96,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 19,
+   "seed": 300096
+  },
+  {
+   "pair": 97,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300097
+  },
+  {
+   "pair": 98,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 14,
+   "seed": 300098
+  },
+  {
+   "pair": 99,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 25,
+   "seed": 300099
+  },
+  {
+   "pair": 100,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300100
+  },
+  {
+   "pair": 101,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 14,
+   "seed": 300101
+  },
+  {
+   "pair": 102,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 13,
+   "seed": 300102
+  },
+  {
+   "pair": 103,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 12,
+   "seed": 300103
+  },
+  {
+   "pair": 104,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300104
+  },
+  {
+   "pair": 105,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 7,
+   "seed": 300105
+  },
+  {
+   "pair": 106,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300106
+  },
+  {
+   "pair": 107,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 40,
+   "seed": 300107
+  },
+  {
+   "pair": 108,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300108
+  },
+  {
+   "pair": 109,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 19,
+   "seed": 300109
+  },
+  {
+   "pair": 110,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300110
+  },
+  {
+   "pair": 111,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300111
+  },
+  {
+   "pair": 112,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 13,
+   "seed": 300112
+  },
+  {
+   "pair": 113,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 20,
+   "seed": 300113
+  },
+  {
+   "pair": 114,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300114
+  },
+  {
+   "pair": 115,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 11,
+   "seed": 300115
+  },
+  {
+   "pair": 116,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300116
+  },
+  {
+   "pair": 117,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 10,
+   "seed": 300117
+  },
+  {
+   "pair": 118,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300118
+  },
+  {
+   "pair": 119,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 16,
+   "seed": 300119
+  },
+  {
+   "pair": 120,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 9,
+   "seed": 300120
+  },
+  {
+   "pair": 121,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300121
+  },
+  {
+   "pair": 122,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300122
+  },
+  {
+   "pair": 123,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 22,
+   "seed": 300123
+  },
+  {
+   "pair": 124,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 37,
+   "seed": 300124
+  },
+  {
+   "pair": 125,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 36,
+   "seed": 300125
+  },
+  {
+   "pair": 126,
+   "success": false,
+   "teleports": 2,
+   "trapped": true,
+   "exits": [
+    2,
+    0
+   ],
+   "decisions": 200,
+   "seed": 300126
+  },
+  {
+   "pair": 127,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300127
+  },
+  {
+   "pair": 128,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300128
+  },
+  {
+   "pair": 129,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300129
+  },
+  {
+   "pair": 130,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 17,
+   "seed": 300130
+  },
+  {
+   "pair": 131,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 19,
+   "seed": 300131
+  },
+  {
+   "pair": 132,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300132
+  },
+  {
+   "pair": 133,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 25,
+   "seed": 300133
+  },
+  {
+   "pair": 134,
+   "success": false,
+   "teleports": 5,
+   "trapped": true,
+   "exits": [
+    1,
+    1,
+    1,
+    1,
+    0
+   ],
+   "decisions": 200,
+   "seed": 300134
+  },
+  {
+   "pair": 135,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300135
+  },
+  {
+   "pair": 136,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300136
+  },
+  {
+   "pair": 137,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300137
+  },
+  {
+   "pair": 138,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 13,
+   "seed": 300138
+  },
+  {
+   "pair": 139,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 29,
+   "seed": 300139
+  },
+  {
+   "pair": 140,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 17,
+   "seed": 300140
+  },
+  {
+   "pair": 141,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 9,
+   "seed": 300141
+  },
+  {
+   "pair": 142,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300142
+  },
+  {
+   "pair": 143,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300143
+  },
+  {
+   "pair": 144,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300144
+  },
+  {
+   "pair": 145,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300145
+  },
+  {
+   "pair": 146,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 20,
+   "seed": 300146
+  },
+  {
+   "pair": 147,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 26,
+   "seed": 300147
+  },
+  {
+   "pair": 148,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 25,
+   "seed": 300148
+  },
+  {
+   "pair": 149,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 30,
+   "seed": 300149
+  },
+  {
+   "pair": 150,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300150
+  },
+  {
+   "pair": 151,
+   "success": false,
+   "teleports": 2,
+   "trapped": true,
+   "exits": [
+    1,
+    0
+   ],
+   "decisions": 200,
+   "seed": 300151
+  },
+  {
+   "pair": 152,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 31,
+   "seed": 300152
+  },
+  {
+   "pair": 153,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 22,
+   "seed": 300153
+  },
+  {
+   "pair": 154,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 13,
+   "seed": 300154
+  },
+  {
+   "pair": 155,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300155
+  },
+  {
+   "pair": 156,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 42,
+   "seed": 300156
+  },
+  {
+   "pair": 157,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300157
+  },
+  {
+   "pair": 158,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 12,
+   "seed": 300158
+  },
+  {
+   "pair": 159,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 12,
+   "seed": 300159
+  },
+  {
+   "pair": 160,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 6,
+   "seed": 300160
+  },
+  {
+   "pair": 161,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300161
+  },
+  {
+   "pair": 162,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300162
+  },
+  {
+   "pair": 163,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 13,
+   "seed": 300163
+  },
+  {
+   "pair": 164,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300164
+  },
+  {
+   "pair": 165,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 114,
+   "seed": 300165
+  },
+  {
+   "pair": 166,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300166
+  },
+  {
+   "pair": 167,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300167
+  },
+  {
+   "pair": 168,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 29,
+   "seed": 300168
+  },
+  {
+   "pair": 169,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 12,
+   "seed": 300169
+  },
+  {
+   "pair": 170,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 26,
+   "seed": 300170
+  },
+  {
+   "pair": 171,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 23,
+   "seed": 300171
+  },
+  {
+   "pair": 172,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 34,
+   "seed": 300172
+  },
+  {
+   "pair": 173,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 12,
+   "seed": 300173
+  },
+  {
+   "pair": 174,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300174
+  },
+  {
+   "pair": 175,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 10,
+   "seed": 300175
+  },
+  {
+   "pair": 176,
+   "success": true,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    2
+   ],
+   "decisions": 10,
+   "seed": 300176
+  },
+  {
+   "pair": 177,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300177
+  },
+  {
+   "pair": 178,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300178
+  },
+  {
+   "pair": 179,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300179
+  },
+  {
+   "pair": 180,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 19,
+   "seed": 300180
+  },
+  {
+   "pair": 181,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300181
+  },
+  {
+   "pair": 182,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 25,
+   "seed": 300182
+  },
+  {
+   "pair": 183,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 35,
+   "seed": 300183
+  },
+  {
+   "pair": 184,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300184
+  },
+  {
+   "pair": 185,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300185
+  },
+  {
+   "pair": 186,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300186
+  },
+  {
+   "pair": 187,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300187
+  },
+  {
+   "pair": 188,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 42,
+   "seed": 300188
+  },
+  {
+   "pair": 189,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 17,
+   "seed": 300189
+  },
+  {
+   "pair": 190,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 32,
+   "seed": 300190
+  },
+  {
+   "pair": 191,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 15,
+   "seed": 300191
+  },
+  {
+   "pair": 192,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300192
+  },
+  {
+   "pair": 193,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300193
+  },
+  {
+   "pair": 194,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300194
+  },
+  {
+   "pair": 195,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 12,
+   "seed": 300195
+  },
+  {
+   "pair": 196,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300196
+  },
+  {
+   "pair": 197,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 14,
+   "seed": 300197
+  },
+  {
+   "pair": 198,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 17,
+   "seed": 300198
+  },
+  {
+   "pair": 199,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 29,
+   "seed": 300199
+  },
+  {
+   "pair": 200,
+   "success": true,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    1
+   ],
+   "decisions": 38,
+   "seed": 300200
+  },
+  {
+   "pair": 201,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 22,
+   "seed": 300201
+  },
+  {
+   "pair": 202,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300202
+  },
+  {
+   "pair": 203,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 22,
+   "seed": 300203
+  },
+  {
+   "pair": 204,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 4,
+   "seed": 300204
+  },
+  {
+   "pair": 205,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 26,
+   "seed": 300205
+  },
+  {
+   "pair": 206,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 26,
+   "seed": 300206
+  },
+  {
+   "pair": 207,
+   "success": false,
+   "teleports": 2,
+   "trapped": true,
+   "exits": [
+    2,
+    0
+   ],
+   "decisions": 200,
+   "seed": 300207
+  },
+  {
+   "pair": 208,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300208
+  },
+  {
+   "pair": 209,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 52,
+   "seed": 300209
+  },
+  {
+   "pair": 210,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 31,
+   "seed": 300210
+  },
+  {
+   "pair": 211,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 22,
+   "seed": 300211
+  },
+  {
+   "pair": 212,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 21,
+   "seed": 300212
+  },
+  {
+   "pair": 213,
+   "success": true,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    1
+   ],
+   "decisions": 18,
+   "seed": 300213
+  },
+  {
+   "pair": 214,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 11,
+   "seed": 300214
+  },
+  {
+   "pair": 215,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300215
+  },
+  {
+   "pair": 216,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 6,
+   "seed": 300216
+  },
+  {
+   "pair": 217,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 28,
+   "seed": 300217
+  },
+  {
+   "pair": 218,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 24,
+   "seed": 300218
+  },
+  {
+   "pair": 219,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300219
+  },
+  {
+   "pair": 220,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300220
+  },
+  {
+   "pair": 221,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300221
+  },
+  {
+   "pair": 222,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 8,
+   "seed": 300222
+  },
+  {
+   "pair": 223,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 21,
+   "seed": 300223
+  },
+  {
+   "pair": 224,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 40,
+   "seed": 300224
+  },
+  {
+   "pair": 225,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300225
+  },
+  {
+   "pair": 226,
+   "success": true,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    1
+   ],
+   "decisions": 34,
+   "seed": 300226
+  },
+  {
+   "pair": 227,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300227
+  },
+  {
+   "pair": 228,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 27,
+   "seed": 300228
+  },
+  {
+   "pair": 229,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 16,
+   "seed": 300229
+  },
+  {
+   "pair": 230,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 16,
+   "seed": 300230
+  },
+  {
+   "pair": 231,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 6,
+   "seed": 300231
+  },
+  {
+   "pair": 232,
+   "success": false,
+   "teleports": 4,
+   "trapped": true,
+   "exits": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "decisions": 200,
+   "seed": 300232
+  },
+  {
+   "pair": 233,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 15,
+   "seed": 300233
+  },
+  {
+   "pair": 234,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 21,
+   "seed": 300234
+  },
+  {
+   "pair": 235,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 33,
+   "seed": 300235
+  },
+  {
+   "pair": 236,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 29,
+   "seed": 300236
+  },
+  {
+   "pair": 237,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 29,
+   "seed": 300237
+  },
+  {
+   "pair": 238,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 14,
+   "seed": 300238
+  },
+  {
+   "pair": 239,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300239
+  },
+  {
+   "pair": 240,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 33,
+   "seed": 300240
+  },
+  {
+   "pair": 241,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300241
+  },
+  {
+   "pair": 242,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 30,
+   "seed": 300242
+  },
+  {
+   "pair": 243,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 7,
+   "seed": 300243
+  },
+  {
+   "pair": 244,
+   "success": true,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    2
+   ],
+   "decisions": 16,
+   "seed": 300244
+  },
+  {
+   "pair": 245,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300245
+  },
+  {
+   "pair": 246,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 21,
+   "seed": 300246
+  },
+  {
+   "pair": 247,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300247
+  },
+  {
+   "pair": 248,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 4,
+   "seed": 300248
+  },
+  {
+   "pair": 249,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300249
+  },
+  {
+   "pair": 250,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300250
+  },
+  {
+   "pair": 251,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 21,
+   "seed": 300251
+  },
+  {
+   "pair": 252,
+   "success": false,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    1
+   ],
+   "decisions": 200,
+   "seed": 300252
+  },
+  {
+   "pair": 253,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300253
+  },
+  {
+   "pair": 254,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 51,
+   "seed": 300254
+  },
+  {
+   "pair": 255,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300255
+  },
+  {
+   "pair": 256,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 33,
+   "seed": 300256
+  },
+  {
+   "pair": 257,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 19,
+   "seed": 300257
+  },
+  {
+   "pair": 258,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 9,
+   "seed": 300258
+  },
+  {
+   "pair": 259,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 38,
+   "seed": 300259
+  },
+  {
+   "pair": 260,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300260
+  },
+  {
+   "pair": 261,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300261
+  },
+  {
+   "pair": 262,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 22,
+   "seed": 300262
+  },
+  {
+   "pair": 263,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300263
+  },
+  {
+   "pair": 264,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300264
+  },
+  {
+   "pair": 265,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 24,
+   "seed": 300265
+  },
+  {
+   "pair": 266,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 17,
+   "seed": 300266
+  },
+  {
+   "pair": 267,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 9,
+   "seed": 300267
+  },
+  {
+   "pair": 268,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 30,
+   "seed": 300268
+  },
+  {
+   "pair": 269,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300269
+  },
+  {
+   "pair": 270,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 31,
+   "seed": 300270
+  },
+  {
+   "pair": 271,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 9,
+   "seed": 300271
+  },
+  {
+   "pair": 272,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 6,
+   "seed": 300272
+  },
+  {
+   "pair": 273,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 23,
+   "seed": 300273
+  },
+  {
+   "pair": 274,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 21,
+   "seed": 300274
+  },
+  {
+   "pair": 275,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 10,
+   "seed": 300275
+  },
+  {
+   "pair": 276,
+   "success": true,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    1
+   ],
+   "decisions": 23,
+   "seed": 300276
+  },
+  {
+   "pair": 277,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300277
+  },
+  {
+   "pair": 278,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300278
+  },
+  {
+   "pair": 279,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 11,
+   "seed": 300279
+  },
+  {
+   "pair": 280,
+   "success": false,
+   "teleports": 3,
+   "trapped": true,
+   "exits": [
+    2,
+    2,
+    0
+   ],
+   "decisions": 200,
+   "seed": 300280
+  },
+  {
+   "pair": 281,
+   "success": true,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    2
+   ],
+   "decisions": 19,
+   "seed": 300281
+  },
+  {
+   "pair": 282,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300282
+  },
+  {
+   "pair": 283,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 54,
+   "seed": 300283
+  },
+  {
+   "pair": 284,
+   "success": true,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    1
+   ],
+   "decisions": 22,
+   "seed": 300284
+  },
+  {
+   "pair": 285,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300285
+  },
+  {
+   "pair": 286,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 7,
+   "seed": 300286
+  },
+  {
+   "pair": 287,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 42,
+   "seed": 300287
+  },
+  {
+   "pair": 288,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 28,
+   "seed": 300288
+  },
+  {
+   "pair": 289,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300289
+  },
+  {
+   "pair": 290,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 12,
+   "seed": 300290
+  },
+  {
+   "pair": 291,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300291
+  },
+  {
+   "pair": 292,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 19,
+   "seed": 300292
+  },
+  {
+   "pair": 293,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 16,
+   "seed": 300293
+  },
+  {
+   "pair": 294,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 17,
+   "seed": 300294
+  },
+  {
+   "pair": 295,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 42,
+   "seed": 300295
+  },
+  {
+   "pair": 296,
+   "success": true,
+   "teleports": 2,
+   "trapped": false,
+   "exits": [
+    2,
+    1
+   ],
+   "decisions": 68,
+   "seed": 300296
+  },
+  {
+   "pair": 297,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 12,
+   "seed": 300297
+  },
+  {
+   "pair": 298,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 7,
+   "seed": 300298
+  },
+  {
+   "pair": 299,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 30,
+   "seed": 300299
+  },
+  {
+   "pair": 300,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300300
+  },
+  {
+   "pair": 301,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 16,
+   "seed": 300301
+  },
+  {
+   "pair": 302,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 33,
+   "seed": 300302
+  },
+  {
+   "pair": 303,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 7,
+   "seed": 300303
+  },
+  {
+   "pair": 304,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 10,
+   "seed": 300304
+  },
+  {
+   "pair": 305,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 32,
+   "seed": 300305
+  },
+  {
+   "pair": 306,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300306
+  },
+  {
+   "pair": 307,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 16,
+   "seed": 300307
+  },
+  {
+   "pair": 308,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 39,
+   "seed": 300308
+  },
+  {
+   "pair": 309,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 26,
+   "seed": 300309
+  },
+  {
+   "pair": 310,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 17,
+   "seed": 300310
+  },
+  {
+   "pair": 311,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300311
+  },
+  {
+   "pair": 312,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 32,
+   "seed": 300312
+  },
+  {
+   "pair": 313,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 25,
+   "seed": 300313
+  },
+  {
+   "pair": 314,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 25,
+   "seed": 300314
+  },
+  {
+   "pair": 315,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 6,
+   "seed": 300315
+  },
+  {
+   "pair": 316,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 32,
+   "seed": 300316
+  },
+  {
+   "pair": 317,
+   "success": true,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    1
+   ],
+   "decisions": 13,
+   "seed": 300317
+  },
+  {
+   "pair": 318,
+   "success": true,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    1
+   ],
+   "decisions": 27,
+   "seed": 300318
+  },
+  {
+   "pair": 319,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 8,
+   "seed": 300319
+  },
+  {
+   "pair": 320,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300320
+  },
+  {
+   "pair": 321,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 19,
+   "seed": 300321
+  },
+  {
+   "pair": 322,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 31,
+   "seed": 300322
+  },
+  {
+   "pair": 323,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 11,
+   "seed": 300323
+  },
+  {
+   "pair": 324,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300324
+  },
+  {
+   "pair": 325,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300325
+  },
+  {
+   "pair": 326,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 27,
+   "seed": 300326
+  },
+  {
+   "pair": 327,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 14,
+   "seed": 300327
+  },
+  {
+   "pair": 328,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 29,
+   "seed": 300328
+  },
+  {
+   "pair": 329,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 16,
+   "seed": 300329
+  },
+  {
+   "pair": 330,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300330
+  },
+  {
+   "pair": 331,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 9,
+   "seed": 300331
+  },
+  {
+   "pair": 332,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 11,
+   "seed": 300332
+  },
+  {
+   "pair": 333,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 7,
+   "seed": 300333
+  },
+  {
+   "pair": 334,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 18,
+   "seed": 300334
+  },
+  {
+   "pair": 335,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300335
+  },
+  {
+   "pair": 336,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 3,
+   "seed": 300336
+  },
+  {
+   "pair": 337,
+   "success": true,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    2
+   ],
+   "decisions": 50,
+   "seed": 300337
+  },
+  {
+   "pair": 338,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 32,
+   "seed": 300338
+  },
+  {
+   "pair": 339,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 30,
+   "seed": 300339
+  },
+  {
+   "pair": 340,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300340
+  },
+  {
+   "pair": 341,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 39,
+   "seed": 300341
+  },
+  {
+   "pair": 342,
+   "success": false,
+   "teleports": 2,
+   "trapped": true,
+   "exits": [
+    1,
+    0
+   ],
+   "decisions": 200,
+   "seed": 300342
+  },
+  {
+   "pair": 343,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 32,
+   "seed": 300343
+  },
+  {
+   "pair": 344,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300344
+  },
+  {
+   "pair": 345,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300345
+  },
+  {
+   "pair": 346,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 13,
+   "seed": 300346
+  },
+  {
+   "pair": 347,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300347
+  },
+  {
+   "pair": 348,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 20,
+   "seed": 300348
+  },
+  {
+   "pair": 349,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 11,
+   "seed": 300349
+  },
+  {
+   "pair": 350,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300350
+  },
+  {
+   "pair": 351,
+   "success": true,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    2
+   ],
+   "decisions": 20,
+   "seed": 300351
+  },
+  {
+   "pair": 352,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 25,
+   "seed": 300352
+  },
+  {
+   "pair": 353,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 13,
+   "seed": 300353
+  },
+  {
+   "pair": 354,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 19,
+   "seed": 300354
+  },
+  {
+   "pair": 355,
+   "success": false,
+   "teleports": 3,
+   "trapped": true,
+   "exits": [
+    2,
+    2,
+    0
+   ],
+   "decisions": 200,
+   "seed": 300355
+  },
+  {
+   "pair": 356,
+   "success": false,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    1
+   ],
+   "decisions": 200,
+   "seed": 300356
+  },
+  {
+   "pair": 357,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 13,
+   "seed": 300357
+  },
+  {
+   "pair": 358,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 12,
+   "seed": 300358
+  },
+  {
+   "pair": 359,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 16,
+   "seed": 300359
+  },
+  {
+   "pair": 360,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300360
+  },
+  {
+   "pair": 361,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300361
+  },
+  {
+   "pair": 362,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 5,
+   "seed": 300362
+  },
+  {
+   "pair": 363,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300363
+  },
+  {
+   "pair": 364,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300364
+  },
+  {
+   "pair": 365,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 11,
+   "seed": 300365
+  },
+  {
+   "pair": 366,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300366
+  },
+  {
+   "pair": 367,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300367
+  },
+  {
+   "pair": 368,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300368
+  },
+  {
+   "pair": 369,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 18,
+   "seed": 300369
+  },
+  {
+   "pair": 370,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300370
+  },
+  {
+   "pair": 371,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 23,
+   "seed": 300371
+  },
+  {
+   "pair": 372,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 35,
+   "seed": 300372
+  },
+  {
+   "pair": 373,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 36,
+   "seed": 300373
+  },
+  {
+   "pair": 374,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300374
+  },
+  {
+   "pair": 375,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300375
+  },
+  {
+   "pair": 376,
+   "success": true,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    2
+   ],
+   "decisions": 26,
+   "seed": 300376
+  },
+  {
+   "pair": 377,
+   "success": false,
+   "teleports": 2,
+   "trapped": false,
+   "exits": [
+    2,
+    1
+   ],
+   "decisions": 200,
+   "seed": 300377
+  },
+  {
+   "pair": 378,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 8,
+   "seed": 300378
+  },
+  {
+   "pair": 379,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 23,
+   "seed": 300379
+  },
+  {
+   "pair": 380,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300380
+  },
+  {
+   "pair": 381,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300381
+  },
+  {
+   "pair": 382,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 7,
+   "seed": 300382
+  },
+  {
+   "pair": 383,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300383
+  },
+  {
+   "pair": 384,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 15,
+   "seed": 300384
+  },
+  {
+   "pair": 385,
+   "success": false,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    2
+   ],
+   "decisions": 200,
+   "seed": 300385
+  },
+  {
+   "pair": 386,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300386
+  },
+  {
+   "pair": 387,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 13,
+   "seed": 300387
+  },
+  {
+   "pair": 388,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300388
+  },
+  {
+   "pair": 389,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 33,
+   "seed": 300389
+  },
+  {
+   "pair": 390,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 17,
+   "seed": 300390
+  },
+  {
+   "pair": 391,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 22,
+   "seed": 300391
+  },
+  {
+   "pair": 392,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 36,
+   "seed": 300392
+  },
+  {
+   "pair": 393,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300393
+  },
+  {
+   "pair": 394,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 43,
+   "seed": 300394
+  },
+  {
+   "pair": 395,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300395
+  },
+  {
+   "pair": 396,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 28,
+   "seed": 300396
+  },
+  {
+   "pair": 397,
+   "success": true,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    1
+   ],
+   "decisions": 20,
+   "seed": 300397
+  },
+  {
+   "pair": 398,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300398
+  },
+  {
+   "pair": 399,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 38,
+   "seed": 300399
+  },
+  {
+   "pair": 400,
+   "success": true,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    1
+   ],
+   "decisions": 40,
+   "seed": 300400
+  },
+  {
+   "pair": 401,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 50,
+   "seed": 300401
+  },
+  {
+   "pair": 402,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 41,
+   "seed": 300402
+  },
+  {
+   "pair": 403,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300403
+  },
+  {
+   "pair": 404,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 21,
+   "seed": 300404
+  },
+  {
+   "pair": 405,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300405
+  },
+  {
+   "pair": 406,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300406
+  },
+  {
+   "pair": 407,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 9,
+   "seed": 300407
+  },
+  {
+   "pair": 408,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 16,
+   "seed": 300408
+  },
+  {
+   "pair": 409,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 36,
+   "seed": 300409
+  },
+  {
+   "pair": 410,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300410
+  },
+  {
+   "pair": 411,
+   "success": true,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    1
+   ],
+   "decisions": 21,
+   "seed": 300411
+  },
+  {
+   "pair": 412,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 18,
+   "seed": 300412
+  },
+  {
+   "pair": 413,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300413
+  },
+  {
+   "pair": 414,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300414
+  },
+  {
+   "pair": 415,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 37,
+   "seed": 300415
+  },
+  {
+   "pair": 416,
+   "success": false,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    1
+   ],
+   "decisions": 200,
+   "seed": 300416
+  },
+  {
+   "pair": 417,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300417
+  },
+  {
+   "pair": 418,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 28,
+   "seed": 300418
+  },
+  {
+   "pair": 419,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 5,
+   "seed": 300419
+  },
+  {
+   "pair": 420,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 12,
+   "seed": 300420
+  },
+  {
+   "pair": 421,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 10,
+   "seed": 300421
+  },
+  {
+   "pair": 422,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 33,
+   "seed": 300422
+  },
+  {
+   "pair": 423,
+   "success": true,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    2
+   ],
+   "decisions": 23,
+   "seed": 300423
+  },
+  {
+   "pair": 424,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 15,
+   "seed": 300424
+  },
+  {
+   "pair": 425,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300425
+  },
+  {
+   "pair": 426,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300426
+  },
+  {
+   "pair": 427,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 27,
+   "seed": 300427
+  },
+  {
+   "pair": 428,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300428
+  },
+  {
+   "pair": 429,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300429
+  },
+  {
+   "pair": 430,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 15,
+   "seed": 300430
+  },
+  {
+   "pair": 431,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300431
+  },
+  {
+   "pair": 432,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 13,
+   "seed": 300432
+  },
+  {
+   "pair": 433,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 54,
+   "seed": 300433
+  },
+  {
+   "pair": 434,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300434
+  },
+  {
+   "pair": 435,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300435
+  },
+  {
+   "pair": 436,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 8,
+   "seed": 300436
+  },
+  {
+   "pair": 437,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 5,
+   "seed": 300437
+  },
+  {
+   "pair": 438,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 14,
+   "seed": 300438
+  },
+  {
+   "pair": 439,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300439
+  },
+  {
+   "pair": 440,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 17,
+   "seed": 300440
+  },
+  {
+   "pair": 441,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 5,
+   "seed": 300441
+  },
+  {
+   "pair": 442,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 26,
+   "seed": 300442
+  },
+  {
+   "pair": 443,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300443
+  },
+  {
+   "pair": 444,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 11,
+   "seed": 300444
+  },
+  {
+   "pair": 445,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300445
+  },
+  {
+   "pair": 446,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 25,
+   "seed": 300446
+  },
+  {
+   "pair": 447,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300447
+  },
+  {
+   "pair": 448,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300448
+  },
+  {
+   "pair": 449,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300449
+  },
+  {
+   "pair": 450,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 18,
+   "seed": 300450
+  },
+  {
+   "pair": 451,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300451
+  },
+  {
+   "pair": 452,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 36,
+   "seed": 300452
+  },
+  {
+   "pair": 453,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 28,
+   "seed": 300453
+  },
+  {
+   "pair": 454,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 38,
+   "seed": 300454
+  },
+  {
+   "pair": 455,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300455
+  },
+  {
+   "pair": 456,
+   "success": false,
+   "teleports": 1,
+   "trapped": true,
+   "exits": [
+    0
+   ],
+   "decisions": 200,
+   "seed": 300456
+  },
+  {
+   "pair": 457,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300457
+  },
+  {
+   "pair": 458,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 5,
+   "seed": 300458
+  },
+  {
+   "pair": 459,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300459
+  },
+  {
+   "pair": 460,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 27,
+   "seed": 300460
+  },
+  {
+   "pair": 461,
+   "success": true,
+   "teleports": 1,
+   "trapped": false,
+   "exits": [
+    1
+   ],
+   "decisions": 18,
+   "seed": 300461
+  },
+  {
+   "pair": 462,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 17,
+   "seed": 300462
+  },
+  {
+   "pair": 463,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 23,
+   "seed": 300463
+  },
+  {
+   "pair": 464,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 21,
+   "seed": 300464
+  },
+  {
+   "pair": 465,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 7,
+   "seed": 300465
+  },
+  {
+   "pair": 466,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 16,
+   "seed": 300466
+  },
+  {
+   "pair": 467,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 32,
+   "seed": 300467
+  },
+  {
+   "pair": 468,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 11,
+   "seed": 300468
+  },
+  {
+   "pair": 469,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 8,
+   "seed": 300469
+  },
+  {
+   "pair": 470,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 12,
+   "seed": 300470
+  },
+  {
+   "pair": 471,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300471
+  },
+  {
+   "pair": 472,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 18,
+   "seed": 300472
+  },
+  {
+   "pair": 473,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 11,
+   "seed": 300473
+  },
+  {
+   "pair": 474,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300474
+  },
+  {
+   "pair": 475,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 24,
+   "seed": 300475
+  },
+  {
+   "pair": 476,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 16,
+   "seed": 300476
+  },
+  {
+   "pair": 477,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 19,
+   "seed": 300477
+  },
+  {
+   "pair": 478,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 6,
+   "seed": 300478
+  },
+  {
+   "pair": 479,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 24,
+   "seed": 300479
+  },
+  {
+   "pair": 480,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 43,
+   "seed": 300480
+  },
+  {
+   "pair": 481,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 29,
+   "seed": 300481
+  },
+  {
+   "pair": 482,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 24,
+   "seed": 300482
+  },
+  {
+   "pair": 483,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 42,
+   "seed": 300483
+  },
+  {
+   "pair": 484,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 34,
+   "seed": 300484
+  },
+  {
+   "pair": 485,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300485
+  },
+  {
+   "pair": 486,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300486
+  },
+  {
+   "pair": 487,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 18,
+   "seed": 300487
+  },
+  {
+   "pair": 488,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 9,
+   "seed": 300488
+  },
+  {
+   "pair": 489,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 15,
+   "seed": 300489
+  },
+  {
+   "pair": 490,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300490
+  },
+  {
+   "pair": 491,
+   "success": false,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 200,
+   "seed": 300491
+  },
+  {
+   "pair": 492,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 36,
+   "seed": 300492
+  },
+  {
+   "pair": 493,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 9,
+   "seed": 300493
+  },
+  {
+   "pair": 494,
+   "success": false,
+   "teleports": 3,
+   "trapped": true,
+   "exits": [
+    2,
+    2,
+    0
+   ],
+   "decisions": 200,
+   "seed": 300494
+  },
+  {
+   "pair": 495,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 17,
+   "seed": 300495
+  },
+  {
+   "pair": 496,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 20,
+   "seed": 300496
+  },
+  {
+   "pair": 497,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 29,
+   "seed": 300497
+  },
+  {
+   "pair": 498,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 22,
+   "seed": 300498
+  },
+  {
+   "pair": 499,
+   "success": true,
+   "teleports": 0,
+   "trapped": false,
+   "exits": [],
+   "decisions": 42,
+   "seed": 300499
+  }
+ ]
+}

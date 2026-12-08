@@ -57,6 +57,7 @@ GOAL_COL = "#F2B705"
 
 
 N_CLIPS = 3
+PAPER_TASKS = (1, 3)  # the paper's compact still (imagination_goal_paper)
 
 
 def find_clips():
@@ -178,14 +179,20 @@ def panel(a, maze, title, col, Pg, tr, goal, INK, plt):
     return update
 
 
-def legend(fig, INK, ncol, fs=6.5):
+def legend(fig, INK, ncol, fs=6.5, open_exit=False):
+    """open_exit: also label the two open exits (the paper still; the GIFs keep their six entries)"""
     from matplotlib.lines import Line2D
-    fig.legend([Line2D([], [], color=INK, marker="o", ms=3), Line2D([], [], color="#888", marker="o", ls="", ms=3),
-                Line2D([], [], color="#888", ls=(0, (1, 1.6)), marker="o", ms=4, mfc="none", markevery=[-1]),
-                Line2D([], [], color=GOAL_COL, marker="*", ls="", ms=7, mec=INK, mew=0.5),
-                Line2D([], [], color="#8A5CC7", ls="--"), Line2D([], [], color="#C0392B", marker="o", ls="", alpha=0.4)],
-               ["true path", "imagined (probe-decoded)", "jump, lands at the ring", "goal", "teleporter",
-                "sealed trap exit"], loc="lower center", ncol=ncol, fontsize=fs, bbox_to_anchor=(0.5, 0.005),
+    hs = [Line2D([], [], color=INK, marker="o", ms=3), Line2D([], [], color="#888", marker="o", ls="", ms=3),
+          Line2D([], [], color="#888", ls=(0, (1, 1.6)), marker="o", ms=4, mfc="none", markevery=[-1]),
+          Line2D([], [], color=GOAL_COL, marker="*", ls="", ms=7, mec=INK, mew=0.5),
+          Line2D([], [], color="#8A5CC7", ls="--")]
+    labs = ["true path", "imagined (probe-decoded)", "jump, lands at the ring", "goal", "teleporter"]
+    if open_exit:
+        hs.append(Line2D([], [], color="#8A5CC7", marker="o", ls="", alpha=0.4))
+        labs.append("open exit")
+    hs.append(Line2D([], [], color="#C0392B", marker="o", ls="", alpha=0.4))
+    labs.append("sealed trap exit")
+    fig.legend(hs, labs, loc="lower center", ncol=ncol, fontsize=fs, bbox_to_anchor=(0.5, 0.005),
                handlelength=1.5, columnspacing=1.0, handletextpad=0.5)
 
 
@@ -253,12 +260,24 @@ def figures(clips, fig_dir):
                 panel(ax[r, k], c["maze"], f"task {c['task']}: {td.TITLE[lab]}", col_of(lab), Pg, trpath(c), c["goal"],
                       INK, plt)(len(c["truth"]))
         legend(fig, INK, 6)
-        fig.suptitle(f"OGBench oracle's actions, open loop, the same start frame for every model ({SET_NAME[suf]}); "
-                     f"LeWM deterministic, flows {M} imagined samples", fontsize=9)
-        fig.tight_layout(rect=(0, 0.03, 1, 0.97))
+        fig.tight_layout(rect=(0, 0.03, 1, 1))
         for ext in ("pdf", "png"):
             fig.savefig(fig_dir / f"imagination_goal{suf}.{ext}")
         plt.close(fig)
+    # compact still for the paper: two tasks (rows) x the offline models, one legend
+    pc = [c for c in clips if c["task"] in PAPER_TASKS]
+    models = SETS[""]
+    fig, ax = plt.subplots(len(pc), len(models), figsize=(3.3 * len(models), 2.75 * len(pc)), squeeze=False)
+    for r, c in enumerate(pc):
+        for k, (lab, _) in enumerate(models):
+            Pg = c["samples"][""][lab]
+            panel(ax[r, k], c["maze"], f"task {c['task']}: {td.TITLE[lab]}", col_of(lab), Pg, trpath(c), c["goal"], INK,
+                  plt)(len(c["truth"]))
+    legend(fig, INK, 7, open_exit=True)
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    for ext in ("pdf", "png"):
+        fig.savefig(fig_dir / f"imagination_goal_paper.{ext}")
+    plt.close(fig)
     # offline above, corrected below, one figure per task (the first also as imagination_goal_compare)
     for i, c in enumerate(clips):
         fig, ax = plt.subplots(2, 3, figsize=(10.2, 6.8))
@@ -268,9 +287,7 @@ def figures(clips, fig_dir):
                 panel(ax[r, k], c["maze"], title(lab, suf, len(Pg)), col_of(lab), Pg, trpath(c), c["goal"], INK,
                       plt)(len(c["truth"]))
         legend(fig, INK, 6)
-        fig.suptitle(f"task {c['task']}: OGBench oracle's actions, open loop: offline models (top) and after one round of "
-                     "real-data correction (bottom)", fontsize=9)
-        fig.tight_layout(rect=(0, 0.04, 1, 0.96))
+        fig.tight_layout(rect=(0, 0.04, 1, 1))
         for ext in ("pdf", "png"):
             fig.savefig(fig_dir / f"imagination_goal_compare_task{c['task']}.{ext}")
             if i == 0:

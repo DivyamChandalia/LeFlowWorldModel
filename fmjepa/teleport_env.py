@@ -115,7 +115,11 @@ def _worker(conn):
                     m[ij] = 1
                 maps["expert_avoid"] = m
             np.random.seed(seed)  # OGBench draws the start noise and the teleport exit from the global RNG
-            env.reset(seed=seed, options=dict(task_id=task))
+            # task: OGBench's task id, or a ((start_i, start_j), (goal_i, goal_j)) cell pair (fmjepa/teleport_ac_wide.py),
+            # reset by OGBench in the same way (start noise added to the start cell's centre)
+            opts = (dict(task_info=dict(init_ij=tuple(task[0]), goal_ij=tuple(task[1])))
+                    if isinstance(task, (tuple, list)) else dict(task_id=task))
+            env.reset(seed=seed, options=opts)
             eps[slot] = {"task": task, "seed": seed, "kind": kind, "steps": 0, "dec": 0, "success": False,
                          "success_step": None, "tele": 0, "exits": [], "first_tele": None,
                          "start_xy": u.get_xy().tolist()}
