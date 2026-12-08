@@ -1,0 +1,17 @@
+# Decision-rate OGBench pointmaze-teleport (fmjepa/gen_teleport_ar5.py + render_teleport_ar5_h5.py, 2026-12-07): each
+# action held 5 env steps and one row stored per decision, so frameskip is done in the data -> frameskip 1 here; the
+# action column is (N, 10) = the held 2-d action for each of the 5 steps, so the action encoder input stays 10
+# (frameskip x action dim), as in data/teleport.yaml. Run with img_size=112 (64 px frames resized to 112).
+dataset:
+  num_steps: ${eval:'${num_preds} + ${history_size}'}
+  frameskip: 1
+  name: pointmaze_teleport_ar5_train.h5
+  keys_to_load:
+    - pixels
+    - action
+    - proprio
+    - state
+  keys_to_cache:
+    - action
+    - proprio
+    - state
