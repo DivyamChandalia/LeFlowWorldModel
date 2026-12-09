@@ -1,6 +1,6 @@
 # LeFlowWorldModel: flow-matching JEPA world models trained with SIGReg
 
-Code and result data for the draft **"Training Self-Supervised Flow-Matching World Models with SIGReg: Collapse Modes, a Recipe, Branching, and Endpoint Optimism in Planning"** (draft PDF: [`paper/main.pdf`](paper/main.pdf), LaTeX sources in [`paper/`](paper/)).
+Code and result data for the draft **"Training Self-Supervised Flow-Matching World Models with SIGReg: Collapse Modes, a Recipe, Branching, and Endpoint Optimism in Planning"** (PDF of this draft, Revision 1: [`revision 1`](https://github.com/DivyamChandalia/LeFlowWorldModel/blob/8a418ef3416762de4951982067dd34b96440bf98/paper/main.pdf); [`paper/main.pdf`](paper/main.pdf) is now a page that links every revision; LaTeX sources in [`paper/`](paper/)).
 
 The paper replaces the deterministic predictor of [LeWorldModel](https://github.com/lucas-maes/le-wm) (LeWM) with a
 conditional flow-matching predictor, trained jointly with the encoder under the SIGReg regulariser, and compares it with
