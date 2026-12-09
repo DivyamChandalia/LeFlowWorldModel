@@ -15,7 +15,7 @@ views    the clips, actions and rollouts of fmjepa/teleport_gif.py (same rule an
          its one future. Flow models: three samples, one per teleporter exit (a sample's exit: the exit it is at within
          WIN decisions after the true teleport), the true exit on top (its sample closest to the true path),
          numbered as in the maze (pick_views).
-outputs  paper/figs/v2/teleport/imagination_view{,_ft}.gif (offline / fine-tuned, the README's is _ft),
+outputs  paper/figs/v2/teleport/imagination_views{,_ft}.gif (offline / fine-tuned, the README's is _ft),
          decoder_check.png (held-out frames and their reconstructions), OUT/view.json (decoder metrics, chosen samples),
          decoders in $FMJEPA_CKPT/decoder_<spec>.pt.
 SMOKE=1: tiny sizes, outputs under OUT.
@@ -303,7 +303,7 @@ def check_figure(rows, path, plt):
 def gifs(clips, fig_dir):
     plt, INK, _ = td.style()
     for suf, models in tg.SETS.items():
-        p = fig_dir / f"imagination_view{suf}.gif"
+        p = fig_dir / f"imagination_views{suf}.gif"
         make_gif(clips, suf, models, p, INK, plt)
         print(f"wrote {p} ({p.stat().st_size / 1e6:.1f} MB)", flush=True)
 
