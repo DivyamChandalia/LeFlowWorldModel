@@ -1,6 +1,7 @@
 {
  "decoders": {
   "lewm:TA5_lewm_lam0.13": {
+   "loaded": "/media/beegfs-new/users/divyam.c/personal/LeFlowWorldModel/home/.stable_worldmodel/fmjepa_ckpt/decoder_lewm_TA5_lewm_lam0.13.pt",
    "train_frames": 258086,
    "steps": 25000,
    "val_frames": 2000,
@@ -10,6 +11,7 @@
    "sec": 2252.958767414093
   },
   "TA5_seqflow_lam0.16": {
+   "loaded": "/media/beegfs-new/users/divyam.c/personal/LeFlowWorldModel/home/.stable_worldmodel/fmjepa_ckpt/decoder_TA5_seqflow_lam0.16.pt",
    "train_frames": 258086,
    "steps": 25000,
    "val_frames": 2000,
@@ -19,6 +21,7 @@
    "sec": 2239.3820962905884
   },
   "TA5_dfseqflow_lam0.16": {
+   "loaded": "/media/beegfs-new/users/divyam.c/personal/LeFlowWorldModel/home/.stable_worldmodel/fmjepa_ckpt/decoder_TA5_dfseqflow_lam0.16.pt",
    "train_frames": 258086,
    "steps": 25000,
    "val_frames": 2000,
@@ -44,48 +47,237 @@
   {
    "task": 1,
    "seed": 101000,
-   "shown_sample": {
+   "true_exit": 1,
+   "shown": {
     "": {
-     "LeWM": 0,
-     "seq-flow K=4": 6,
-     "DF seq-flow K=4": 0
+     "LeWM": [
+      [
+       0,
+       null
+      ]
+     ],
+     "seq-flow K=4": [
+      [
+       6,
+       1
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       7,
+       2
+      ]
+     ],
+     "DF seq-flow K=4": [
+      [
+       9,
+       1
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       4,
+       2
+      ]
+     ]
     },
     "_ft": {
-     "LeWM": 0,
-     "seq-flow K=4": 0,
-     "DF seq-flow K=4": 0
+     "LeWM": [
+      [
+       0,
+       null
+      ]
+     ],
+     "seq-flow K=4": [
+      [
+       0,
+       1
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       7,
+       2
+      ]
+     ],
+     "DF seq-flow K=4": [
+      [
+       12,
+       1
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       9,
+       2
+      ]
+     ]
     }
    }
   },
   {
    "task": 3,
    "seed": 103000,
-   "shown_sample": {
+   "true_exit": 2,
+   "shown": {
     "": {
-     "LeWM": 0,
-     "seq-flow K=4": 7,
-     "DF seq-flow K=4": 0
+     "LeWM": [
+      [
+       0,
+       null
+      ]
+     ],
+     "seq-flow K=4": [
+      [
+       12,
+       2
+      ],
+      [
+       13,
+       0
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "DF seq-flow K=4": [
+      [
+       0,
+       2
+      ],
+      [
+       12,
+       0
+      ],
+      [
+       4,
+       1
+      ]
+     ]
     },
     "_ft": {
-     "LeWM": 0,
-     "seq-flow K=4": 4,
-     "DF seq-flow K=4": 6
+     "LeWM": [
+      [
+       0,
+       null
+      ]
+     ],
+     "seq-flow K=4": [
+      [
+       4,
+       2
+      ],
+      [
+       13,
+       0
+      ],
+      [
+       8,
+       1
+      ]
+     ],
+     "DF seq-flow K=4": [
+      [
+       15,
+       2
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       4,
+       1
+      ]
+     ]
     }
    }
   },
   {
    "task": 4,
    "seed": 104001,
-   "shown_sample": {
+   "true_exit": 2,
+   "shown": {
     "": {
-     "LeWM": 0,
-     "seq-flow K=4": 6,
-     "DF seq-flow K=4": 6
+     "LeWM": [
+      [
+       0,
+       null
+      ]
+     ],
+     "seq-flow K=4": [
+      [
+       9,
+       2
+      ],
+      [
+       14,
+       0
+      ],
+      [
+       6,
+       2
+      ]
+     ],
+     "DF seq-flow K=4": [
+      [
+       15,
+       2
+      ],
+      [
+       11,
+       0
+      ],
+      [
+       10,
+       2
+      ]
+     ]
     },
     "_ft": {
-     "LeWM": 0,
-     "seq-flow K=4": 6,
-     "DF seq-flow K=4": 6
+     "LeWM": [
+      [
+       0,
+       null
+      ]
+     ],
+     "seq-flow K=4": [
+      [
+       6,
+       2
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       9,
+       2
+      ]
+     ],
+     "DF seq-flow K=4": [
+      [
+       6,
+       2
+      ],
+      [
+       11,
+       0
+      ],
+      [
+       10,
+       2
+      ]
+     ]
     }
    }
   }

@@ -232,10 +232,11 @@ Training on \cref{eq:ours} can reach a low prediction loss with a useless or deg
 (\cref{tab:failure}). Only R1 shows in the logged loss, as a saturated \SIGReg{} statistic; R2 and R3 show only in
 simple measurements on held-out frames, and R3 even lowers the prediction loss.
 
-\paragraph{Evidence} R1 and R2 appear in a small-scale study (112\,px, one run each), R3 at LeWM's scale. R1: with our
-loss and a very small \SIGReg{} weight ($\lambda=0.0045$), the latents collapse within 2k steps (latent standard deviation
-0.08, \SIGReg{} statistic 50, state probes near zero), while at $\lambda=0.025$ they spread out (latent standard deviation
-0.92, \SIGReg{} statistic 4.5). R2: at large \SIGReg{} weights ($\lambda=0.5$ and 2; 2k steps, against 4k for the
+\paragraph{Evidence} R1 and R3 appear at LeWM's scale, R2 in a small-scale study (112\,px, one run each). R1:
+seq-flow on Push-T with the \SIGReg{} weight lowered to $\lambda=0.001$ or 0.0001 (3,000 steps, one run each) collapses
+within a few hundred steps (\cref{fig:r1}): the latents' standard deviation falls to 0.003, the \SIGReg{} statistic
+saturates at 51.5, the prediction loss falls to $10^{-5}$ and linear state probes to $R^2\approx0.2$, while at
+$\lambda=0.01$ and 0.11 the latents spread out (standard deviation about 1). R2: at large \SIGReg{} weights ($\lambda=0.5$ and 2; 2k steps, against 4k for the
 reference) the latents stay spread out (effective rank 83--89, against 23), but state probes reach $R^2\le0.21$, the
 one-step prediction error is 1.22--1.28 times that of copying the last latent, and shuffling the actions changes it by a
 factor of only 1.01 (\cref{fig:collapse}).
@@ -257,6 +258,13 @@ state probe per factor & \SIGReg{} weight not too small \\
 \bottomrule
 \end{tabular}
 \end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/v2/r1_collapse.pdf}
+\caption{Global collapse (R1) on Push-T at LeWM's scale.}
+\label{fig:r1}
+\end{figure}
 
 \begin{figure}[t]
 \centering
@@ -293,8 +301,7 @@ and its error after 5 predicted steps doubles (21$^\circ$ to 43$^\circ$). The pr
 0.006 at $\lambda=0.01$ against 0.027 at 0.13, while the \SIGReg{} statistic rises only from 1.2 to 5.1. It persists
 through full training and appears with DF too (\cref{fig:lambda}): at $\lambda=0.04$ both models end 10 epochs with an
 effective rank of 66--67 against 97--98 at $\lambda=0.11$, the block angle is less linearly decodable ($R^2$ 0.67--0.69 against 0.85--0.89; 0.97 against 0.99 with the kernel
-probe), and its error after 5 predicted steps is about twice as large (9$^\circ$ against 4--5$^\circ$). R1 is the limit: in the small-scale study the effective rank falls to 5.6 at $\lambda=0.0075$, before the
-global collapse at 0.0045. At the other end the agent position is encoded less well as $\lambda$ grows (towards R2).
+probe), and its error after 5 predicted steps is about twice as large (9$^\circ$ against 4--5$^\circ$). R1 is the limit: at $\lambda=0.001$ the latents collapse globally (\cref{fig:r1}). At the other end the agent position is encoded less well as $\lambda$ grows (towards R2).
 We use $\lambda=0.11$
 on Push-T, near where the screen's agent-position and block-angle probes cross; 0.16 on the teleport maze for the flow
 models, our small-scale teleport weight (0.037) scaled by the same factor as Push-T's (0.025 to 0.11); and 0.13 for the

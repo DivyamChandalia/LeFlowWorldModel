@@ -197,7 +197,7 @@ def legend(fig, INK, ncol, fs=6.5, open_exit=False):
 
 
 def title(lab, suf, S):
-    return f"{td.TITLE[lab]}{', corrected' if suf else ''}: {'deterministic' if S == 1 else f'{S} imagined samples'}"
+    return f"{td.TITLE[lab]}{', fine-tuned' if suf else ''}: {'deterministic' if S == 1 else f'{S} imagined samples'}"
 
 
 def col_of(lab):

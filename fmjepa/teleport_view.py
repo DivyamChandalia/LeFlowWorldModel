@@ -9,18 +9,20 @@ decoder  one per encoder of fmjepa/teleport_gif.py's models (LeWM TA5_lewm_lam0.
          read in 8 evenly spaced contiguous blocks of the training file, training windows only); held-out error on
          N_VAL validation frames, against predicting the mean frame. The corrected models (_ftdA) keep their encoder
          frozen; the job checks that their latents match the offline encoder's (else trains their own decoder).
-views    the clips, actions and rollouts of fmjepa/teleport_gif.py (same rule, seeds, M = 8 samples at K = 4, LeWM's
+views    the clips, actions and rollouts of fmjepa/teleport_gif.py (same rule and seeds, K = 4; M_VIEW = 16 samples, LeWM's
          single prediction), now keeping the imagined latents. The real view is the episode replayed in the simulator and
-         rendered as the training frames; the imagined view decodes the model's latent at each decision. For a flow
-         model the shown sample is the one whose probe-decoded path is closest to the true path (mean distance over the
-         clip); it is ringed in the maze.
-outputs  paper/figs/v2/teleport/imagination_view{,_ft}.gif (offline / corrected, the README's is _ft),
+         rendered as the training frames (shown once); the imagined view decodes the model's latent at each decision. LeWM:
+         its one future. Flow models: three samples, one per teleporter exit (a sample's exit: the exit it is at within
+         WIN decisions after the true teleport), the true exit on top (its sample closest to the true path),
+         numbered as in the maze (pick_views).
+outputs  paper/figs/v2/teleport/imagination_view{,_ft}.gif (offline / fine-tuned, the README's is _ft),
          decoder_check.png (held-out frames and their reconstructions), OUT/view.json (decoder metrics, chosen samples),
          decoders in $FMJEPA_CKPT/decoder_<spec>.pt.
 SMOKE=1: tiny sizes, outputs under OUT.
 usage: teleport_view.py OUT"""
 import json
 import os
+import pickle
 import sys
 import time
 from pathlib import Path
@@ -146,55 +148,121 @@ def decode(dec, z):
     return (dec(z).permute(0, 2, 3, 1).cpu().numpy() * 255).round().astype(np.uint8)
 
 
+EXIT_NAME = ("sealed trap", "exit (6,1)", "exit (6,10)")
+WIN = 3  # decisions after the true teleport in which a sample's position decides its exit
+M_VIEW = int(os.environ.get("VIEW_M", 2 if SMOKE else 16))  # flow samples per clip: enough to land on every exit
+
+
+def landing(P, start, truth):
+    """each sample's exit at the true teleport: the first of the WIN decisions after the true jump at which the sample
+    is within 2.5 units of an exit centre (by position, not step length: an exit next to the teleporter is a short
+    step away), else None"""
+    tr = np.concatenate([start[None], truth], 0)
+    kt = int(np.flatnonzero(np.linalg.norm(np.diff(tr, axis=0), axis=1) > tg.JUMP)[0])
+    Pf = np.concatenate([np.repeat(start[None, None], len(P), 0), P], 1)
+    out = []
+    for s in range(len(P)):
+        lab = None
+        for k in range(kt + 1, min(kt + 1 + WIN, Pf.shape[1])):
+            dist = np.linalg.norm(te.EXIT_XY - Pf[s, k][None], axis=1)
+            if dist.min() <= 2.5:
+                lab = int(dist.argmin())
+                break
+        out.append(lab)
+    return out
+
+
+def pick_views(P, start, true_exit, truth):
+    """samples to show: [(sample, exit)]. LeWM (one sample): itself. Flow models: three, one per teleporter exit where a
+    sample lands there: on top the sample closest to the true path among those landing on the true exit (if none does,
+    the closest sample overall), then the closest sample on each other exit; filled up to three with the next closest
+    samples"""
+    land = landing(P, start, truth)
+    if len(P) == 1:
+        return [(0, land[0])]
+    md = np.linalg.norm(P - truth[None], axis=-1).mean(1)
+    order = list(np.argsort(md))
+    on_true = [s for s in order if land[s] == true_exit]
+    top = on_true[0] if on_true else order[0]
+    out, used = [(int(top), land[top])], {land[top]}
+    for e in [true_exit] + [x for x in range(3) if x != true_exit]:
+        if e in used:
+            continue
+        cand = [s for s in order if land[s] == e]
+        if cand:
+            out.append((int(cand[0]), e))
+            used.add(e)
+    for s in order:
+        if len(out) >= 3:
+            break
+        if int(s) not in [x for x, _ in out]:
+            out.append((int(s), land[s]))
+    return out[:3]
+
+
 def make_gif(clips, suf, models, path, INK, plt):
-    """the three models side by side, each maze above its real and imagined camera view, one legend; the clips one
-    after another, then the GIF loops (as teleport_gif.make_gif)"""
+    """one real view, then each model's maze with its imagined views beside it (LeWM: its one future; flow models: one
+    sample per teleporter exit, the true exit on top, numbered as in the maze); one legend; the clips one after another,
+    then the GIF loops (as teleport_gif.make_gif)"""
     from matplotlib.animation import FuncAnimation, PillowWriter
-    from matplotlib.lines import Line2D
     hold, n = 15, len(clips)
-    fig = plt.figure(figsize=(3.4 * len(models), 5.25))
-    gs = fig.add_gridspec(2, len(models), height_ratios=[3.25, 1.45], left=0.01, right=0.99, top=0.95, bottom=0.12,
-                          hspace=0.14, wspace=0.06)
-    axm, axr, axi = [], [], []
+    fig = plt.figure(figsize=(13.6, 4.15))
+    ratios = [1.0] + [3.0, 1.0] * len(models)
+    gs = fig.add_gridspec(1, len(ratios), width_ratios=ratios, left=0.008, right=0.995, top=0.88, bottom=0.17,
+                          wspace=0.06)
+    ax_real = fig.add_subplot(gs[0].subgridspec(3, 1, hspace=0.32)[0])
+    axm, axv = [], []
     for k in range(len(models)):
-        axm.append(fig.add_subplot(gs[0, k]))
-        sub = gs[1, k].subgridspec(1, 2, wspace=0.05)
-        axr.append(fig.add_subplot(sub[0]))
-        axi.append(fig.add_subplot(sub[1]))
+        axm.append(fig.add_subplot(gs[1 + 2 * k]))
+        sub = gs[2 + 2 * k].subgridspec(3, 1, hspace=0.32)
+        axv.append([fig.add_subplot(sub[r]) for r in range(3)])
     st = {"ci": None, "ups": None}
+
+    def thumb(ax_, im, ttl, col, lw):
+        ax_.cla()
+        ax_.set_visible(True)
+        h_ = ax_.imshow(im[0], interpolation="bilinear")
+        ax_.set_xticks([])
+        ax_.set_yticks([])
+        ax_.grid(False)
+        for sp in ax_.spines.values():
+            sp.set_visible(True)
+            sp.set_edgecolor(col)
+            sp.set_linewidth(lw)
+        ax_.set_title(ttl, fontsize=7, color=col, pad=2)
+        return h_
 
     def show(ci):
         c = clips[ci]
-        st["ups"] = []
+        st["ups"] = [(None, [], [(thumb(ax_real, c["real"], "real view", INK, 0.8), c["real"])])]
         for k, (lab, _) in enumerate(models):
+            col = tg.col_of(lab)
             a = axm[k]
             a.cla()
             Pg = c["samples"][suf][lab]
-            up = tg.panel(a, c["maze"], tg.title(lab, suf, len(Pg)), tg.col_of(lab), Pg, tg.trpath(c), c["goal"], INK, plt)
-            best = c["best"][suf][lab]
-            Pb = np.concatenate([c["start"][None], Pg[best]], 0)
-            ring, = a.plot([], [], "o", ms=11, mfc="none", mec=tg.col_of(lab), mew=1.8, zorder=8)
-            views = []
-            for ax_, im, ttl, col in ((axr[k], c["real"], "real view", INK),
-                                      (axi[k], c["views"][suf][lab], "imagined view", tg.col_of(lab))):
-                ax_.cla()
-                h_ = ax_.imshow(im[0], interpolation="bilinear")
-                ax_.set_xticks([])
-                ax_.set_yticks([])
-                ax_.grid(False)
-                for sp in ax_.spines.values():
-                    sp.set_visible(True)
-                    sp.set_edgecolor(col)
-                    sp.set_linewidth(1.5 if col != INK else 0.8)
-                ax_.set_title(ttl, fontsize=7.5, color=col, pad=2)
-                views.append((h_, im))
-            st["ups"].append((up, ring, Pb, views))
+            up = tg.panel(a, c["maze"], tg.title(lab, suf, len(Pg)), col, Pg, tg.trpath(c), c["goal"], INK, plt)
+            picks, views, marks = c["picks"][suf][lab], [], []
+            for r in range(3):
+                if r >= len(picks):
+                    axv[k][r].set_visible(False)
+                    continue
+                s_, e = picks[r]
+                im = c["views"][suf][lab][r]
+                if len(Pg) == 1:
+                    ttl = "imagined view"
+                else:
+                    ttl = f"{r + 1}: " + ("no exit" if e is None else EXIT_NAME[e]) + (" (true)" if e == c["exit"] else "")
+                    Pb = np.concatenate([c["start"][None], Pg[s_]], 0)
+                    mk = a.text(0, 0, str(r + 1), fontsize=6.5, color="white", ha="center", va="center", zorder=9,
+                                fontweight="bold", bbox=dict(boxstyle="circle,pad=0.18", fc=col, ec="white", lw=0.6))
+                    marks.append((mk, Pb))
+                views.append((thumb(axv[k][r], im, ttl, col, 1.5), im))
+            st["ups"].append((up, marks, views))
         st["ci"] = ci
     show(0)
     tg.legend(fig, INK, 7, fs=6.3, open_exit=True)
-    fig.legend([Line2D([], [], color="#888", marker="o", ms=7, mfc="none", mew=1.6, ls="")],
-               ["the sample shown below (flow models: the one closest to the true path)"], loc="lower center",
-               fontsize=6.3, bbox_to_anchor=(0.5, 0.068), frameon=False, handletextpad=0.4)
+    fig.text(0.5, 0.075, "numbers: the samples whose decoded views are shown, one per teleporter exit (the true exit "
+             "first); every view is decoded from the model's own latent", ha="center", fontsize=6.3, color=INK)
     txt = fig.text(0.5, 0.985, "", ha="center", va="top", fontsize=8, color=INK)
     seq = [(ci, min(f, len(c["truth"]))) for ci, c in enumerate(clips) for f in range(len(c["truth"]) + 1 + hold)]
 
@@ -202,14 +270,16 @@ def make_gif(clips, suf, models, path, INK, plt):
         ci, t = seq[k]
         if st["ci"] != ci:
             show(ci)
-        for up, ring, Pb, views in st["ups"]:
-            up(t)
-            ring.set_data([Pb[t, 0]], [Pb[t, 1]])
+        for up, marks, views in st["ups"]:
+            if up is not None:
+                up(t)
+            for mk, Pb in marks:
+                mk.set_position((Pb[t, 0], Pb[t, 1]))
             for h_, im in views:
                 h_.set_data(im[t])
         c = clips[ci]
         txt.set_text(f"task {c['task']} ({ci + 1}/{n}): OGBench oracle's actions, open loop, the same start frame for every "
-                     f"model; views decoded from each model's latent: decision {t} / {len(c['truth'])}")
+                     f"model: decision {t} / {len(c['truth'])}")
         return []
     FuncAnimation(fig, frame, frames=len(seq), blit=False).save(str(path), writer=PillowWriter(fps=10), dpi=100)
     plt.close(fig)
@@ -230,19 +300,43 @@ def check_figure(rows, path, plt):
     plt.close(fig)
 
 
+def gifs(clips, fig_dir):
+    plt, INK, _ = td.style()
+    for suf, models in tg.SETS.items():
+        p = fig_dir / f"imagination_view{suf}.gif"
+        make_gif(clips, suf, models, p, INK, plt)
+        print(f"wrote {p} ({p.stat().st_size / 1e6:.1f} MB)", flush=True)
+
+
 def main():
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
     fig_dir = out / "figs" if SMOKE else REPO / "paper/figs/v2/teleport"
     fig_dir.mkdir(parents=True, exist_ok=True)
+    if "--figs-only" in sys.argv:  # redraw the GIFs from OUT/view.pkl (no models, no GPU)
+        with open(out / "view.pkl", "rb") as f:
+            clips = pickle.load(f)
+        maze = np.asarray(td.make_env().maze_map)
+        for c in clips:
+            c["maze"] = maze
+            for suf, d in c["samples"].items():
+                for lab, P in d.items():
+                    c["picks"][suf][lab] = pick_views(P, c["start"], c["exit"], c["truth"])
+                    c["views"][suf][lab] = [c["all_views"][suf][lab][s_] for s_, _ in c["picks"][suf][lab]]
+        gifs(clips, fig_dir)
+        return
+    reuse = os.environ.get("VIEW_REUSE_DECODERS", "0") == "1"  # load the decoders saved by an earlier run
+    dec_dir = out / "decoders" if SMOKE else CKPT  # a smoke run never overwrites the full run's decoders
+    dec_dir.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     torch.manual_seed(0)
     clips = tg.find_clips()
     for i, c in enumerate(clips):
         c["real"], xy = te.render_episode(c["task"], c["seed"], c["acts"])
         assert len(c["real"]) == len(c["truth"]) + 1 and np.allclose(xy[1:], c["truth"], atol=1e-3), (c["task"], len(c["real"]))
-        c["samples"], c["views"], c["best"] = ({suf: {} for suf in tg.SETS} for _ in range(3))
-        print(f"clip {i + 1}: task {c['task']} seed {c['seed']}, {len(c['truth'])} decisions, real frames rendered", flush=True)
+        c["samples"], c["views"], c["picks"] = ({suf: {} for suf in tg.SETS} for _ in range(3))
+        print(f"clip {i + 1}: task {c['task']} seed {c['seed']}, {len(c['truth'])} decisions, true exit {c['exit']}, real "
+              f"frames rendered", flush=True)
     data = LeWMTeleport(H, workers=0)
     tr_px = data._h5()["pixels"]
     with h5py.File(data.ds.h5_path, "r") as f:
@@ -251,8 +345,15 @@ def main():
     Yfit = torch.from_numpy(tr_xy[fit_rows]).to(DEV)
     mu, sd = data.act_mean.numpy()[0], data.act_std.numpy()[0]
     a_zero = (np.zeros(10) - mu) / sd
-    frames, vframes = read_frames(data)
-    print(f"decoder data: {len(frames)} training frames, {len(vframes)} held-out frames | {time.time() - t0:.0f}s", flush=True)
+    if reuse:
+        frames = None
+        px = data._h5()["pixels"]
+        vrows = data.val_starts[np.linspace(0, len(data.val_starts) - 1, N_VAL).astype(int)]
+        vframes = np.stack([px[int(r)] for r in vrows])
+    else:
+        frames, vframes = read_frames(data)
+        print(f"decoder data: {len(frames)} training frames, {len(vframes)} held-out frames | {time.time() - t0:.0f}s",
+              flush=True)
     meta, check = {"decoders": {}, "clips": []}, [("real", vframes[:8])]
     decs = {}
     for suf, models in tg.SETS.items():
@@ -263,17 +364,28 @@ def main():
                 wm.m.K_pred = tg.K
             zv = encode(wm, vframes)
             base = spec.replace("_ftdA", "")
+            ck = CKPT / f"decoder_{spec.replace(':', '_')}.pt"
             if base in decs and (zv - decs[base][1]).abs().max().item() < 1e-3:
-                dec = decs[base][0]  # the corrected model's frozen encoder: the offline model's decoder
+                dec = decs[base][0]  # the fine-tuned model's frozen encoder: the offline model's decoder
                 meta["decoders"][spec] = {"same_encoder_as": base, "max_latent_diff": (zv - decs[base][1]).abs().max().item()}
+            elif reuse and ck.exists():
+                sd_ = torch.load(ck, map_location="cpu", weights_only=True)
+                dec = Decoder(sd_["d"]).to(DEV)
+                dec.load_state_dict(sd_["decoder"])
+                dec.eval()
+                meta["decoders"][spec] = {"loaded": str(ck), **sd_["metrics"]}
+                decs[spec] = (dec, zv)
+                print(f"[decoder {spec}] loaded {ck.name} (held-out PSNR {sd_['metrics']['val_psnr']:.1f} dB)", flush=True)
             else:
+                if frames is None:
+                    frames, _ = read_frames(data)
                 z = encode(wm, frames)
                 dec, m, rec = train_decoder(spec, z, frames, zv, vframes)
                 meta["decoders"][spec] = m
                 decs[spec] = (dec, zv)
                 check.append((td.TITLE[lab], rec))
                 torch.save({"decoder": dec.state_dict(), "d": z.shape[1], "spec": spec, "metrics": m},
-                           CKPT / f"decoder_{spec.replace(':', '_')}.pt")
+                           dec_dir / f"decoder_{spec.replace(':', '_')}.pt")
                 del z
             krr = pe.KRR().fit(pe.encode_rows(wm, tr_px, fit_rows), Yfit, np.random.default_rng(1))
             probe = ac.FastProbe(krr)
@@ -281,23 +393,30 @@ def main():
             for i, c in enumerate(clips):
                 A = np.concatenate([np.repeat(a_zero[None], H - 1, 0),
                                     (np.tile(np.clip(c["acts"], -1, 1), (1, te.REPEAT)) - mu) / sd], 0)[None]
-                P, Z = rollout(wm, probe, z0[i:i + 1, None].repeat(1, H, 1), A, 1 if lab == "LeWM" else tg.M,
+                P, Z = rollout(wm, probe, z0[i:i + 1, None].repeat(1, H, 1), A, 1 if lab == "LeWM" else M_VIEW,
                                len(c["truth"]))
-                best = int(np.linalg.norm(P - c["truth"][None], axis=-1).mean(1).argmin())
-                c["samples"][suf][lab], c["best"][suf][lab] = P, best
-                c["views"][suf][lab] = decode(dec, torch.cat([z0[i:i + 1], Z[best]], 0))
-                print(f"[{lab}{suf}] task {c['task']}: shown sample {best} of {len(P)}, its mean distance to the true "
-                      f"path {np.linalg.norm(P[best] - c['truth'], axis=-1).mean():.2f}", flush=True)
+                picks = pick_views(P, c["start"], c["exit"], c["truth"])
+                c["samples"][suf][lab], c["picks"][suf][lab] = P, picks
+                allv = [decode(dec, torch.cat([z0[i:i + 1], Z[s_]], 0)) for s_ in range(len(P))]
+                c.setdefault("all_views", {suf_: {} for suf_ in tg.SETS})[suf][lab] = allv
+                c["views"][suf][lab] = [allv[s_] for s_, _ in picks]
+                print(f"[{lab}{suf}] task {c['task']} (true exit {c['exit']}): shown samples "
+                      f"{[(s_, e) for s_, e in picks]}, mean distance to the true path "
+                      f"{[round(float(np.linalg.norm(P[s_] - c['truth'], axis=-1).mean()), 2) for s_, _ in picks]}",
+                      flush=True)
             print(f"[{lab}{suf}] {spec} | {time.time() - t1:.0f}s", flush=True)
             del wm
             torch.cuda.empty_cache()
     plt, INK, _ = td.style()
-    check_figure(check, fig_dir / "decoder_check.png", plt)
-    for suf, models in tg.SETS.items():
-        p = fig_dir / f"imagination_view{suf}.gif"
-        make_gif(clips, suf, models, p, INK, plt)
-        print(f"wrote {p} ({p.stat().st_size / 1e6:.1f} MB)", flush=True)
-    meta["clips"] = [{"task": c["task"], "seed": c["seed"], "shown_sample": c["best"]} for c in clips]
+    if len(check) > 1:
+        check_figure(check, fig_dir / "decoder_check.png", plt)
+    keep = ("task", "seed", "exit", "start", "goal", "truth", "real", "samples", "picks", "views", "all_views")
+    with open(out / "view.pkl", "wb") as f:
+        pickle.dump([{k: c[k] for k in keep} for c in clips], f)
+    gifs(clips, fig_dir)
+    meta["clips"] = [{"task": c["task"], "seed": c["seed"], "true_exit": c["exit"],
+                      "shown": {suf: {lab: [[int(s_), e] for s_, e in v] for lab, v in d.items()}
+                                for suf, d in c["picks"].items()}} for c in clips]
     (out / "view.json").write_text(json.dumps(meta, indent=1))
     print(f"done in {time.time() - t0:.0f}s", flush=True)
 

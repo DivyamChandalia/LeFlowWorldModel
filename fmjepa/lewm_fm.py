@@ -998,6 +998,8 @@ def main():
     ap.add_argument("--epochs", type=float, default=0.0,
                     help="> 0: train for this many epochs of the data's training split (overrides --steps)")
     ap.add_argument("--no_grad_ckpt", action="store_true", help="no activation checkpointing (faster, more memory)")
+    ap.add_argument("--stop_after", type=int, default=0,
+                    help="end training after this step (logged), keeping the schedule of --steps/--epochs; 0 = off")
     ap.add_argument("--compile", action="store_true", help="torch.compile the encoder and the predictor (in place)")
     ap.add_argument("--ckpt_every", type=int, default=0,
                     help="> 0: save a resumable checkpoint every N steps; a restarted run resumes from it")
@@ -1102,6 +1104,8 @@ def main():
     t0 = time.time()
     t_win, it_win = time.time(), start_it
     for it in range(start_it, args.steps):
+        if args.stop_after and it > args.stop_after:  # a short run on the full run's learning-rate schedule
+            break
         if args.mse_decay == "cos":  # strong predictive pull early (what to encode), none late (keeps branches)
             model.pred_mse = args.pred_mse * 0.5 * (1 + math.cos(math.pi * it / args.steps))
         pix, act = next(it_data)
