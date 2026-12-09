@@ -15,7 +15,8 @@ views    the clips, actions and rollouts of fmjepa/teleport_gif.py (same rule an
          its one future. Flow models: three samples, one per teleporter exit (a sample's exit: the exit it is at within
          WIN decisions after the true teleport), the true exit on top (its sample closest to the true path),
          numbered as in the maze (pick_views).
-outputs  paper/figs/v2/teleport/imagination_views{,_ft}.gif (offline / fine-tuned, the README's is _ft),
+outputs  paper/figs/v2/teleport/imagination_views4{,_ft}.gif (an early-teleport clip, then OGBench's clips; offline / fine-tuned,
+         the README's is _ft),
          decoder_check.png (held-out frames and their reconstructions), OUT/view.json (decoder metrics, chosen samples),
          decoders in $FMJEPA_CKPT/decoder_<spec>.pt.
 SMOKE=1: tiny sizes, outputs under OUT.
@@ -151,6 +152,57 @@ def decode(dec, z):
 EXIT_NAME = ("sealed trap", "exit (6,1)", "exit (6,10)")
 WIN = 3  # decisions after the true teleport in which a sample's position decides its exit
 M_VIEW = int(os.environ.get("VIEW_M", 2 if SMOKE else 16))  # flow samples per clip: enough to land on every exit
+EARLY_TELE, EARLY_AFTER, EARLY_SEED = 5, 25, 7  # the early-teleport clip: teleport within 5 decisions, >= 25 after it
+
+
+def find_early_clip():
+    """the first GIF clip (the user, 2026-12-09: "add a sample where the teleport happens early on so that the distinct
+    possibilities are more pronounced"): (start, goal) cell pairs drawn in a fixed order (seed EARLY_SEED), the start
+    one or two cells from a teleporter, any open goal; the first episode of OGBench's teleport-taking oracle (as
+    teleport_gif.find_clips: unit vector to the BFS subgoal, each action held 5 env steps, OGBench's start noise and exit
+    from the episode seed) with exactly one teleport, within its first EARLY_TELE decisions, landing on an open exit,
+    that reaches the goal within T_MAX decisions with at least EARLY_AFTER decisions after the teleport"""
+    import gymnasium
+    import ogbench.locomaze  # noqa: F401  (registers pointmaze-teleport-v0)
+    env = gymnasium.make("pointmaze-teleport-v0", max_episode_steps=te.MAX_STEPS)
+    u = env.unwrapped
+    maze = u.maze_map.copy()
+    cells = [(i, j) for i in range(maze.shape[0]) for j in range(maze.shape[1])
+             if maze[i, j] == 0 and (i, j) != tuple(te.SEALED_IJ) and (i, j) not in te.TELE_IN_IJ]
+    near = [c for c in cells if any(1 <= abs(c[0] - t[0]) + abs(c[1] - t[1]) <= 2 for t in te.TELE_IN_IJ)]
+    rng = np.random.default_rng(EARLY_SEED)
+    for attempt in range(5000):
+        s_ij, g_ij = near[rng.integers(len(near))], cells[rng.integers(len(cells))]
+        seed = 400000 + attempt
+        np.random.seed(seed)
+        env.reset(seed=seed, options=dict(task_info=dict(init_ij=s_ij, goal_ij=g_ij)))
+        start, goal = u.get_xy().copy(), np.asarray(u.cur_goal_xy, np.float64).copy()
+        acts, P, exits, first, ok = [], [], [], None, False
+        for k in range(tg.T_MAX):
+            a = te.oracle_action(maze, u.get_xy(), goal)
+            done = False
+            for _ in range(te.REPEAT):
+                x0 = u.get_xy().copy()
+                _, _, term, trunc, info = env.step(a)
+                if np.linalg.norm(u.get_xy() - x0) > 2.0:
+                    exits.append(int(np.linalg.norm(te.EXIT_XY - u.get_xy()[None], axis=1).argmin()))
+                    first = k if first is None else first
+                if info.get("success", 0.0) > 0:
+                    ok = True
+                if term or trunc:
+                    done = True
+                    break
+            acts.append(np.asarray(a, np.float64))
+            P.append(u.get_xy().copy())
+            if done:
+                break
+        if (ok and len(exits) == 1 and exits[0] != 0 and first is not None and first < EARLY_TELE
+                and len(P) - first - 1 >= EARLY_AFTER):
+            return {"task": (tuple(int(x) for x in s_ij), tuple(int(x) for x in g_ij)), "seed": int(seed), "start": start,
+                    "goal": goal, "acts": np.array(acts), "truth": np.array(P), "exit": exits[0], "maze": np.asarray(maze),
+                    "tried": attempt + 1,
+                    "label": f"start {tuple(s_ij)}, goal {tuple(g_ij)}: teleport at decision {first + 1}"}
+    raise SystemExit("no episode passes the early-teleport rule")
 
 
 def landing(P, start, truth):
@@ -278,7 +330,7 @@ def make_gif(clips, suf, models, path, INK, plt):
             for h_, im in views:
                 h_.set_data(im[t])
         c = clips[ci]
-        txt.set_text(f"task {c['task']} ({ci + 1}/{n}): OGBench oracle's actions, open loop, the same start frame for every "
+        txt.set_text(f"{c['label']} ({ci + 1}/{n}): OGBench oracle's actions, open loop, the same start frame for every "
                      f"model: decision {t} / {len(c['truth'])}")
         return []
     FuncAnimation(fig, frame, frames=len(seq), blit=False).save(str(path), writer=PillowWriter(fps=10), dpi=100)
@@ -303,7 +355,7 @@ def check_figure(rows, path, plt):
 def gifs(clips, fig_dir):
     plt, INK, _ = td.style()
     for suf, models in tg.SETS.items():
-        p = fig_dir / f"imagination_views{suf}.gif"
+        p = fig_dir / f"imagination_views4{suf}.gif"
         make_gif(clips, suf, models, p, INK, plt)
         print(f"wrote {p} ({p.stat().st_size / 1e6:.1f} MB)", flush=True)
 
@@ -331,12 +383,15 @@ def main():
     t0 = time.time()
     torch.manual_seed(0)
     clips = tg.find_clips()
+    for c in clips:
+        c["label"] = f"OGBench task {c['task']}"
+    clips = [find_early_clip()] + clips
     for i, c in enumerate(clips):
         c["real"], xy = te.render_episode(c["task"], c["seed"], c["acts"])
         assert len(c["real"]) == len(c["truth"]) + 1 and np.allclose(xy[1:], c["truth"], atol=1e-3), (c["task"], len(c["real"]))
         c["samples"], c["views"], c["picks"] = ({suf: {} for suf in tg.SETS} for _ in range(3))
-        print(f"clip {i + 1}: task {c['task']} seed {c['seed']}, {len(c['truth'])} decisions, true exit {c['exit']}, real "
-              f"frames rendered", flush=True)
+        print(f"clip {i + 1}: {c['label']}, seed {c['seed']} ({c['tried']} tried), {len(c['truth'])} decisions, true exit "
+              f"{c['exit']}, real frames rendered", flush=True)
     data = LeWMTeleport(H, workers=0)
     tr_px = data._h5()["pixels"]
     with h5py.File(data.ds.h5_path, "r") as f:
@@ -400,7 +455,7 @@ def main():
                 allv = [decode(dec, torch.cat([z0[i:i + 1], Z[s_]], 0)) for s_ in range(len(P))]
                 c.setdefault("all_views", {suf_: {} for suf_ in tg.SETS})[suf][lab] = allv
                 c["views"][suf][lab] = [allv[s_] for s_, _ in picks]
-                print(f"[{lab}{suf}] task {c['task']} (true exit {c['exit']}): shown samples "
+                print(f"[{lab}{suf}] {c['label']} (true exit {c['exit']}): shown samples "
                       f"{[(s_, e) for s_, e in picks]}, mean distance to the true path "
                       f"{[round(float(np.linalg.norm(P[s_] - c['truth'], axis=-1).mean()), 2) for s_, _ in picks]}",
                       flush=True)
@@ -410,11 +465,11 @@ def main():
     plt, INK, _ = td.style()
     if len(check) > 1:
         check_figure(check, fig_dir / "decoder_check.png", plt)
-    keep = ("task", "seed", "exit", "start", "goal", "truth", "real", "samples", "picks", "views", "all_views")
+    keep = ("task", "label", "seed", "exit", "start", "goal", "truth", "real", "samples", "picks", "views", "all_views")
     with open(out / "view.pkl", "wb") as f:
         pickle.dump([{k: c[k] for k in keep} for c in clips], f)
     gifs(clips, fig_dir)
-    meta["clips"] = [{"task": c["task"], "seed": c["seed"], "true_exit": c["exit"],
+    meta["clips"] = [{"task": c["task"], "label": c["label"], "seed": c["seed"], "true_exit": c["exit"],
                       "shown": {suf: {lab: [[int(s_), e] for s_, e in v] for lab, v in d.items()}
                                 for suf, d in c["picks"].items()}} for c in clips]
     (out / "view.json").write_text(json.dumps(meta, indent=1))

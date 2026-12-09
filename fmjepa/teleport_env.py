@@ -312,7 +312,9 @@ def _episode_worker(conn, task, seed, acts):
         ru.set_state(u.data.qpos.copy(), u.data.qvel.copy())
         return np.array(ru.get_ob(), copy=True)
     np.random.seed(seed)
-    env.reset(seed=seed, options=dict(task_id=task))
+    opts = (dict(task_info=dict(init_ij=tuple(task[0]), goal_ij=tuple(task[1])))
+            if isinstance(task, (tuple, list)) else dict(task_id=task))  # as _worker: a task id or a cell pair
+    env.reset(seed=seed, options=opts)
     frames, xy = [frame()], [u.get_xy().copy()]
     for a in acts:
         for _ in range(REPEAT):
@@ -335,7 +337,8 @@ def render_episode(task, seed, acts):
     os.environ.update(RENDER_ENV)
     try:
         a, b = ctx.Pipe()
-        p = ctx.Process(target=_episode_worker, args=(b, int(task), int(seed), np.asarray(acts)), daemon=True)
+        p = ctx.Process(target=_episode_worker, args=(b, task if isinstance(task, (tuple, list)) else int(task), int(seed),
+                                                       np.asarray(acts)), daemon=True)
         p.start()
     finally:
         for k, v in old.items():
