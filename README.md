@@ -4,13 +4,14 @@ Flow-matching world models trained end-to-end from pixels with SIGReg: a stochas
 [LeWorldModel](https://github.com/lucas-maes/le-wm) (LeWM).
 
 <p align="center">
-  <img src="paper/figs/v2/teleport/imagination_goal_ft.gif" width="100%" alt="LeWM, seq-flow and DF seq-flow imagining OGBench's teleport maze">
+  <img src="paper/figs/v2/teleport/imagination_view_ft.gif" width="100%" alt="LeWM, seq-flow and DF seq-flow imagining OGBench's teleport maze, with the real and the imagined camera view">
 </p>
 
 <p align="center"><em>Imagination in OGBench's teleport maze (tasks 1, 3 and 4), each model after one round of fine-tuning on
-real experience. Each model gets the same start frame and
-the actions of an oracle that drives to the goal (star) through a teleporter. LeWM predicts one future, landing between
-the exits. The flow models sample eight, which split over the three exits, one of them a sealed trap.</em></p>
+real experience. Each model gets the same start frame and the actions of an oracle that drives to the goal (star) through a
+teleporter. LeWM predicts one future, landing between the exits; the flow models sample eight, which split over the three
+exits, one of them a sealed trap. Under each maze: the real camera view, and the view decoded from the model's imagined
+latent by a decoder trained on its frozen encoder (for the flow models, the sample closest to the real path, ringed).</em></p>
 
 **Paper:** [revision 2](paper/revision2.pdf) (scaling up, this branch) ·
 [revision 1](https://github.com/DivyamChandalia/LeFlowWorldModel/blob/8a418ef3416762de4951982067dd34b96440bf98/paper/main.pdf)
@@ -123,7 +124,7 @@ hardware and output.
 | route choice | `route.sh`, `route_figs.sh` | predicted trap rate and route success |
 | fine-tuning on real experience | `ft_df2.sh`, `ft_both.sh`, `ft_lewm_ac.sh`, then `ft_df_checks_cpu.sh`, `ft_checks_cpu.sh` | fine-tuned models and their new policies |
 | policy evaluation (CPU) | `ac_wide.sh` | all six policies and both oracles on 500 random start-goal pairs |
-| figures | `gifs.sh`, `drift.sh` | the GIFs, the imagination stills, wall drift |
+| figures | `gifs.sh`, `view.sh`, `drift.sh` | the GIFs (`view.sh`: pixel decoders and the camera views), the imagination stills, wall drift |
 
 **Paper.** `bash paper/build.sh` builds `paper/revision2.pdf` with Tectonic, installed into a repository-local conda
 environment on first use. The figures are drawn by `paper/figs/v2/make_lambda_fig.py` (Fig. 4),

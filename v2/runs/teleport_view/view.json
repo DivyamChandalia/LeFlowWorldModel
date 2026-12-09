@@ -1,0 +1,93 @@
+{
+ "decoders": {
+  "lewm:TA5_lewm_lam0.13": {
+   "train_frames": 258086,
+   "steps": 25000,
+   "val_frames": 2000,
+   "val_mse": 0.00031059348839335144,
+   "val_psnr": 35.07807653515637,
+   "mean_frame_mse": 0.0664442628622055,
+   "sec": 2252.958767414093
+  },
+  "TA5_seqflow_lam0.16": {
+   "train_frames": 258086,
+   "steps": 25000,
+   "val_frames": 2000,
+   "val_mse": 0.00030500174034386873,
+   "val_psnr": 35.156976825562225,
+   "mean_frame_mse": 0.0664442628622055,
+   "sec": 2239.3820962905884
+  },
+  "TA5_dfseqflow_lam0.16": {
+   "train_frames": 258086,
+   "steps": 25000,
+   "val_frames": 2000,
+   "val_mse": 0.00030655929003842175,
+   "val_psnr": 35.13485518384277,
+   "mean_frame_mse": 0.0664442628622055,
+   "sec": 2232.7068300247192
+  },
+  "lewm:TA5_lewm_lam0.13_ftdA": {
+   "same_encoder_as": "lewm:TA5_lewm_lam0.13",
+   "max_latent_diff": 0.0
+  },
+  "TA5_seqflow_lam0.16_ftdA": {
+   "same_encoder_as": "TA5_seqflow_lam0.16",
+   "max_latent_diff": 0.0
+  },
+  "TA5_dfseqflow_lam0.16_ftdA": {
+   "same_encoder_as": "TA5_dfseqflow_lam0.16",
+   "max_latent_diff": 0.0
+  }
+ },
+ "clips": [
+  {
+   "task": 1,
+   "seed": 101000,
+   "shown_sample": {
+    "": {
+     "LeWM": 0,
+     "seq-flow K=4": 6,
+     "DF seq-flow K=4": 0
+    },
+    "_ft": {
+     "LeWM": 0,
+     "seq-flow K=4": 0,
+     "DF seq-flow K=4": 0
+    }
+   }
+  },
+  {
+   "task": 3,
+   "seed": 103000,
+   "shown_sample": {
+    "": {
+     "LeWM": 0,
+     "seq-flow K=4": 7,
+     "DF seq-flow K=4": 0
+    },
+    "_ft": {
+     "LeWM": 0,
+     "seq-flow K=4": 4,
+     "DF seq-flow K=4": 6
+    }
+   }
+  },
+  {
+   "task": 4,
+   "seed": 104001,
+   "shown_sample": {
+    "": {
+     "LeWM": 0,
+     "seq-flow K=4": 6,
+     "DF seq-flow K=4": 6
+    },
+    "_ft": {
+     "LeWM": 0,
+     "seq-flow K=4": 6,
+     "DF seq-flow K=4": 6
+    }
+   }
+  }
+ ]
+}

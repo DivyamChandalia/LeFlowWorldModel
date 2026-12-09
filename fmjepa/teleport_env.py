@@ -294,6 +294,60 @@ def _start_worker(conn, jobs):
     conn.close()
 
 
+def _episode_worker(conn, task, seed, acts):
+    """one (task, seed) episode reset exactly as _worker resets it, replaying the given decisions (each held REPEAT env
+    steps): the frame before the first decision and after each decision"""
+    import gymnasium
+    import ogbench.locomaze  # noqa: F401  (registers pointmaze-teleport-v0)
+    sys.path.insert(0, str(ROOT))
+    from vpointmaze import make_env
+    env = gymnasium.make("pointmaze-teleport-v0", max_episode_steps=MAX_STEPS)
+    u = env.unwrapped
+    r = make_env("teleport", width=RES, height=RES)  # as _worker's frame()
+    r.unwrapped.model.vis.quality.shadowsize = SHADOWSIZE
+    r.reset(seed=0)
+    ru = r.unwrapped
+
+    def frame():
+        ru.set_state(u.data.qpos.copy(), u.data.qvel.copy())
+        return np.array(ru.get_ob(), copy=True)
+    np.random.seed(seed)
+    env.reset(seed=seed, options=dict(task_id=task))
+    frames, xy = [frame()], [u.get_xy().copy()]
+    for a in acts:
+        for _ in range(REPEAT):
+            _, _, term, trunc, _ = env.step(np.asarray(a, np.float64))
+            if term or trunc:
+                break
+        frames.append(frame())
+        xy.append(u.get_xy().copy())
+        if term or trunc:
+            break
+    conn.send((np.stack(frames), np.stack(xy)))
+    conn.close()
+
+
+def render_episode(task, seed, acts):
+    """frames (T+1, 64, 64, 3) uint8 and positions (T+1, 2) of a replayed episode (fmjepa/teleport_view.py): the start
+    and the state after each decision, rendered as the real-maze episodes (one spawned process, software EGL)"""
+    ctx = mp.get_context("spawn")
+    old = {k: os.environ.get(k) for k in RENDER_ENV}
+    os.environ.update(RENDER_ENV)
+    try:
+        a, b = ctx.Pipe()
+        p = ctx.Process(target=_episode_worker, args=(b, int(task), int(seed), np.asarray(acts)), daemon=True)
+        p.start()
+    finally:
+        for k, v in old.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    out = a.recv()
+    p.join(timeout=30)
+    return out
+
+
 def render_starts(jobs):
     """(task, seed) pairs -> first frames (n, 64, 64, 3) uint8, start xy (n, 2), goal xy (n, 2), maze map: the same
     starts and frames as VecEnv episodes with these seeds (one spawned process, software EGL as the workers)"""
