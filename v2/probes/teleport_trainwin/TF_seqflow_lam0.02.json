@@ -1,0 +1,66 @@
+{
+ "model": "TF_seqflow_lam0.02",
+ "checkpoint": "/media/beegfs-new/users/divyam.c/personal/LeFlowWorldModel/home/.stable_worldmodel/fmjepa_ckpt/TF_seqflow_lam0.02.pt",
+ "arm": "seq-flow",
+ "lambda": 0.02,
+ "probe": {
+  "c": 0.25,
+  "alpha": 0.0001
+ },
+ "r2_ordinary": 0.9999252985769675,
+ "err_ordinary": 0.024134439993653892,
+ "r2_landing": 0.9998963224901464,
+ "err_landing": 0.14504261103977553,
+ "n_ordinary": 4000,
+ "n_landing": 290,
+ "score": 0.999910810533557,
+ "branching": {
+  "marginal": {
+   "windows": 1024,
+   "samples_per_window": 16,
+   "valid": 0.32611083984375,
+   "coverage_mean": 1.0556640625,
+   "windows_2plus_exits": 0.060546875,
+   "es_ratio": 1.9130956729430935,
+   "exit_share_of_valid": [
+    0.9876473891072431,
+    0.01104248549504024,
+    0.0013101253977166386
+   ]
+  },
+  "masked": {
+   "windows": 1024,
+   "samples_per_window": 16,
+   "valid": 0.740234375,
+   "coverage_mean": 1.1376953125,
+   "windows_2plus_exits": 0.1376953125,
+   "es_ratio": 2.7410573643493175,
+   "exit_share_of_valid": [
+    0.9869722955145118,
+    0.012945250659630607,
+    8.245382585751979e-05
+   ]
+  },
+  "unmasked": {
+   "windows": 1024,
+   "samples_per_window": 16,
+   "valid": 0.31243896484375,
+   "coverage_mean": 0.744140625,
+   "windows_2plus_exits": 0.04296875,
+   "es_ratio": 1.7404649350929255,
+   "exit_share_of_valid": [
+    0.9888650126977926,
+    0.010548935338933385,
+    0.000586051963274077
+   ]
+  }
+ },
+ "branching_primary": "marginal",
+ "windows_from": "train",
+ "true_exit_counts": [
+  328,
+  347,
+  349
+ ],
+ "sec": 28.04630994796753
+}

@@ -1,0 +1,94 @@
+{
+ "model": "TF_seqflow_lam0.02_step53212",
+ "checkpoint": "/media/beegfs-new/users/divyam.c/personal/LeFlowWorldModel/home/.stable_worldmodel/fmjepa_ckpt/TF_seqflow_lam0.02_step53212.pt",
+ "arm": "seq-flow",
+ "lambda": 0.02,
+ "probe": {
+  "c": 0.25,
+  "alpha": 0.0001
+ },
+ "r2_ordinary": 0.9999835335314653,
+ "err_ordinary": 0.016666926985968736,
+ "r2_landing": 0.9999680737761867,
+ "err_landing": 0.09143900275104273,
+ "n_ordinary": 4000,
+ "n_landing": 290,
+ "score": 0.999975803653826,
+ "branching": {
+  "marginal": {
+   "windows": 256,
+   "samples_per_window": 16,
+   "valid": 0.42822265625,
+   "coverage_mean": 1.53515625,
+   "windows_2plus_exits": 0.4453125,
+   "es_ratio": 1.8834882667051223,
+   "exit_share_of_valid": [
+    0.8956670467502851,
+    0.04161915621436716,
+    0.06271379703534778
+   ],
+   "es_mean": 11.471916413216553,
+   "copy_mean": 20.393760681152344,
+   "es_over_mean_copy": 0.5625208902161313,
+   "exit_share_tv": 0.5831670467502851,
+   "true_exit_share": [
+    0.3125,
+    0.328125,
+    0.359375
+   ]
+  },
+  "masked": {
+   "windows": 256,
+   "samples_per_window": 16,
+   "valid": 0.6923828125,
+   "coverage_mean": 1.33984375,
+   "windows_2plus_exits": 0.31640625,
+   "es_ratio": 2.615440621299772,
+   "exit_share_of_valid": [
+    0.9629760225669958,
+    0.016572637517630464,
+    0.020451339915373765
+   ],
+   "es_mean": 13.67252067124259,
+   "copy_mean": 20.393760681152344,
+   "es_over_mean_copy": 0.6704266508275034,
+   "exit_share_tv": 0.6504760225669958,
+   "true_exit_share": [
+    0.3125,
+    0.328125,
+    0.359375
+   ]
+  },
+  "unmasked": {
+   "windows": 256,
+   "samples_per_window": 16,
+   "valid": 0.4375,
+   "coverage_mean": 1.4765625,
+   "windows_2plus_exits": 0.40234375,
+   "es_ratio": 1.5770379689993035,
+   "exit_share_of_valid": [
+    0.8694196428571429,
+    0.06473214285714286,
+    0.06584821428571429
+   ],
+   "es_mean": 9.45989497886497,
+   "copy_mean": 20.393760681152344,
+   "es_over_mean_copy": 0.46386221387836946,
+   "exit_share_tv": 0.5569196428571428,
+   "true_exit_share": [
+    0.3125,
+    0.328125,
+    0.359375
+   ]
+  }
+ },
+ "branching_primary": "marginal",
+ "data_file": "pointmaze_teleport_train.h5",
+ "windows_from": "val",
+ "true_exit_counts": [
+  80,
+  84,
+  92
+ ],
+ "sec": 14.854842901229858
+}

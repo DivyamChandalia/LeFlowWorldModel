@@ -1,0 +1,82 @@
+{
+ "spec": "lewm:TA5_lewm_lam0.13",
+ "arm": "LeWM",
+ "K": null,
+ "probe": {
+  "c": 1.0,
+  "alpha": 0.0001,
+  "train_rows_err_mean": 0.04531538859009743,
+  "train_rows_err_p99": 0.27543866634368896
+ },
+ "compiled": [
+  "predictor",
+  "action_encoder",
+  "actor",
+  "critic",
+  "critic_target"
+ ],
+ "constants": {
+  "SEALED_IJ": [
+   1,
+   7
+  ],
+  "DEV": "cuda",
+  "COMPILE": true,
+  "SMOKE": false,
+  "H": 3,
+  "ARMS": [
+   "LeWM",
+   "seq-flow",
+   "DF seq-flow"
+  ],
+  "KS": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32
+  ],
+  "K_TOL": 0.02,
+  "T_ROLL": 15,
+  "N_ROLL": 512,
+  "M_ROLL": 8,
+  "N_FIT": 8000,
+  "B": 1024,
+  "T": 15,
+  "N_UPD": 15000,
+  "EVAL_AT": [
+   3750,
+   7500,
+   11250,
+   15000
+  ],
+  "LOG_EVERY": 250,
+  "GAMMA": 0.995,
+  "LAM": 0.95,
+  "ETA": 0.0003,
+  "TAU": 0.02,
+  "LR_A": 0.0001,
+  "LR_C": 0.0003,
+  "MIN_STD": 0.1,
+  "MAX_STD": 1.0,
+  "GOAL_R": 1.0,
+  "P_FUTURE": 0.5,
+  "FUT_MAX": 150,
+  "N_EP_MID": 40,
+  "N_EP_FINAL": 100,
+  "IMAG_STARTS": 32,
+  "IMAG_LEN": 200,
+  "WORKERS": 3,
+  "SLOTS": 16,
+  "TASKS": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "SEED_FINAL": 100000,
+  "SEED_MID": 200000
+ }
+}

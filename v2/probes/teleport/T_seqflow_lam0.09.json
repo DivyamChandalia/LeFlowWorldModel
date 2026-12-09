@@ -1,0 +1,51 @@
+{
+ "model": "T_seqflow_lam0.09",
+ "checkpoint": "/media/beegfs-new/users/divyam.c/personal/LeFlowWorldModel/home/.stable_worldmodel/fmjepa_ckpt/T_seqflow_lam0.09.pt",
+ "arm": "seq-flow",
+ "lambda": 0.09,
+ "probe": {
+  "c": 0.5,
+  "alpha": 0.0001
+ },
+ "r2_ordinary": 0.9999919204707539,
+ "err_ordinary": 0.018605342332916237,
+ "r2_landing": 0.9999992360356069,
+ "err_landing": 0.012171438965694704,
+ "n_ordinary": 4000,
+ "n_landing": 290,
+ "score": 0.9999955782531804,
+ "branching": {
+  "masked": {
+   "windows": 256,
+   "samples_per_window": 16,
+   "valid": 0.937255859375,
+   "coverage_mean": 2.8046875,
+   "windows_2plus_exits": 0.9765625,
+   "es_ratio": 2.3839662955158234,
+   "exit_share_of_valid": [
+    0.6222974733003386,
+    0.1794738213076322,
+    0.19822870539202916
+   ]
+  },
+  "unmasked": {
+   "windows": 256,
+   "samples_per_window": 16,
+   "valid": 0.964599609375,
+   "coverage_mean": 2.77734375,
+   "windows_2plus_exits": 0.96875,
+   "es_ratio": 1.528818883128497,
+   "exit_share_of_valid": [
+    0.33206783092887876,
+    0.30928878764869655,
+    0.3586433814224247
+   ]
+  }
+ },
+ "true_exit_counts": [
+  80,
+  84,
+  92
+ ],
+ "sec": 26.24936032295227
+}

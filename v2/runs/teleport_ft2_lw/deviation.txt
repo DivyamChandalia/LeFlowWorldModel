@@ -1,0 +1,2 @@
+pi1 for LeWM trained in lewm:TA5_lewm_lam0.13_ftdA although the gate named no winner (A wall push 3.17, B 3.32; bar < 3.0).
+User decision 2026-12-08: "Train LeWM anyway, then run checks for both". Job onigashima.

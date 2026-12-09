@@ -1,0 +1,5510 @@
+{
+ "n": 500,
+ "pair_seed": 0,
+ "ep_seed": 300000,
+ "min_dist": 2,
+ "open_cells": 42,
+ "draws": 538,
+ "pairs": [
+  {
+   "start_ij": [
+    7,
+    2
+   ],
+   "goal_ij": [
+    5,
+    6
+   ],
+   "safe_dist": 26
+  },
+  {
+   "start_ij": [
+    4,
+    3
+   ],
+   "goal_ij": [
+    2,
+    8
+   ],
+   "safe_dist": 13
+  },
+  {
+   "start_ij": [
+    2,
+    9
+   ],
+   "goal_ij": [
+    1,
+    2
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    1,
+    4
+   ],
+   "goal_ij": [
+    1,
+    1
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    2,
+    2
+   ],
+   "goal_ij": [
+    7,
+    1
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    5,
+    8
+   ],
+   "goal_ij": [
+    7,
+    6
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    4,
+    3
+   ],
+   "goal_ij": [
+    5,
+    4
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    7,
+    8
+   ],
+   "goal_ij": [
+    6,
+    4
+   ],
+   "safe_dist": 19
+  },
+  {
+   "start_ij": [
+    5,
+    6
+   ],
+   "goal_ij": [
+    4,
+    4
+   ],
+   "safe_dist": 21
+  },
+  {
+   "start_ij": [
+    4,
+    8
+   ],
+   "goal_ij": [
+    7,
+    7
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    2,
+    8
+   ],
+   "goal_ij": [
+    7,
+    1
+   ],
+   "safe_dist": 20
+  },
+  {
+   "start_ij": [
+    5,
+    10
+   ],
+   "goal_ij": [
+    1,
+    1
+   ],
+   "safe_dist": 13
+  },
+  {
+   "start_ij": [
+    3,
+    8
+   ],
+   "goal_ij": [
+    7,
+    3
+   ],
+   "safe_dist": 17
+  },
+  {
+   "start_ij": [
+    4,
+    8
+   ],
+   "goal_ij": [
+    1,
+    2
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    6,
+    8
+   ],
+   "goal_ij": [
+    6,
+    4
+   ],
+   "safe_dist": 18
+  },
+  {
+   "start_ij": [
+    7,
+    2
+   ],
+   "goal_ij": [
+    2,
+    2
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    1,
+    4
+   ],
+   "goal_ij": [
+    7,
+    3
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    1,
+    1
+   ],
+   "goal_ij": [
+    4,
+    4
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    1,
+    4
+   ],
+   "goal_ij": [
+    2,
+    9
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    4,
+    2
+   ],
+   "goal_ij": [
+    3,
+    9
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    3,
+    8
+   ],
+   "goal_ij": [
+    1,
+    2
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    1,
+    1
+   ],
+   "goal_ij": [
+    1,
+    9
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    1,
+    1
+   ],
+   "goal_ij": [
+    5,
+    10
+   ],
+   "safe_dist": 13
+  },
+  {
+   "start_ij": [
+    4,
+    4
+   ],
+   "goal_ij": [
+    5,
+    8
+   ],
+   "safe_dist": 15
+  },
+  {
+   "start_ij": [
+    2,
+    6
+   ],
+   "goal_ij": [
+    5,
+    4
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    6,
+    8
+   ],
+   "goal_ij": [
+    3,
+    8
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    4,
+    1
+   ],
+   "goal_ij": [
+    7,
+    10
+   ],
+   "safe_dist": 18
+  },
+  {
+   "start_ij": [
+    3,
+    7
+   ],
+   "goal_ij": [
+    5,
+    10
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    7,
+    7
+   ],
+   "goal_ij": [
+    5,
+    8
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    7,
+    2
+   ],
+   "goal_ij": [
+    5,
+    10
+   ],
+   "safe_dist": 22
+  },
+  {
+   "start_ij": [
+    6,
+    1
+   ],
+   "goal_ij": [
+    3,
+    8
+   ],
+   "safe_dist": 20
+  },
+  {
+   "start_ij": [
+    7,
+    3
+   ],
+   "goal_ij": [
+    1,
+    9
+   ],
+   "safe_dist": 20
+  },
+  {
+   "start_ij": [
+    4,
+    10
+   ],
+   "goal_ij": [
+    6,
+    4
+   ],
+   "safe_dist": 18
+  },
+  {
+   "start_ij": [
+    7,
+    2
+   ],
+   "goal_ij": [
+    4,
+    4
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    3,
+    7
+   ],
+   "goal_ij": [
+    3,
+    2
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    3,
+    9
+   ],
+   "goal_ij": [
+    4,
+    2
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    1,
+    4
+   ],
+   "goal_ij": [
+    7,
+    7
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    4,
+    4
+   ],
+   "goal_ij": [
+    3,
+    7
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    2,
+    6
+   ],
+   "goal_ij": [
+    3,
+    2
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    6,
+    4
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 18
+  },
+  {
+   "start_ij": [
+    4,
+    3
+   ],
+   "goal_ij": [
+    3,
+    6
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    6,
+    6
+   ],
+   "goal_ij": [
+    3,
+    8
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    3,
+    2
+   ],
+   "goal_ij": [
+    7,
+    4
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    2,
+    8
+   ],
+   "goal_ij": [
+    2,
+    5
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    6,
+    1
+   ],
+   "goal_ij": [
+    5,
+    6
+   ],
+   "safe_dist": 28
+  },
+  {
+   "start_ij": [
+    3,
+    7
+   ],
+   "goal_ij": [
+    7,
+    1
+   ],
+   "safe_dist": 18
+  },
+  {
+   "start_ij": [
+    3,
+    8
+   ],
+   "goal_ij": [
+    6,
+    10
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    3,
+    2
+   ],
+   "goal_ij": [
+    2,
+    6
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    6,
+    10
+   ],
+   "goal_ij": [
+    7,
+    3
+   ],
+   "safe_dist": 22
+  },
+  {
+   "start_ij": [
+    5,
+    10
+   ],
+   "goal_ij": [
+    3,
+    6
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    4,
+    10
+   ],
+   "goal_ij": [
+    1,
+    10
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    7,
+    3
+   ],
+   "goal_ij": [
+    3,
+    10
+   ],
+   "safe_dist": 19
+  },
+  {
+   "start_ij": [
+    7,
+    4
+   ],
+   "goal_ij": [
+    6,
+    10
+   ],
+   "safe_dist": 21
+  },
+  {
+   "start_ij": [
+    6,
+    1
+   ],
+   "goal_ij": [
+    2,
+    5
+   ],
+   "safe_dist": 16
+  },
+  {
+   "start_ij": [
+    6,
+    8
+   ],
+   "goal_ij": [
+    1,
+    3
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    7,
+    10
+   ],
+   "goal_ij": [
+    2,
+    4
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    7,
+    7
+   ],
+   "goal_ij": [
+    1,
+    4
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    5,
+    6
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    7,
+    4
+   ],
+   "goal_ij": [
+    2,
+    9
+   ],
+   "safe_dist": 18
+  },
+  {
+   "start_ij": [
+    7,
+    4
+   ],
+   "goal_ij": [
+    5,
+    10
+   ],
+   "safe_dist": 20
+  },
+  {
+   "start_ij": [
+    7,
+    4
+   ],
+   "goal_ij": [
+    2,
+    4
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    6,
+    6
+   ],
+   "goal_ij": [
+    7,
+    7
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    1,
+    3
+   ],
+   "goal_ij": [
+    3,
+    7
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    5,
+    6
+   ],
+   "goal_ij": [
+    1,
+    5
+   ],
+   "safe_dist": 13
+  },
+  {
+   "start_ij": [
+    4,
+    3
+   ],
+   "goal_ij": [
+    5,
+    6
+   ],
+   "safe_dist": 20
+  },
+  {
+   "start_ij": [
+    6,
+    8
+   ],
+   "goal_ij": [
+    7,
+    6
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    4,
+    1
+   ],
+   "goal_ij": [
+    7,
+    8
+   ],
+   "safe_dist": 16
+  },
+  {
+   "start_ij": [
+    2,
+    4
+   ],
+   "goal_ij": [
+    4,
+    2
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    1,
+    3
+   ],
+   "goal_ij": [
+    3,
+    9
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    7,
+    7
+   ],
+   "goal_ij": [
+    5,
+    6
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    3,
+    6
+   ],
+   "goal_ij": [
+    7,
+    10
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    5,
+    4
+   ],
+   "goal_ij": [
+    7,
+    7
+   ],
+   "safe_dist": 19
+  },
+  {
+   "start_ij": [
+    1,
+    1
+   ],
+   "goal_ij": [
+    4,
+    1
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    7,
+    2
+   ],
+   "goal_ij": [
+    6,
+    6
+   ],
+   "safe_dist": 25
+  },
+  {
+   "start_ij": [
+    3,
+    9
+   ],
+   "goal_ij": [
+    4,
+    2
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    3,
+    9
+   ],
+   "goal_ij": [
+    4,
+    4
+   ],
+   "safe_dist": 14
+  },
+  {
+   "start_ij": [
+    2,
+    5
+   ],
+   "goal_ij": [
+    6,
+    10
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    1,
+    4
+   ],
+   "goal_ij": [
+    3,
+    9
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    2,
+    8
+   ],
+   "goal_ij": [
+    6,
+    4
+   ],
+   "safe_dist": 16
+  },
+  {
+   "start_ij": [
+    6,
+    6
+   ],
+   "goal_ij": [
+    6,
+    1
+   ],
+   "safe_dist": 27
+  },
+  {
+   "start_ij": [
+    2,
+    2
+   ],
+   "goal_ij": [
+    1,
+    5
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    1,
+    9
+   ],
+   "goal_ij": [
+    6,
+    4
+   ],
+   "safe_dist": 18
+  },
+  {
+   "start_ij": [
+    7,
+    8
+   ],
+   "goal_ij": [
+    7,
+    6
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    5,
+    10
+   ],
+   "goal_ij": [
+    7,
+    8
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    7,
+    3
+   ],
+   "goal_ij": [
+    1,
+    1
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    1,
+    9
+   ],
+   "goal_ij": [
+    7,
+    3
+   ],
+   "safe_dist": 20
+  },
+  {
+   "start_ij": [
+    1,
+    4
+   ],
+   "goal_ij": [
+    7,
+    10
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    7,
+    1
+   ],
+   "goal_ij": [
+    7,
+    8
+   ],
+   "safe_dist": 23
+  },
+  {
+   "start_ij": [
+    3,
+    7
+   ],
+   "goal_ij": [
+    1,
+    10
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    4,
+    3
+   ],
+   "goal_ij": [
+    7,
+    8
+   ],
+   "safe_dist": 16
+  },
+  {
+   "start_ij": [
+    3,
+    7
+   ],
+   "goal_ij": [
+    7,
+    4
+   ],
+   "safe_dist": 15
+  },
+  {
+   "start_ij": [
+    3,
+    8
+   ],
+   "goal_ij": [
+    7,
+    1
+   ],
+   "safe_dist": 19
+  },
+  {
+   "start_ij": [
+    2,
+    5
+   ],
+   "goal_ij": [
+    4,
+    2
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    3,
+    2
+   ],
+   "goal_ij": [
+    2,
+    5
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    7,
+    4
+   ],
+   "goal_ij": [
+    6,
+    10
+   ],
+   "safe_dist": 21
+  },
+  {
+   "start_ij": [
+    1,
+    9
+   ],
+   "goal_ij": [
+    7,
+    6
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    7,
+    8
+   ],
+   "goal_ij": [
+    2,
+    8
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    3,
+    9
+   ],
+   "goal_ij": [
+    4,
+    4
+   ],
+   "safe_dist": 14
+  },
+  {
+   "start_ij": [
+    5,
+    8
+   ],
+   "goal_ij": [
+    3,
+    10
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    1,
+    10
+   ],
+   "goal_ij": [
+    7,
+    7
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    6,
+    1
+   ],
+   "goal_ij": [
+    1,
+    2
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    7,
+    1
+   ],
+   "goal_ij": [
+    6,
+    4
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    2,
+    2
+   ],
+   "goal_ij": [
+    5,
+    4
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    4,
+    3
+   ],
+   "goal_ij": [
+    1,
+    2
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    7,
+    6
+   ],
+   "goal_ij": [
+    6,
+    4
+   ],
+   "safe_dist": 21
+  },
+  {
+   "start_ij": [
+    3,
+    2
+   ],
+   "goal_ij": [
+    1,
+    1
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    1,
+    4
+   ],
+   "goal_ij": [
+    6,
+    6
+   ],
+   "safe_dist": 13
+  },
+  {
+   "start_ij": [
+    1,
+    10
+   ],
+   "goal_ij": [
+    4,
+    3
+   ],
+   "safe_dist": 16
+  },
+  {
+   "start_ij": [
+    7,
+    4
+   ],
+   "goal_ij": [
+    7,
+    7
+   ],
+   "safe_dist": 21
+  },
+  {
+   "start_ij": [
+    2,
+    8
+   ],
+   "goal_ij": [
+    1,
+    3
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    4,
+    2
+   ],
+   "goal_ij": [
+    7,
+    2
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    5,
+    6
+   ],
+   "goal_ij": [
+    1,
+    3
+   ],
+   "safe_dist": 15
+  },
+  {
+   "start_ij": [
+    5,
+    8
+   ],
+   "goal_ij": [
+    3,
+    6
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    2,
+    5
+   ],
+   "goal_ij": [
+    3,
+    10
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    7,
+    3
+   ],
+   "goal_ij": [
+    7,
+    8
+   ],
+   "safe_dist": 21
+  },
+  {
+   "start_ij": [
+    1,
+    9
+   ],
+   "goal_ij": [
+    4,
+    8
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    6,
+    6
+   ],
+   "goal_ij": [
+    2,
+    6
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    2,
+    8
+   ],
+   "goal_ij": [
+    2,
+    6
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    2,
+    4
+   ],
+   "goal_ij": [
+    7,
+    4
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    6,
+    8
+   ],
+   "goal_ij": [
+    2,
+    9
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    6,
+    10
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    7,
+    3
+   ],
+   "goal_ij": [
+    4,
+    8
+   ],
+   "safe_dist": 18
+  },
+  {
+   "start_ij": [
+    6,
+    8
+   ],
+   "goal_ij": [
+    7,
+    1
+   ],
+   "safe_dist": 22
+  },
+  {
+   "start_ij": [
+    1,
+    3
+   ],
+   "goal_ij": [
+    4,
+    8
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    4,
+    1
+   ],
+   "goal_ij": [
+    2,
+    9
+   ],
+   "safe_dist": 14
+  },
+  {
+   "start_ij": [
+    4,
+    1
+   ],
+   "goal_ij": [
+    3,
+    9
+   ],
+   "safe_dist": 13
+  },
+  {
+   "start_ij": [
+    4,
+    2
+   ],
+   "goal_ij": [
+    7,
+    1
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    7,
+    1
+   ],
+   "goal_ij": [
+    5,
+    6
+   ],
+   "safe_dist": 27
+  },
+  {
+   "start_ij": [
+    6,
+    1
+   ],
+   "goal_ij": [
+    7,
+    8
+   ],
+   "safe_dist": 24
+  },
+  {
+   "start_ij": [
+    5,
+    6
+   ],
+   "goal_ij": [
+    3,
+    7
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    1,
+    4
+   ],
+   "goal_ij": [
+    4,
+    8
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    2,
+    5
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    1,
+    2
+   ],
+   "goal_ij": [
+    7,
+    2
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    7,
+    7
+   ],
+   "goal_ij": [
+    1,
+    10
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    7,
+    1
+   ],
+   "goal_ij": [
+    3,
+    9
+   ],
+   "safe_dist": 20
+  },
+  {
+   "start_ij": [
+    1,
+    2
+   ],
+   "goal_ij": [
+    7,
+    6
+   ],
+   "safe_dist": 14
+  },
+  {
+   "start_ij": [
+    7,
+    7
+   ],
+   "goal_ij": [
+    1,
+    2
+   ],
+   "safe_dist": 13
+  },
+  {
+   "start_ij": [
+    4,
+    10
+   ],
+   "goal_ij": [
+    7,
+    1
+   ],
+   "safe_dist": 22
+  },
+  {
+   "start_ij": [
+    6,
+    10
+   ],
+   "goal_ij": [
+    3,
+    9
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    7,
+    3
+   ],
+   "goal_ij": [
+    7,
+    1
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    1,
+    5
+   ],
+   "goal_ij": [
+    1,
+    1
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    1,
+    5
+   ],
+   "goal_ij": [
+    3,
+    7
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    2,
+    6
+   ],
+   "goal_ij": [
+    5,
+    8
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    4,
+    4
+   ],
+   "goal_ij": [
+    2,
+    8
+   ],
+   "safe_dist": 14
+  },
+  {
+   "start_ij": [
+    7,
+    7
+   ],
+   "goal_ij": [
+    6,
+    1
+   ],
+   "safe_dist": 25
+  },
+  {
+   "start_ij": [
+    5,
+    6
+   ],
+   "goal_ij": [
+    7,
+    7
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    6,
+    8
+   ],
+   "goal_ij": [
+    1,
+    9
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    1,
+    2
+   ],
+   "goal_ij": [
+    7,
+    3
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    3,
+    9
+   ],
+   "goal_ij": [
+    1,
+    3
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    4,
+    2
+   ],
+   "goal_ij": [
+    3,
+    7
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    4,
+    2
+   ],
+   "goal_ij": [
+    7,
+    10
+   ],
+   "safe_dist": 17
+  },
+  {
+   "start_ij": [
+    6,
+    1
+   ],
+   "goal_ij": [
+    6,
+    8
+   ],
+   "safe_dist": 23
+  },
+  {
+   "start_ij": [
+    1,
+    1
+   ],
+   "goal_ij": [
+    2,
+    9
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    7,
+    10
+   ],
+   "goal_ij": [
+    2,
+    8
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    4,
+    3
+   ],
+   "goal_ij": [
+    7,
+    3
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    5,
+    6
+   ],
+   "goal_ij": [
+    7,
+    4
+   ],
+   "safe_dist": 24
+  },
+  {
+   "start_ij": [
+    1,
+    10
+   ],
+   "goal_ij": [
+    4,
+    3
+   ],
+   "safe_dist": 16
+  },
+  {
+   "start_ij": [
+    5,
+    6
+   ],
+   "goal_ij": [
+    3,
+    6
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    4,
+    10
+   ],
+   "goal_ij": [
+    7,
+    10
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    6,
+    4
+   ],
+   "goal_ij": [
+    3,
+    2
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    1,
+    3
+   ],
+   "goal_ij": [
+    2,
+    2
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    2,
+    8
+   ],
+   "goal_ij": [
+    7,
+    3
+   ],
+   "safe_dist": 18
+  },
+  {
+   "start_ij": [
+    2,
+    8
+   ],
+   "goal_ij": [
+    7,
+    1
+   ],
+   "safe_dist": 20
+  },
+  {
+   "start_ij": [
+    2,
+    8
+   ],
+   "goal_ij": [
+    5,
+    10
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    4,
+    4
+   ],
+   "goal_ij": [
+    7,
+    8
+   ],
+   "safe_dist": 17
+  },
+  {
+   "start_ij": [
+    4,
+    8
+   ],
+   "goal_ij": [
+    7,
+    6
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    7,
+    8
+   ],
+   "goal_ij": [
+    6,
+    6
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    5,
+    6
+   ],
+   "goal_ij": [
+    7,
+    3
+   ],
+   "safe_dist": 25
+  },
+  {
+   "start_ij": [
+    7,
+    10
+   ],
+   "goal_ij": [
+    2,
+    6
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    4,
+    8
+   ],
+   "goal_ij": [
+    1,
+    9
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    1,
+    5
+   ],
+   "goal_ij": [
+    5,
+    10
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    1,
+    2
+   ],
+   "goal_ij": [
+    6,
+    4
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    7,
+    1
+   ],
+   "goal_ij": [
+    2,
+    2
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    5,
+    10
+   ],
+   "goal_ij": [
+    3,
+    8
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    7,
+    4
+   ],
+   "goal_ij": [
+    7,
+    6
+   ],
+   "safe_dist": 22
+  },
+  {
+   "start_ij": [
+    4,
+    10
+   ],
+   "goal_ij": [
+    4,
+    8
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    6,
+    1
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 23
+  },
+  {
+   "start_ij": [
+    6,
+    6
+   ],
+   "goal_ij": [
+    2,
+    4
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    6,
+    8
+   ],
+   "goal_ij": [
+    4,
+    4
+   ],
+   "safe_dist": 16
+  },
+  {
+   "start_ij": [
+    6,
+    6
+   ],
+   "goal_ij": [
+    4,
+    3
+   ],
+   "safe_dist": 19
+  },
+  {
+   "start_ij": [
+    2,
+    9
+   ],
+   "goal_ij": [
+    1,
+    4
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    4,
+    4
+   ],
+   "goal_ij": [
+    7,
+    10
+   ],
+   "safe_dist": 19
+  },
+  {
+   "start_ij": [
+    1,
+    2
+   ],
+   "goal_ij": [
+    4,
+    8
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    3,
+    10
+   ],
+   "goal_ij": [
+    1,
+    1
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    4,
+    4
+   ],
+   "goal_ij": [
+    6,
+    8
+   ],
+   "safe_dist": 16
+  },
+  {
+   "start_ij": [
+    6,
+    6
+   ],
+   "goal_ij": [
+    7,
+    10
+   ],
+   "safe_dist": 13
+  },
+  {
+   "start_ij": [
+    4,
+    4
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 16
+  },
+  {
+   "start_ij": [
+    7,
+    8
+   ],
+   "goal_ij": [
+    3,
+    2
+   ],
+   "safe_dist": 14
+  },
+  {
+   "start_ij": [
+    6,
+    10
+   ],
+   "goal_ij": [
+    2,
+    2
+   ],
+   "safe_dist": 14
+  },
+  {
+   "start_ij": [
+    3,
+    7
+   ],
+   "goal_ij": [
+    5,
+    10
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    4,
+    10
+   ],
+   "goal_ij": [
+    2,
+    4
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    5,
+    8
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    7,
+    6
+   ],
+   "goal_ij": [
+    5,
+    4
+   ],
+   "safe_dist": 20
+  },
+  {
+   "start_ij": [
+    7,
+    4
+   ],
+   "goal_ij": [
+    7,
+    8
+   ],
+   "safe_dist": 20
+  },
+  {
+   "start_ij": [
+    4,
+    8
+   ],
+   "goal_ij": [
+    6,
+    6
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    5,
+    10
+   ],
+   "goal_ij": [
+    3,
+    8
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    7,
+    7
+   ],
+   "goal_ij": [
+    1,
+    3
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    6,
+    1
+   ],
+   "goal_ij": [
+    6,
+    4
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    2,
+    8
+   ],
+   "goal_ij": [
+    1,
+    4
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    3,
+    2
+   ],
+   "goal_ij": [
+    3,
+    8
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    7,
+    10
+   ],
+   "goal_ij": [
+    7,
+    3
+   ],
+   "safe_dist": 23
+  },
+  {
+   "start_ij": [
+    2,
+    5
+   ],
+   "goal_ij": [
+    4,
+    1
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    5,
+    4
+   ],
+   "goal_ij": [
+    7,
+    6
+   ],
+   "safe_dist": 20
+  },
+  {
+   "start_ij": [
+    1,
+    9
+   ],
+   "goal_ij": [
+    6,
+    8
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    2,
+    8
+   ],
+   "goal_ij": [
+    1,
+    9
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    4,
+    10
+   ],
+   "goal_ij": [
+    1,
+    4
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    1,
+    9
+   ],
+   "goal_ij": [
+    1,
+    3
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    2,
+    4
+   ],
+   "goal_ij": [
+    7,
+    3
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    5,
+    10
+   ],
+   "goal_ij": [
+    5,
+    6
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    7,
+    10
+   ],
+   "goal_ij": [
+    4,
+    2
+   ],
+   "safe_dist": 17
+  },
+  {
+   "start_ij": [
+    1,
+    2
+   ],
+   "goal_ij": [
+    1,
+    10
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    2,
+    6
+   ],
+   "goal_ij": [
+    5,
+    10
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    3,
+    6
+   ],
+   "goal_ij": [
+    3,
+    2
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    1,
+    5
+   ],
+   "goal_ij": [
+    6,
+    1
+   ],
+   "safe_dist": 15
+  },
+  {
+   "start_ij": [
+    1,
+    2
+   ],
+   "goal_ij": [
+    4,
+    1
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    6,
+    6
+   ],
+   "goal_ij": [
+    4,
+    3
+   ],
+   "safe_dist": 19
+  },
+  {
+   "start_ij": [
+    2,
+    5
+   ],
+   "goal_ij": [
+    1,
+    4
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    1,
+    3
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    2,
+    8
+   ],
+   "goal_ij": [
+    2,
+    4
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    6,
+    4
+   ],
+   "goal_ij": [
+    6,
+    10
+   ],
+   "safe_dist": 20
+  },
+  {
+   "start_ij": [
+    7,
+    8
+   ],
+   "goal_ij": [
+    4,
+    2
+   ],
+   "safe_dist": 15
+  },
+  {
+   "start_ij": [
+    4,
+    3
+   ],
+   "goal_ij": [
+    7,
+    10
+   ],
+   "safe_dist": 18
+  },
+  {
+   "start_ij": [
+    4,
+    3
+   ],
+   "goal_ij": [
+    2,
+    2
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    2,
+    6
+   ],
+   "goal_ij": [
+    7,
+    8
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    1,
+    2
+   ],
+   "goal_ij": [
+    6,
+    10
+   ],
+   "safe_dist": 13
+  },
+  {
+   "start_ij": [
+    5,
+    8
+   ],
+   "goal_ij": [
+    4,
+    2
+   ],
+   "safe_dist": 13
+  },
+  {
+   "start_ij": [
+    3,
+    10
+   ],
+   "goal_ij": [
+    5,
+    4
+   ],
+   "safe_dist": 16
+  },
+  {
+   "start_ij": [
+    4,
+    2
+   ],
+   "goal_ij": [
+    7,
+    6
+   ],
+   "safe_dist": 17
+  },
+  {
+   "start_ij": [
+    7,
+    4
+   ],
+   "goal_ij": [
+    1,
+    3
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    4,
+    4
+   ],
+   "goal_ij": [
+    7,
+    2
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    1,
+    4
+   ],
+   "goal_ij": [
+    3,
+    8
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    4,
+    3
+   ],
+   "goal_ij": [
+    3,
+    2
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    6,
+    1
+   ],
+   "goal_ij": [
+    7,
+    10
+   ],
+   "safe_dist": 26
+  },
+  {
+   "start_ij": [
+    3,
+    7
+   ],
+   "goal_ij": [
+    6,
+    8
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    1,
+    5
+   ],
+   "goal_ij": [
+    4,
+    2
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    1,
+    1
+   ],
+   "goal_ij": [
+    3,
+    9
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    1,
+    1
+   ],
+   "goal_ij": [
+    7,
+    3
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    7,
+    8
+   ],
+   "goal_ij": [
+    1,
+    4
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    2,
+    9
+   ],
+   "goal_ij": [
+    6,
+    10
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    7,
+    8
+   ],
+   "goal_ij": [
+    6,
+    10
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    6,
+    1
+   ],
+   "goal_ij": [
+    3,
+    2
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    5,
+    4
+   ],
+   "goal_ij": [
+    6,
+    10
+   ],
+   "safe_dist": 19
+  },
+  {
+   "start_ij": [
+    6,
+    4
+   ],
+   "goal_ij": [
+    2,
+    5
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    3,
+    9
+   ],
+   "goal_ij": [
+    3,
+    7
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    6,
+    1
+   ],
+   "goal_ij": [
+    3,
+    9
+   ],
+   "safe_dist": 21
+  },
+  {
+   "start_ij": [
+    3,
+    9
+   ],
+   "goal_ij": [
+    4,
+    4
+   ],
+   "safe_dist": 14
+  },
+  {
+   "start_ij": [
+    4,
+    10
+   ],
+   "goal_ij": [
+    1,
+    5
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    7,
+    6
+   ],
+   "goal_ij": [
+    3,
+    9
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    2,
+    2
+   ],
+   "goal_ij": [
+    1,
+    1
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    3,
+    10
+   ],
+   "goal_ij": [
+    6,
+    6
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    2,
+    9
+   ],
+   "goal_ij": [
+    7,
+    2
+   ],
+   "safe_dist": 20
+  },
+  {
+   "start_ij": [
+    2,
+    4
+   ],
+   "goal_ij": [
+    1,
+    9
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    3,
+    8
+   ],
+   "goal_ij": [
+    6,
+    1
+   ],
+   "safe_dist": 20
+  },
+  {
+   "start_ij": [
+    2,
+    9
+   ],
+   "goal_ij": [
+    7,
+    1
+   ],
+   "safe_dist": 21
+  },
+  {
+   "start_ij": [
+    1,
+    1
+   ],
+   "goal_ij": [
+    7,
+    10
+   ],
+   "safe_dist": 15
+  },
+  {
+   "start_ij": [
+    1,
+    2
+   ],
+   "goal_ij": [
+    7,
+    2
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    1,
+    1
+   ],
+   "goal_ij": [
+    3,
+    9
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    2,
+    9
+   ],
+   "goal_ij": [
+    7,
+    10
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    5,
+    8
+   ],
+   "goal_ij": [
+    7,
+    8
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    3,
+    9
+   ],
+   "goal_ij": [
+    4,
+    3
+   ],
+   "safe_dist": 13
+  },
+  {
+   "start_ij": [
+    4,
+    3
+   ],
+   "goal_ij": [
+    6,
+    6
+   ],
+   "safe_dist": 19
+  },
+  {
+   "start_ij": [
+    4,
+    3
+   ],
+   "goal_ij": [
+    7,
+    6
+   ],
+   "safe_dist": 18
+  },
+  {
+   "start_ij": [
+    2,
+    4
+   ],
+   "goal_ij": [
+    4,
+    1
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    2,
+    6
+   ],
+   "goal_ij": [
+    7,
+    3
+   ],
+   "safe_dist": 14
+  },
+  {
+   "start_ij": [
+    1,
+    9
+   ],
+   "goal_ij": [
+    6,
+    1
+   ],
+   "safe_dist": 23
+  },
+  {
+   "start_ij": [
+    7,
+    6
+   ],
+   "goal_ij": [
+    2,
+    9
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    2,
+    8
+   ],
+   "goal_ij": [
+    6,
+    8
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    4,
+    10
+   ],
+   "goal_ij": [
+    4,
+    8
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    7,
+    4
+   ],
+   "goal_ij": [
+    1,
+    4
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    7,
+    6
+   ],
+   "goal_ij": [
+    1,
+    4
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    1,
+    1
+   ],
+   "goal_ij": [
+    3,
+    9
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    5,
+    8
+   ],
+   "goal_ij": [
+    3,
+    9
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    2,
+    9
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    7,
+    10
+   ],
+   "goal_ij": [
+    1,
+    9
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    2,
+    9
+   ],
+   "goal_ij": [
+    7,
+    7
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    2,
+    9
+   ],
+   "goal_ij": [
+    5,
+    10
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    3,
+    6
+   ],
+   "goal_ij": [
+    7,
+    1
+   ],
+   "safe_dist": 17
+  },
+  {
+   "start_ij": [
+    4,
+    10
+   ],
+   "goal_ij": [
+    7,
+    4
+   ],
+   "safe_dist": 19
+  },
+  {
+   "start_ij": [
+    5,
+    6
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    4,
+    2
+   ],
+   "goal_ij": [
+    1,
+    2
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    1,
+    9
+   ],
+   "goal_ij": [
+    6,
+    1
+   ],
+   "safe_dist": 23
+  },
+  {
+   "start_ij": [
+    5,
+    6
+   ],
+   "goal_ij": [
+    4,
+    8
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    1,
+    5
+   ],
+   "goal_ij": [
+    7,
+    1
+   ],
+   "safe_dist": 14
+  },
+  {
+   "start_ij": [
+    6,
+    10
+   ],
+   "goal_ij": [
+    4,
+    4
+   ],
+   "safe_dist": 18
+  },
+  {
+   "start_ij": [
+    2,
+    6
+   ],
+   "goal_ij": [
+    7,
+    1
+   ],
+   "safe_dist": 16
+  },
+  {
+   "start_ij": [
+    4,
+    3
+   ],
+   "goal_ij": [
+    7,
+    10
+   ],
+   "safe_dist": 18
+  },
+  {
+   "start_ij": [
+    2,
+    8
+   ],
+   "goal_ij": [
+    3,
+    6
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    6,
+    10
+   ],
+   "goal_ij": [
+    2,
+    2
+   ],
+   "safe_dist": 14
+  },
+  {
+   "start_ij": [
+    3,
+    2
+   ],
+   "goal_ij": [
+    3,
+    8
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    6,
+    4
+   ],
+   "goal_ij": [
+    6,
+    6
+   ],
+   "safe_dist": 22
+  },
+  {
+   "start_ij": [
+    6,
+    10
+   ],
+   "goal_ij": [
+    3,
+    10
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    5,
+    4
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 17
+  },
+  {
+   "start_ij": [
+    6,
+    8
+   ],
+   "goal_ij": [
+    1,
+    9
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    3,
+    2
+   ],
+   "goal_ij": [
+    6,
+    4
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    2,
+    4
+   ],
+   "goal_ij": [
+    2,
+    8
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    7,
+    10
+   ],
+   "goal_ij": [
+    2,
+    4
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    7,
+    10
+   ],
+   "goal_ij": [
+    7,
+    3
+   ],
+   "safe_dist": 23
+  },
+  {
+   "start_ij": [
+    1,
+    10
+   ],
+   "goal_ij": [
+    4,
+    8
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    5,
+    4
+   ],
+   "goal_ij": [
+    7,
+    4
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    7,
+    7
+   ],
+   "goal_ij": [
+    1,
+    4
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    2,
+    2
+   ],
+   "goal_ij": [
+    6,
+    1
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    2,
+    4
+   ],
+   "goal_ij": [
+    3,
+    2
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    4,
+    10
+   ],
+   "goal_ij": [
+    2,
+    2
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    7,
+    10
+   ],
+   "goal_ij": [
+    5,
+    10
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    2,
+    5
+   ],
+   "goal_ij": [
+    3,
+    7
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    5,
+    8
+   ],
+   "goal_ij": [
+    3,
+    2
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    5,
+    6
+   ],
+   "goal_ij": [
+    7,
+    7
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    3,
+    7
+   ],
+   "goal_ij": [
+    2,
+    4
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    2,
+    9
+   ],
+   "goal_ij": [
+    4,
+    3
+   ],
+   "safe_dist": 14
+  },
+  {
+   "start_ij": [
+    4,
+    8
+   ],
+   "goal_ij": [
+    1,
+    2
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    5,
+    8
+   ],
+   "goal_ij": [
+    1,
+    10
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    5,
+    6
+   ],
+   "goal_ij": [
+    7,
+    4
+   ],
+   "safe_dist": 24
+  },
+  {
+   "start_ij": [
+    2,
+    4
+   ],
+   "goal_ij": [
+    6,
+    10
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    1,
+    2
+   ],
+   "goal_ij": [
+    4,
+    8
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    5,
+    10
+   ],
+   "goal_ij": [
+    2,
+    5
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    6,
+    8
+   ],
+   "goal_ij": [
+    4,
+    8
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    3,
+    9
+   ],
+   "goal_ij": [
+    1,
+    1
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    1,
+    9
+   ],
+   "goal_ij": [
+    6,
+    1
+   ],
+   "safe_dist": 23
+  },
+  {
+   "start_ij": [
+    3,
+    9
+   ],
+   "goal_ij": [
+    6,
+    4
+   ],
+   "safe_dist": 16
+  },
+  {
+   "start_ij": [
+    7,
+    8
+   ],
+   "goal_ij": [
+    5,
+    8
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    6,
+    6
+   ],
+   "goal_ij": [
+    5,
+    4
+   ],
+   "safe_dist": 21
+  },
+  {
+   "start_ij": [
+    2,
+    9
+   ],
+   "goal_ij": [
+    1,
+    4
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    5,
+    4
+   ],
+   "goal_ij": [
+    2,
+    6
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    1,
+    9
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    5,
+    4
+   ],
+   "goal_ij": [
+    3,
+    8
+   ],
+   "safe_dist": 14
+  },
+  {
+   "start_ij": [
+    5,
+    6
+   ],
+   "goal_ij": [
+    7,
+    10
+   ],
+   "safe_dist": 14
+  },
+  {
+   "start_ij": [
+    1,
+    3
+   ],
+   "goal_ij": [
+    1,
+    10
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    3,
+    7
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    7,
+    6
+   ],
+   "goal_ij": [
+    1,
+    9
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    2,
+    2
+   ],
+   "goal_ij": [
+    6,
+    4
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    3,
+    9
+   ],
+   "goal_ij": [
+    7,
+    4
+   ],
+   "safe_dist": 17
+  },
+  {
+   "start_ij": [
+    2,
+    8
+   ],
+   "goal_ij": [
+    3,
+    6
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    2,
+    9
+   ],
+   "goal_ij": [
+    2,
+    6
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    2,
+    9
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    7,
+    3
+   ],
+   "goal_ij": [
+    4,
+    2
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    7,
+    4
+   ],
+   "goal_ij": [
+    2,
+    6
+   ],
+   "safe_dist": 13
+  },
+  {
+   "start_ij": [
+    2,
+    5
+   ],
+   "goal_ij": [
+    1,
+    4
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    5,
+    6
+   ],
+   "goal_ij": [
+    1,
+    1
+   ],
+   "safe_dist": 17
+  },
+  {
+   "start_ij": [
+    2,
+    2
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    3,
+    10
+   ],
+   "goal_ij": [
+    2,
+    4
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    4,
+    3
+   ],
+   "goal_ij": [
+    7,
+    8
+   ],
+   "safe_dist": 16
+  },
+  {
+   "start_ij": [
+    7,
+    10
+   ],
+   "goal_ij": [
+    1,
+    5
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    6,
+    6
+   ],
+   "goal_ij": [
+    3,
+    10
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    4,
+    1
+   ],
+   "goal_ij": [
+    3,
+    8
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    7,
+    2
+   ],
+   "goal_ij": [
+    2,
+    5
+   ],
+   "safe_dist": 14
+  },
+  {
+   "start_ij": [
+    4,
+    10
+   ],
+   "goal_ij": [
+    6,
+    6
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    3,
+    9
+   ],
+   "goal_ij": [
+    5,
+    8
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    1,
+    5
+   ],
+   "goal_ij": [
+    6,
+    4
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    2,
+    9
+   ],
+   "goal_ij": [
+    1,
+    4
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    2,
+    9
+   ],
+   "goal_ij": [
+    3,
+    6
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    5,
+    8
+   ],
+   "goal_ij": [
+    4,
+    3
+   ],
+   "safe_dist": 14
+  },
+  {
+   "start_ij": [
+    7,
+    1
+   ],
+   "goal_ij": [
+    3,
+    9
+   ],
+   "safe_dist": 20
+  },
+  {
+   "start_ij": [
+    7,
+    4
+   ],
+   "goal_ij": [
+    1,
+    2
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    3,
+    2
+   ],
+   "goal_ij": [
+    2,
+    4
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    3,
+    8
+   ],
+   "goal_ij": [
+    7,
+    7
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    3,
+    9
+   ],
+   "goal_ij": [
+    7,
+    2
+   ],
+   "safe_dist": 19
+  },
+  {
+   "start_ij": [
+    1,
+    1
+   ],
+   "goal_ij": [
+    7,
+    1
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    6,
+    8
+   ],
+   "goal_ij": [
+    3,
+    8
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    1,
+    2
+   ],
+   "goal_ij": [
+    4,
+    1
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    1,
+    10
+   ],
+   "goal_ij": [
+    5,
+    10
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    4,
+    8
+   ],
+   "goal_ij": [
+    7,
+    2
+   ],
+   "safe_dist": 19
+  },
+  {
+   "start_ij": [
+    6,
+    1
+   ],
+   "goal_ij": [
+    6,
+    6
+   ],
+   "safe_dist": 27
+  },
+  {
+   "start_ij": [
+    7,
+    2
+   ],
+   "goal_ij": [
+    6,
+    1
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    3,
+    8
+   ],
+   "goal_ij": [
+    7,
+    6
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    4,
+    8
+   ],
+   "goal_ij": [
+    7,
+    1
+   ],
+   "safe_dist": 20
+  },
+  {
+   "start_ij": [
+    1,
+    5
+   ],
+   "goal_ij": [
+    2,
+    2
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    4,
+    4
+   ],
+   "goal_ij": [
+    6,
+    6
+   ],
+   "safe_dist": 20
+  },
+  {
+   "start_ij": [
+    7,
+    7
+   ],
+   "goal_ij": [
+    1,
+    4
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    7,
+    3
+   ],
+   "goal_ij": [
+    3,
+    9
+   ],
+   "safe_dist": 18
+  },
+  {
+   "start_ij": [
+    7,
+    7
+   ],
+   "goal_ij": [
+    3,
+    8
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    7,
+    6
+   ],
+   "goal_ij": [
+    2,
+    4
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    3,
+    6
+   ],
+   "goal_ij": [
+    7,
+    7
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    7,
+    10
+   ],
+   "goal_ij": [
+    1,
+    4
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    1,
+    10
+   ],
+   "goal_ij": [
+    1,
+    1
+   ],
+   "safe_dist": 13
+  },
+  {
+   "start_ij": [
+    7,
+    7
+   ],
+   "goal_ij": [
+    3,
+    2
+   ],
+   "safe_dist": 15
+  },
+  {
+   "start_ij": [
+    4,
+    4
+   ],
+   "goal_ij": [
+    7,
+    10
+   ],
+   "safe_dist": 19
+  },
+  {
+   "start_ij": [
+    7,
+    2
+   ],
+   "goal_ij": [
+    2,
+    8
+   ],
+   "safe_dist": 19
+  },
+  {
+   "start_ij": [
+    3,
+    7
+   ],
+   "goal_ij": [
+    7,
+    1
+   ],
+   "safe_dist": 18
+  },
+  {
+   "start_ij": [
+    4,
+    2
+   ],
+   "goal_ij": [
+    2,
+    2
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    7,
+    7
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    7,
+    3
+   ],
+   "goal_ij": [
+    7,
+    10
+   ],
+   "safe_dist": 23
+  },
+  {
+   "start_ij": [
+    4,
+    4
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 16
+  },
+  {
+   "start_ij": [
+    5,
+    10
+   ],
+   "goal_ij": [
+    7,
+    10
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    3,
+    10
+   ],
+   "goal_ij": [
+    7,
+    2
+   ],
+   "safe_dist": 20
+  },
+  {
+   "start_ij": [
+    2,
+    8
+   ],
+   "goal_ij": [
+    6,
+    8
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    1,
+    5
+   ],
+   "goal_ij": [
+    7,
+    4
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    3,
+    6
+   ],
+   "goal_ij": [
+    5,
+    6
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    1,
+    9
+   ],
+   "goal_ij": [
+    3,
+    6
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    1,
+    5
+   ],
+   "goal_ij": [
+    4,
+    4
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    7,
+    10
+   ],
+   "goal_ij": [
+    2,
+    5
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    2,
+    8
+   ],
+   "goal_ij": [
+    6,
+    8
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    2,
+    5
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    1,
+    2
+   ],
+   "goal_ij": [
+    5,
+    10
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    3,
+    2
+   ],
+   "goal_ij": [
+    6,
+    6
+   ],
+   "safe_dist": 17
+  },
+  {
+   "start_ij": [
+    7,
+    1
+   ],
+   "goal_ij": [
+    1,
+    5
+   ],
+   "safe_dist": 14
+  },
+  {
+   "start_ij": [
+    2,
+    9
+   ],
+   "goal_ij": [
+    5,
+    6
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    2,
+    2
+   ],
+   "goal_ij": [
+    3,
+    9
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    3,
+    6
+   ],
+   "goal_ij": [
+    5,
+    4
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    6,
+    6
+   ],
+   "goal_ij": [
+    6,
+    1
+   ],
+   "safe_dist": 27
+  },
+  {
+   "start_ij": [
+    3,
+    2
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 13
+  },
+  {
+   "start_ij": [
+    6,
+    10
+   ],
+   "goal_ij": [
+    6,
+    4
+   ],
+   "safe_dist": 20
+  },
+  {
+   "start_ij": [
+    6,
+    10
+   ],
+   "goal_ij": [
+    4,
+    3
+   ],
+   "safe_dist": 17
+  },
+  {
+   "start_ij": [
+    4,
+    10
+   ],
+   "goal_ij": [
+    4,
+    1
+   ],
+   "safe_dist": 15
+  },
+  {
+   "start_ij": [
+    5,
+    4
+   ],
+   "goal_ij": [
+    2,
+    9
+   ],
+   "safe_dist": 16
+  },
+  {
+   "start_ij": [
+    4,
+    1
+   ],
+   "goal_ij": [
+    2,
+    5
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    4,
+    3
+   ],
+   "goal_ij": [
+    6,
+    1
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    6,
+    8
+   ],
+   "goal_ij": [
+    6,
+    1
+   ],
+   "safe_dist": 23
+  },
+  {
+   "start_ij": [
+    2,
+    2
+   ],
+   "goal_ij": [
+    2,
+    4
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    3,
+    7
+   ],
+   "goal_ij": [
+    7,
+    8
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    1,
+    2
+   ],
+   "goal_ij": [
+    5,
+    10
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    2,
+    9
+   ],
+   "goal_ij": [
+    4,
+    4
+   ],
+   "safe_dist": 15
+  },
+  {
+   "start_ij": [
+    1,
+    4
+   ],
+   "goal_ij": [
+    7,
+    2
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    7,
+    3
+   ],
+   "goal_ij": [
+    4,
+    2
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    6,
+    8
+   ],
+   "goal_ij": [
+    4,
+    1
+   ],
+   "safe_dist": 15
+  },
+  {
+   "start_ij": [
+    6,
+    4
+   ],
+   "goal_ij": [
+    2,
+    6
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    3,
+    2
+   ],
+   "goal_ij": [
+    1,
+    10
+   ],
+   "safe_dist": 14
+  },
+  {
+   "start_ij": [
+    4,
+    1
+   ],
+   "goal_ij": [
+    6,
+    1
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    6,
+    8
+   ],
+   "goal_ij": [
+    7,
+    2
+   ],
+   "safe_dist": 21
+  },
+  {
+   "start_ij": [
+    2,
+    4
+   ],
+   "goal_ij": [
+    5,
+    10
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    2,
+    8
+   ],
+   "goal_ij": [
+    3,
+    7
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    3,
+    7
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    4,
+    10
+   ],
+   "goal_ij": [
+    4,
+    8
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    1,
+    3
+   ],
+   "goal_ij": [
+    7,
+    7
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    7,
+    2
+   ],
+   "goal_ij": [
+    3,
+    8
+   ],
+   "safe_dist": 18
+  },
+  {
+   "start_ij": [
+    4,
+    10
+   ],
+   "goal_ij": [
+    1,
+    10
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    5,
+    6
+   ],
+   "goal_ij": [
+    7,
+    3
+   ],
+   "safe_dist": 25
+  },
+  {
+   "start_ij": [
+    7,
+    6
+   ],
+   "goal_ij": [
+    7,
+    4
+   ],
+   "safe_dist": 22
+  },
+  {
+   "start_ij": [
+    6,
+    4
+   ],
+   "goal_ij": [
+    2,
+    4
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    2,
+    2
+   ],
+   "goal_ij": [
+    5,
+    6
+   ],
+   "safe_dist": 17
+  },
+  {
+   "start_ij": [
+    1,
+    3
+   ],
+   "goal_ij": [
+    6,
+    10
+   ],
+   "safe_dist": 12
+  },
+  {
+   "start_ij": [
+    2,
+    2
+   ],
+   "goal_ij": [
+    5,
+    4
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    5,
+    6
+   ],
+   "goal_ij": [
+    2,
+    4
+   ],
+   "safe_dist": 13
+  },
+  {
+   "start_ij": [
+    3,
+    8
+   ],
+   "goal_ij": [
+    1,
+    5
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    7,
+    10
+   ],
+   "goal_ij": [
+    4,
+    3
+   ],
+   "safe_dist": 18
+  },
+  {
+   "start_ij": [
+    1,
+    10
+   ],
+   "goal_ij": [
+    7,
+    1
+   ],
+   "safe_dist": 23
+  },
+  {
+   "start_ij": [
+    6,
+    6
+   ],
+   "goal_ij": [
+    2,
+    5
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    3,
+    6
+   ],
+   "goal_ij": [
+    1,
+    4
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    1,
+    3
+   ],
+   "goal_ij": [
+    2,
+    4
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    4,
+    1
+   ],
+   "goal_ij": [
+    1,
+    3
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    6,
+    6
+   ],
+   "goal_ij": [
+    6,
+    8
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    6,
+    10
+   ],
+   "goal_ij": [
+    3,
+    8
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    3,
+    10
+   ],
+   "goal_ij": [
+    2,
+    9
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    2,
+    2
+   ],
+   "goal_ij": [
+    2,
+    8
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    6,
+    4
+   ],
+   "goal_ij": [
+    3,
+    7
+   ],
+   "safe_dist": 14
+  },
+  {
+   "start_ij": [
+    7,
+    10
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    5,
+    8
+   ],
+   "goal_ij": [
+    4,
+    4
+   ],
+   "safe_dist": 15
+  },
+  {
+   "start_ij": [
+    6,
+    10
+   ],
+   "goal_ij": [
+    3,
+    6
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    5,
+    4
+   ],
+   "goal_ij": [
+    5,
+    6
+   ],
+   "safe_dist": 22
+  },
+  {
+   "start_ij": [
+    7,
+    3
+   ],
+   "goal_ij": [
+    5,
+    10
+   ],
+   "safe_dist": 21
+  },
+  {
+   "start_ij": [
+    5,
+    4
+   ],
+   "goal_ij": [
+    4,
+    8
+   ],
+   "safe_dist": 15
+  },
+  {
+   "start_ij": [
+    1,
+    3
+   ],
+   "goal_ij": [
+    3,
+    8
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    3,
+    2
+   ],
+   "goal_ij": [
+    5,
+    6
+   ],
+   "safe_dist": 18
+  },
+  {
+   "start_ij": [
+    3,
+    2
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 13
+  },
+  {
+   "start_ij": [
+    4,
+    2
+   ],
+   "goal_ij": [
+    3,
+    6
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    4,
+    3
+   ],
+   "goal_ij": [
+    2,
+    9
+   ],
+   "safe_dist": 14
+  },
+  {
+   "start_ij": [
+    2,
+    5
+   ],
+   "goal_ij": [
+    4,
+    4
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    7,
+    10
+   ],
+   "goal_ij": [
+    5,
+    4
+   ],
+   "safe_dist": 20
+  },
+  {
+   "start_ij": [
+    7,
+    4
+   ],
+   "goal_ij": [
+    3,
+    8
+   ],
+   "safe_dist": 16
+  },
+  {
+   "start_ij": [
+    3,
+    9
+   ],
+   "goal_ij": [
+    4,
+    8
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    4,
+    8
+   ],
+   "goal_ij": [
+    7,
+    10
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    2,
+    2
+   ],
+   "goal_ij": [
+    3,
+    9
+   ],
+   "safe_dist": 10
+  },
+  {
+   "start_ij": [
+    2,
+    4
+   ],
+   "goal_ij": [
+    7,
+    2
+   ],
+   "safe_dist": 13
+  },
+  {
+   "start_ij": [
+    4,
+    8
+   ],
+   "goal_ij": [
+    1,
+    4
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    2,
+    2
+   ],
+   "goal_ij": [
+    7,
+    3
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    3,
+    10
+   ],
+   "goal_ij": [
+    7,
+    7
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    1,
+    4
+   ],
+   "goal_ij": [
+    2,
+    6
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    4,
+    4
+   ],
+   "goal_ij": [
+    1,
+    1
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    3,
+    8
+   ],
+   "goal_ij": [
+    4,
+    2
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    2,
+    5
+   ],
+   "goal_ij": [
+    2,
+    2
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    7,
+    6
+   ],
+   "goal_ij": [
+    7,
+    8
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    4,
+    3
+   ],
+   "goal_ij": [
+    7,
+    4
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    4,
+    2
+   ],
+   "goal_ij": [
+    7,
+    8
+   ],
+   "safe_dist": 15
+  },
+  {
+   "start_ij": [
+    1,
+    2
+   ],
+   "goal_ij": [
+    5,
+    4
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    1,
+    2
+   ],
+   "goal_ij": [
+    4,
+    3
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    7,
+    4
+   ],
+   "goal_ij": [
+    7,
+    1
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    2,
+    4
+   ],
+   "goal_ij": [
+    5,
+    8
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    2,
+    2
+   ],
+   "goal_ij": [
+    2,
+    6
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    3,
+    9
+   ],
+   "goal_ij": [
+    7,
+    7
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    5,
+    10
+   ],
+   "goal_ij": [
+    3,
+    10
+   ],
+   "safe_dist": 2
+  },
+  {
+   "start_ij": [
+    2,
+    4
+   ],
+   "goal_ij": [
+    6,
+    8
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    4,
+    10
+   ],
+   "goal_ij": [
+    4,
+    3
+   ],
+   "safe_dist": 15
+  },
+  {
+   "start_ij": [
+    5,
+    8
+   ],
+   "goal_ij": [
+    2,
+    2
+   ],
+   "safe_dist": 11
+  },
+  {
+   "start_ij": [
+    7,
+    6
+   ],
+   "goal_ij": [
+    2,
+    9
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    4,
+    2
+   ],
+   "goal_ij": [
+    4,
+    10
+   ],
+   "safe_dist": 14
+  },
+  {
+   "start_ij": [
+    2,
+    2
+   ],
+   "goal_ij": [
+    1,
+    10
+   ],
+   "safe_dist": 13
+  },
+  {
+   "start_ij": [
+    4,
+    1
+   ],
+   "goal_ij": [
+    1,
+    1
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    5,
+    4
+   ],
+   "goal_ij": [
+    3,
+    10
+   ],
+   "safe_dist": 16
+  },
+  {
+   "start_ij": [
+    2,
+    6
+   ],
+   "goal_ij": [
+    6,
+    8
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    3,
+    2
+   ],
+   "goal_ij": [
+    5,
+    4
+   ],
+   "safe_dist": 4
+  },
+  {
+   "start_ij": [
+    2,
+    4
+   ],
+   "goal_ij": [
+    3,
+    2
+   ],
+   "safe_dist": 5
+  },
+  {
+   "start_ij": [
+    5,
+    6
+   ],
+   "goal_ij": [
+    6,
+    4
+   ],
+   "safe_dist": 23
+  },
+  {
+   "start_ij": [
+    5,
+    6
+   ],
+   "goal_ij": [
+    4,
+    2
+   ],
+   "safe_dist": 19
+  },
+  {
+   "start_ij": [
+    2,
+    6
+   ],
+   "goal_ij": [
+    7,
+    10
+   ],
+   "safe_dist": 9
+  },
+  {
+   "start_ij": [
+    7,
+    6
+   ],
+   "goal_ij": [
+    6,
+    8
+   ],
+   "safe_dist": 3
+  },
+  {
+   "start_ij": [
+    2,
+    9
+   ],
+   "goal_ij": [
+    7,
+    1
+   ],
+   "safe_dist": 21
+  },
+  {
+   "start_ij": [
+    4,
+    10
+   ],
+   "goal_ij": [
+    2,
+    6
+   ],
+   "safe_dist": 6
+  },
+  {
+   "start_ij": [
+    6,
+    8
+   ],
+   "goal_ij": [
+    1,
+    10
+   ],
+   "safe_dist": 7
+  },
+  {
+   "start_ij": [
+    4,
+    10
+   ],
+   "goal_ij": [
+    2,
+    4
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    1,
+    4
+   ],
+   "goal_ij": [
+    3,
+    10
+   ],
+   "safe_dist": 8
+  },
+  {
+   "start_ij": [
+    3,
+    10
+   ],
+   "goal_ij": [
+    4,
+    3
+   ],
+   "safe_dist": 14
+  }
+ ]
+}

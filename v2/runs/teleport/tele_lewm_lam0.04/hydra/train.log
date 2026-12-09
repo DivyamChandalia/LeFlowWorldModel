@@ -1,0 +1,4 @@
+[2026-12-06 00:47:30,235][root][INFO] - Cached 'action' from '/dev/shm/stablewm/datasets/pointmaze_teleport_train.h5'
+[2026-12-06 00:47:30,283][root][INFO] - Cached 'proprio' from '/dev/shm/stablewm/datasets/pointmaze_teleport_train.h5'
+[2026-12-06 00:47:30,324][root][INFO] - Cached 'state' from '/dev/shm/stablewm/datasets/pointmaze_teleport_train.h5'
+[2026-12-06 00:47:34,952][gcsfs][INFO] - gcsfs experimental features enabled via GCSFS_EXPERIMENTAL_ZB_HNS_SUPPORT.

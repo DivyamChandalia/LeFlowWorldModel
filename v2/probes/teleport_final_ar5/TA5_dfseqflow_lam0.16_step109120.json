@@ -1,0 +1,50 @@
+{
+ "model": "TA5_dfseqflow_lam0.16_step109120",
+ "checkpoint": "/media/beegfs-new/users/divyam.c/personal/LeFlowWorldModel/home/.stable_worldmodel/fmjepa_ckpt/TA5_dfseqflow_lam0.16_step109120.pt",
+ "arm": "DF seq-flow",
+ "lambda": 0.16,
+ "probe": {
+  "c": 0.5,
+  "alpha": 0.0001
+ },
+ "r2_ordinary": 0.9999930637480642,
+ "err_ordinary": 0.017624717990854476,
+ "r2_landing": 0.9999987481965528,
+ "err_landing": 0.015577906365991642,
+ "n_ordinary": 4000,
+ "n_landing": 1421,
+ "score": 0.9999959059723085,
+ "branching": {
+  "unmasked": {
+   "windows": 1222,
+   "samples_per_window": 16,
+   "valid": 0.9608735679214403,
+   "coverage_mean": 2.9779050736497545,
+   "windows_2plus_exits": 0.9983633387888707,
+   "es_ratio": 1.3800147172249768,
+   "exit_share_of_valid": [
+    0.36062170649917497,
+    0.2930217703731304,
+    0.34635652312769466
+   ],
+   "es_mean": 10.199911802523873,
+   "copy_mean": 20.790184020996094,
+   "es_over_mean_copy": 0.4906119057062188,
+   "exit_share_tv": 0.03349214124716421,
+   "true_exit_share": [
+    0.3453355155482815,
+    0.3265139116202946,
+    0.3281505728314239
+   ]
+  }
+ },
+ "branching_primary": "unmasked",
+ "data_file": "pointmaze_teleport_ar5_train.h5",
+ "windows_from": "val",
+ "true_exit_counts": [
+  422,
+  399,
+  401
+ ],
+ "sec": 22.728736877441406
+}

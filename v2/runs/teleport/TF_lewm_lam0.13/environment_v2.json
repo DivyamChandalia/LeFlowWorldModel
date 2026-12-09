@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-12-06T11:10:42.734090",
+  "python": {
+    "version": "3.11.14 (main, Feb 12 2026, 00:42:50) [Clang 21.1.4 ]",
+    "version_info": {
+      "major": 3,
+      "minor": 11,
+      "micro": 14
+    },
+    "executable": "/media/beegfs-new/users/divyam.c/personal/LeFlowWorldModel/.venv/bin/python",
+    "prefix": "/media/beegfs-new/users/divyam.c/personal/LeFlowWorldModel/.venv"
+  },
+  "system": {
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "system": "Linux",
+    "release": "6.8.0-124-generic",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "hostname": "impel-down-qjcqb"
+  },
+  "packages": {
+    "pip_freeze": "Error getting pip freeze: Command '['/media/beegfs-new/users/divyam.c/personal/LeFlowWorldModel/.venv/bin/python', '-m', 'pip', 'freeze']' returned non-zero exit status 1.",
+    "key_packages": {},
+    "total_packages": 0
+  },
+  "cuda": {
+    "nvidia_smi_output": "NVIDIA H100 80GB HBM3, 615.71.09, 81559 MiB",
+    "driver_version": "615.71.09"
+  },
+  "git": {
+    "commit_hash": "8edfeb336732b5f3ce7b8b210d0ba370a09e2cac",
+    "branch": "main",
+    "has_uncommitted_changes": true,
+    "uncommitted_changes": "M train.py\n?? __pycache__/\n?? config/train/data/teleport.yaml\n?? outputs/",
+    "remote_url": "https://github.com/lucas-maes/le-wm"
+  },
+  "slurm": null,
+  "environment_variables": {
+    "NCCL_VERSION": "2.28.3-1",
+    "CUDA_VERSION": "13.0.2",
+    "CUDA_MPS_PIPE_DIRECTORY": "/tmp/mps-pipe",
+    "CUDA_MPS_LOG_DIRECTORY": "/tmp/mps-log",
+    "LD_LIBRARY_PATH": "/media/beegfs-new/users/divyam.c/personal/LeFlowWorldModel/.venv/lib/python3.11/site-packages/cv2/../../lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64",
+    "PATH": "/media/beegfs-new/users/divyam.c/personal/LeFlowWorldModel/.venv/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+  }
+}

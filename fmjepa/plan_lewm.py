@@ -7,6 +7,8 @@ common random numbers: one fixed draw shared by every CEM candidate, so candidat
 Export:  python fmjepa/plan_lewm.py export <run_name>
   -> ~/.stable_worldmodel/checkpoints/fmplan_<run_name>/{weights.pt, config.json}
 Eval:    python eval.py policy=fmplan_<run_name>/weights.pt eval.img_size=112
+         (v2 Push-T models are 224 px, eval.py's default: cd external/le-wm && PYTHONPATH=<repo>
+          python eval.py --config-name=pusht.yaml policy=fmplan_<run_name>/weights.pt +cache_dir=null)
 """
 import json
 import sys
@@ -25,9 +27,11 @@ from lewm_fm import LeWMFM, hist_ctx, make_data, recalib_bn  # noqa: E402
 class LeWMFMPlan(JEPA):
     def __init__(self, enc="det", pred="det", H=3, K_enc=2, K_pred=4, seed=0, A=2, head="mlp", share=True,
                  df=False, tau_ctx=1.0, shortcut=False, enc_zero=False, pred_direct=False, flow_depth=4,
-                 n_samples=1, beta=0.0, cost_mode="last", act_ada=False):
+                 n_samples=1, beta=0.0, cost_mode="last", act_ada=False, img=112):
+        # img: the ViT's input size (v2 Push-T models: 224 px, LeWM's own data; v1 and teleport: 112) -- it sets the
+        # size of the position-embedding table, so it must match the checkpoint (configs without it: 112, as before)
         m = LeWMFM(enc, pred, H=H, K_enc=K_enc, K_pred=K_pred, A=A, head=head, share=share, df=df,
-                   shortcut=shortcut, pred_direct=pred_direct, flow_depth=flow_depth)
+                   shortcut=shortcut, pred_direct=pred_direct, flow_depth=flow_depth, img=img, grad_ckpt=False)
         self.pred_direct = pred_direct
         self.H_ctx = H  # history slots the predictor was trained with
         self.act_ada = act_ada  # seq head: [z, E(a)] history tokens (per-token action AdaLN)
@@ -144,12 +148,14 @@ def export(run, K_pred=None, n_samples=1, beta=0.0, name=None, cost_mode="last")
            "shortcut": a.get("shortcut", False), "enc_zero": a.get("enc_zero", False),
            "pred_direct": a.get("pred_direct", False), "flow_depth": a.get("flow_depth", 4),
            "n_samples": n_samples, "beta": beta, "cost_mode": cost_mode, "act_ada": bool(a.get("seq_act_ada", False))}
+    data = make_data(a.get("data", "pusht"), a["H"])
+    cfg["img"] = getattr(data, "img", 112)  # the size the model was trained at (lewm_fm.py: img=data.img)
     out = Path.home() / f".stable_worldmodel/checkpoints/fmplan_{name or run}"
     out.mkdir(parents=True, exist_ok=True)
     (out / "config.json").write_text(json.dumps(cfg, indent=1))
-    data = make_data(a.get("data", "pusht"), a["H"])
     m = LeWMFM(a["enc"], a["pred"], H=a["H"], K_enc=a["K_enc"], K_pred=a["K_pred"], A=getattr(data, "A", 2),
-               head=a.get("flow_head", "mlp"), share=not a.get("unshared", False), df=a.get("df", False), shortcut=a.get("shortcut", False), pred_direct=a.get("pred_direct", False), flow_depth=a.get("flow_depth", 4))
+               head=a.get("flow_head", "mlp"), share=not a.get("unshared", False), df=a.get("df", False), shortcut=a.get("shortcut", False), pred_direct=a.get("pred_direct", False), flow_depth=a.get("flow_depth", 4),
+               img=cfg["img"], grad_ckpt=False)
     m.load_state_dict(ck["model"])
     m.enc_zero = a.get("enc_zero", False)
     recalib_bn(m.cuda(), data, "cuda")  # precise BN (older ckpts were saved with lagging EMA stats)

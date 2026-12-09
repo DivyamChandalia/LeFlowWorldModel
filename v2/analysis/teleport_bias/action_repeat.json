@@ -1,0 +1,40 @@
+{
+ "pusht_expert_train": {
+  "rows": 2336736,
+  "consecutive_pairs": 2318051,
+  "frac_consecutive_identical": 0.0,
+  "frac_consecutive_within_1pct": 0.0008105947625828767,
+  "median_abs_change": 0.06288818269968033,
+  "median_abs_action": 0.1801726520061493,
+  "run_length_hist_first_200k_pairs": {
+   "1": 200001,
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "run_length_max": 1,
+  "has_episode_idx": true
+ },
+ "pointmaze_teleport_train": {
+  "rows": 2006000,
+  "consecutive_pairs": 2000000,
+  "frac_consecutive_identical": 0.0004615,
+  "frac_consecutive_within_1pct": 0.0018375,
+  "median_abs_change": 1.000857189297676,
+  "median_abs_action": 1.0,
+  "run_length_hist_first_200k_pairs": {
+   "1": 199795,
+   "2": 92,
+   "3": 6,
+   "4": 1,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "run_length_max": 4,
+  "has_episode_idx": true
+ }
+}

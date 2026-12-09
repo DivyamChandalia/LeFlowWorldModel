@@ -1,0 +1,51 @@
+{
+ "model": "lewm:tele_lewm_lam0.04",
+ "checkpoint": "/media/beegfs-new/users/divyam.c/personal/LeFlowWorldModel/home/.stable_worldmodel/checkpoints/tele_lewm_lam0.04/weights_epoch_2.pt",
+ "arm": "LeWM",
+ "lambda": 0.04,
+ "probe": {
+  "c": 0.25,
+  "alpha": 0.0001
+ },
+ "r2_ordinary": 0.9999843236865285,
+ "err_ordinary": 0.019388181494605302,
+ "r2_landing": 0.9999941958107919,
+ "err_landing": 0.04058214160597178,
+ "n_ordinary": 4000,
+ "n_landing": 290,
+ "score": 0.9999892597486602,
+ "branching": {
+  "masked": {
+   "windows": 256,
+   "samples_per_window": 1,
+   "valid": 0.00390625,
+   "coverage_mean": 0.00390625,
+   "windows_2plus_exits": 0.0,
+   "es_ratio": 2.984417073780053,
+   "exit_share_of_valid": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "unmasked": {
+   "windows": 256,
+   "samples_per_window": 1,
+   "valid": 0.02734375,
+   "coverage_mean": 0.02734375,
+   "windows_2plus_exits": 0.0,
+   "es_ratio": 2.4132308443143677,
+   "exit_share_of_valid": [
+    0.5714285714285714,
+    0.42857142857142855,
+    0.0
+   ]
+  }
+ },
+ "true_exit_counts": [
+  80,
+  84,
+  92
+ ],
+ "sec": 19.47074866294861
+}

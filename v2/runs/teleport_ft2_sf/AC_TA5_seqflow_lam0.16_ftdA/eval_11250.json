@@ -1,0 +1,5183 @@
+{
+ "upd": 11250,
+ "arm": "seq-flow",
+ "spec": "TA5_seqflow_lam0.16_ftdA",
+ "K": 2,
+ "n_ep_per_task": 40,
+ "final": false,
+ "real": {
+  "n": 200,
+  "success": 0.455,
+  "success_ci": [
+   0.38748099090226035,
+   0.5242151496303886
+  ],
+  "teleport_rate": 0.0,
+  "trapped_rate": 0.0,
+  "exits": [
+   0,
+   0,
+   0
+  ],
+  "success_if_teleported": null,
+  "success_steps_mean": 251.23076923076923,
+  "per_task": {
+   "1": {
+    "n": 40,
+    "success": 0.0,
+    "success_ci": [
+     -6.938893903907228e-18,
+     0.08762453925039232
+    ],
+    "teleport_rate": 0.0,
+    "trapped_rate": 0.0,
+    "exits": [
+     0,
+     0,
+     0
+    ],
+    "success_if_teleported": null,
+    "success_steps_mean": null
+   },
+   "2": {
+    "n": 40,
+    "success": 1.0,
+    "success_ci": [
+     0.9123754607496077,
+     1.0
+    ],
+    "teleport_rate": 0.0,
+    "trapped_rate": 0.0,
+    "exits": [
+     0,
+     0,
+     0
+    ],
+    "success_if_teleported": null,
+    "success_steps_mean": 240.475
+   },
+   "3": {
+    "n": 40,
+    "success": 1.0,
+    "success_ci": [
+     0.9123754607496077,
+     1.0
+    ],
+    "teleport_rate": 0.0,
+    "trapped_rate": 0.0,
+    "exits": [
+     0,
+     0,
+     0
+    ],
+    "success_if_teleported": null,
+    "success_steps_mean": 219.55
+   },
+   "4": {
+    "n": 40,
+    "success": 0.275,
+    "success_ci": [
+     0.1610785343314309,
+     0.4283525083312457
+    ],
+    "teleport_rate": 0.0,
+    "trapped_rate": 0.0,
+    "exits": [
+     0,
+     0,
+     0
+    ],
+    "success_if_teleported": null,
+    "success_steps_mean": 405.54545454545456
+   },
+   "5": {
+    "n": 40,
+    "success": 0.0,
+    "success_ci": [
+     -6.938893903907228e-18,
+     0.08762453925039232
+    ],
+    "teleport_rate": 0.0,
+    "trapped_rate": 0.0,
+    "exits": [
+     0,
+     0,
+     0
+    ],
+    "success_if_teleported": null,
+    "success_steps_mean": null
+   }
+  }
+ },
+ "imagined": {
+  "n": 160,
+  "success": 0.6375,
+  "jump_rate": 0.3875
+ },
+ "imagined_per_task": {
+  "1": {
+   "n": 32,
+   "success": 0.125,
+   "jump_rate": 0.8125,
+   "jump_land": {
+    "(1,7)": 0,
+    "(6,1)": 0,
+    "(6,10)": 0,
+    "none": 26
+   },
+   "value_start": 0.685124933719635
+  },
+  "2": {
+   "n": 32,
+   "success": 1.0,
+   "jump_rate": 0.0,
+   "jump_land": {
+    "(1,7)": 0,
+    "(6,1)": 0,
+    "(6,10)": 0,
+    "none": 0
+   },
+   "value_start": 0.7593913078308105
+  },
+  "3": {
+   "n": 32,
+   "success": 1.0,
+   "jump_rate": 0.0,
+   "jump_land": {
+    "(1,7)": 0,
+    "(6,1)": 0,
+    "(6,10)": 0,
+    "none": 0
+   },
+   "value_start": 0.8126426935195923
+  },
+  "4": {
+   "n": 32,
+   "success": 1.0,
+   "jump_rate": 0.15625,
+   "jump_land": {
+    "(1,7)": 0,
+    "(6,1)": 0,
+    "(6,10)": 0,
+    "none": 5
+   },
+   "value_start": 0.7112810611724854
+  },
+  "5": {
+   "n": 32,
+   "success": 0.0625,
+   "jump_rate": 0.96875,
+   "jump_land": {
+    "(1,7)": 0,
+    "(6,1)": 0,
+    "(6,10)": 0,
+    "none": 31
+   },
+   "value_start": 0.7452070713043213
+  }
+ },
+ "sec": 715.8963487148285,
+ "episodes": [
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.541589591651126,
+    13.343060360857917
+   ],
+   "goal_xy": [
+    -0.6631108976936211,
+    23.24290991413468
+   ],
+   "task": 1,
+   "seed": 201000,
+   "kind": "policy",
+   "start_xy": [
+    36.43765705289172,
+    -0.5575279124815291
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.031323410522697,
+    13.343056162995017
+   ],
+   "goal_xy": [
+    0.9432894283456827,
+    24.358862214787475
+   ],
+   "task": 1,
+   "seed": 201001,
+   "kind": "policy",
+   "start_xy": [
+    35.46487790910119,
+    -0.12053726318366986
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.589056914973591,
+    13.34306251721738
+   ],
+   "goal_xy": [
+    -0.5247702124303399,
+    23.478576605652542
+   ],
+   "task": 1,
+   "seed": 201002,
+   "kind": "policy",
+   "start_xy": [
+    36.0166477588392,
+    0.0664927800158095
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.574697270447016,
+    13.343067020723705
+   ],
+   "goal_xy": [
+    -0.8420876331106528,
+    24.75353274639565
+   ],
+   "task": 1,
+   "seed": 201003,
+   "kind": "policy",
+   "start_xy": [
+    36.03035942055754,
+    0.6679884529142557
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.926130940538583,
+    13.343064705842224
+   ],
+   "goal_xy": [
+    0.9411685164733141,
+    23.276154888839475
+   ],
+   "task": 1,
+   "seed": 201004,
+   "kind": "policy",
+   "start_xy": [
+    35.075663260547195,
+    0.644754479860923
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    8.958800552686682,
+    13.343055662347359
+   ],
+   "goal_xy": [
+    0.5682771425706599,
+    24.33191171631816
+   ],
+   "task": 1,
+   "seed": 201005,
+   "kind": "policy",
+   "start_xy": [
+    36.61924577358373,
+    0.9513043818786522
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.854307265290286,
+    13.34306739190492
+   ],
+   "goal_xy": [
+    0.41588383274836116,
+    24.09681394577601
+   ],
+   "task": 1,
+   "seed": 201006,
+   "kind": "policy",
+   "start_xy": [
+    36.10256820365564,
+    0.5994975445872814
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    8.89982445245562,
+    13.34305274820439
+   ],
+   "goal_xy": [
+    0.46699798778394097,
+    23.557812949265873
+   ],
+   "task": 1,
+   "seed": 201007,
+   "kind": "policy",
+   "start_xy": [
+    35.5106343185946,
+    -0.9939535989828996
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.750965416930276,
+    13.343066865782879
+   ],
+   "goal_xy": [
+    -0.025726594810665304,
+    24.058591424547437
+   ],
+   "task": 1,
+   "seed": 201008,
+   "kind": "policy",
+   "start_xy": [
+    36.440762645549924,
+    -0.08607899708923195
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.841029452360425,
+    13.343065948836472
+   ],
+   "goal_xy": [
+    0.45255329965275704,
+    23.667234075385124
+   ],
+   "task": 1,
+   "seed": 201009,
+   "kind": "policy",
+   "start_xy": [
+    35.23358868946178,
+    0.7824045283208829
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.90757920042188,
+    13.343066980861144
+   ],
+   "goal_xy": [
+    0.7186250934293061,
+    23.8815237305449
+   ],
+   "task": 1,
+   "seed": 201010,
+   "kind": "policy",
+   "start_xy": [
+    36.41235487007803,
+    -0.4696814040169568
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.593647711520774,
+    13.343063990923646
+   ],
+   "goal_xy": [
+    -0.5493700475587369,
+    23.740113142703503
+   ],
+   "task": 1,
+   "seed": 201011,
+   "kind": "policy",
+   "start_xy": [
+    36.24032291503405,
+    -0.25002527315386947
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    8.811954610284689,
+    13.343054144583826
+   ],
+   "goal_xy": [
+    0.01932525421837461,
+    23.527461455660514
+   ],
+   "task": 1,
+   "seed": 201012,
+   "kind": "policy",
+   "start_xy": [
+    36.71791482056782,
+    -0.4335090883151431
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.467905904138064,
+    13.3430590777663
+   ],
+   "goal_xy": [
+    -0.9987494905477989,
+    23.43318823313582
+   ],
+   "task": 1,
+   "seed": 201013,
+   "kind": "policy",
+   "start_xy": [
+    36.50329698953912,
+    -0.39531805246323737
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.68699789366088,
+    13.343062103233143
+   ],
+   "goal_xy": [
+    -0.04851737444383808,
+    23.07475930204024
+   ],
+   "task": 1,
+   "seed": 201014,
+   "kind": "policy",
+   "start_xy": [
+    35.108498311563324,
+    0.9088114659109714
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    8.744567847650012,
+    13.343057636002213
+   ],
+   "goal_xy": [
+    -0.4266156203324165,
+    23.962256082034287
+   ],
+   "task": 1,
+   "seed": 201015,
+   "kind": "policy",
+   "start_xy": [
+    35.5646363512873,
+    -0.14880910774355693
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    8.90344281816673,
+    13.343053454250766
+   ],
+   "goal_xy": [
+    0.44321571143403826,
+    23.701743292445244
+   ],
+   "task": 1,
+   "seed": 201016,
+   "kind": "policy",
+   "start_xy": [
+    35.54415247576478,
+    0.745537631959508
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    8.767994800002107,
+    13.343058650254353
+   ],
+   "goal_xy": [
+    -0.4149798462657055,
+    24.31034152837764
+   ],
+   "task": 1,
+   "seed": 201017,
+   "kind": "policy",
+   "start_xy": [
+    35.815554411419335,
+    -0.24386400900481742
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.035551223791888,
+    13.343055947342561
+   ],
+   "goal_xy": [
+    0.9991773308030005,
+    24.26747861763083
+   ],
+   "task": 1,
+   "seed": 201018,
+   "kind": "policy",
+   "start_xy": [
+    36.09111094210763,
+    0.6229183519911816
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    8.669110754599794,
+    13.343056667199324
+   ],
+   "goal_xy": [
+    -0.6493717321774137,
+    23.14227061071853
+   ],
+   "task": 1,
+   "seed": 201019,
+   "kind": "policy",
+   "start_xy": [
+    35.09744916055245,
+    -0.9893810117565429
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    8.6755432722885,
+    13.343058544257378
+   ],
+   "goal_xy": [
+    -0.7358256485986931,
+    23.616507216992165
+   ],
+   "task": 1,
+   "seed": 201020,
+   "kind": "policy",
+   "start_xy": [
+    36.86533158367853,
+    -0.71935237393376
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    8.84396955709911,
+    13.343053852045161
+   ],
+   "goal_xy": [
+    0.1715765153872939,
+    23.606747300843793
+   ],
+   "task": 1,
+   "seed": 201021,
+   "kind": "policy",
+   "start_xy": [
+    35.98953981168513,
+    -0.8366658683265096
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.787034282486362,
+    13.343067700189211
+   ],
+   "goal_xy": [
+    0.08592856543917793,
+    24.291935388154098
+   ],
+   "task": 1,
+   "seed": 201022,
+   "kind": "policy",
+   "start_xy": [
+    35.63153090359186,
+    -0.7690604002448977
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.583056049296232,
+    13.343062740626436
+   ],
+   "goal_xy": [
+    -0.5663203801397503,
+    23.52969171860197
+   ],
+   "task": 1,
+   "seed": 201023,
+   "kind": "policy",
+   "start_xy": [
+    36.20014823051167,
+    -0.6554369229951647
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    8.97207543436842,
+    13.343056378705356
+   ],
+   "goal_xy": [
+    0.5644863699730074,
+    24.625950170295464
+   ],
+   "task": 1,
+   "seed": 201024,
+   "kind": "policy",
+   "start_xy": [
+    36.1732456401511,
+    0.5772228202262759
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.760458386184858,
+    13.343064816747331
+   ],
+   "goal_xy": [
+    0.1613764173084653,
+    23.475475657576236
+   ],
+   "task": 1,
+   "seed": 201025,
+   "kind": "policy",
+   "start_xy": [
+    36.38696191591471,
+    0.4869668584252542
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.801349216120322,
+    13.343068984070085
+   ],
+   "goal_xy": [
+    0.01568502290161211,
+    24.846060752138502
+   ],
+   "task": 1,
+   "seed": 201026,
+   "kind": "policy",
+   "start_xy": [
+    36.25414375907104,
+    0.08594522988383635
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.708659733727572,
+    13.343067782649417
+   ],
+   "goal_xy": [
+    -0.3023353610455193,
+    24.54037840517821
+   ],
+   "task": 1,
+   "seed": 201027,
+   "kind": "policy",
+   "start_xy": [
+    36.313917034907575,
+    0.1464696640815668
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.720030478750807,
+    13.343067731253749
+   ],
+   "goal_xy": [
+    -0.23603880880763417,
+    24.495318277964305
+   ],
+   "task": 1,
+   "seed": 201028,
+   "kind": "policy",
+   "start_xy": [
+    36.026849635345364,
+    0.23532851135647648
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.780292166044571,
+    13.343068686262537
+   ],
+   "goal_xy": [
+    -0.05214107561690118,
+    24.740255400938032
+   ],
+   "task": 1,
+   "seed": 201029,
+   "kind": "policy",
+   "start_xy": [
+    36.22004041355905,
+    -0.08741380038196622
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    8.711634533157792,
+    13.343056066832695
+   ],
+   "goal_xy": [
+    -0.4173209120832544,
+    23.253104571500362
+   ],
+   "task": 1,
+   "seed": 201030,
+   "kind": "policy",
+   "start_xy": [
+    35.19855448682428,
+    0.6240370892495146
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.85226699886274,
+    13.343067992764675
+   ],
+   "goal_xy": [
+    0.3546004006278676,
+    24.33111582438667
+   ],
+   "task": 1,
+   "seed": 201031,
+   "kind": "policy",
+   "start_xy": [
+    36.02052886641466,
+    0.8878360234660281
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.900007425553516,
+    13.34306656492001
+   ],
+   "goal_xy": [
+    0.7170748038123993,
+    23.759016808341958
+   ],
+   "task": 1,
+   "seed": 201032,
+   "kind": "policy",
+   "start_xy": [
+    36.5101494242206,
+    0.004042419003238651
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.60615249012399,
+    13.343066614928622
+   ],
+   "goal_xy": [
+    -0.6793647224610686,
+    24.50450680626637
+   ],
+   "task": 1,
+   "seed": 201033,
+   "kind": "policy",
+   "start_xy": [
+    36.42005766147475,
+    0.7961716038393971
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    8.870019206445365,
+    13.343055061393827
+   ],
+   "goal_xy": [
+    0.20710475609302925,
+    23.924118681476777
+   ],
+   "task": 1,
+   "seed": 201034,
+   "kind": "policy",
+   "start_xy": [
+    36.20584308127768,
+    0.567522431736347
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    8.720079301195504,
+    13.343054408276906
+   ],
+   "goal_xy": [
+    -0.2974077973943656,
+    23.032874857149462
+   ],
+   "task": 1,
+   "seed": 201035,
+   "kind": "policy",
+   "start_xy": [
+    35.182567841787886,
+    -0.3012209277840967
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.76129476344499,
+    13.34306738189617
+   ],
+   "goal_xy": [
+    -0.01045974534843186,
+    24.222468227038572
+   ],
+   "task": 1,
+   "seed": 201036,
+   "kind": "policy",
+   "start_xy": [
+    36.87618936360402,
+    -0.18466972988878072
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    8.836183436516153,
+    13.34305833222785
+   ],
+   "goal_xy": [
+    -0.17856880046182777,
+    24.714455167228888
+   ],
+   "task": 1,
+   "seed": 201037,
+   "kind": "policy",
+   "start_xy": [
+    36.14000887153202,
+    -0.5840602388474998
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    8.882177559620603,
+    13.343055980565016
+   ],
+   "goal_xy": [
+    0.18659553081533864,
+    24.18192809959421
+   ],
+   "task": 1,
+   "seed": 201038,
+   "kind": "policy",
+   "start_xy": [
+    36.74118307461026,
+    0.7057296957222801
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    9.599246647226776,
+    13.343063662246749
+   ],
+   "goal_xy": [
+    -0.5084952245057084,
+    23.6415412348954
+   ],
+   "task": 1,
+   "seed": 201039,
+   "kind": "policy",
+   "start_xy": [
+    36.17774848859511,
+    -0.5967297461492898
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 239,
+   "decisions": 48,
+   "success_step": 239,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.305572855151965,
+    22.845033438303272
+   ],
+   "goal_xy": [
+    36.88235981039054,
+    23.521983899731293
+   ],
+   "task": 2,
+   "seed": 202000,
+   "kind": "policy",
+   "start_xy": [
+    -0.3445002850942569,
+    -0.5224331165904896
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 244,
+   "decisions": 49,
+   "success_step": 244,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.144109982501625,
+    23.350742297857906
+   ],
+   "goal_xy": [
+    36.82579134054012,
+    23.812089181695768
+   ],
+   "task": 2,
+   "seed": 202001,
+   "kind": "policy",
+   "start_xy": [
+    -0.7159000161435034,
+    0.8242816894389717
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 247,
+   "decisions": 50,
+   "success_step": 247,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.22116285941983,
+    23.926922646617253
+   ],
+   "goal_xy": [
+    35.48876477632579,
+    24.55735976540213
+   ],
+   "task": 2,
+   "seed": 202002,
+   "kind": "policy",
+   "start_xy": [
+    -0.5812403779646758,
+    -0.5786032414318449
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 241,
+   "decisions": 49,
+   "success_step": 241,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.67411620024745,
+    23.39993019394114
+   ],
+   "goal_xy": [
+    35.369543886602116,
+    24.33833611354638
+   ],
+   "task": 2,
+   "seed": 202003,
+   "kind": "policy",
+   "start_xy": [
+    -0.20905899271582018,
+    0.599255007929901
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 242,
+   "decisions": 49,
+   "success_step": 242,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.08926153338404,
+    23.31957789327725
+   ],
+   "goal_xy": [
+    36.61712781483869,
+    23.961553813715135
+   ],
+   "task": 2,
+   "seed": 202004,
+   "kind": "policy",
+   "start_xy": [
+    -0.45212884007296084,
+    -0.5261470914261579
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 237,
+   "decisions": 48,
+   "success_step": 237,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.00039487177676,
+    23.3173005307818
+   ],
+   "goal_xy": [
+    35.10344171692293,
+    23.683316386845075
+   ],
+   "task": 2,
+   "seed": 202005,
+   "kind": "policy",
+   "start_xy": [
+    0.5865272263179508,
+    0.6552266688164254
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 233,
+   "decisions": 47,
+   "success_step": 233,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.88085936979276,
+    22.591488329706618
+   ],
+   "goal_xy": [
+    36.17939879670966,
+    23.45951559611303
+   ],
+   "task": 2,
+   "seed": 202006,
+   "kind": "policy",
+   "start_xy": [
+    0.8457653269963215,
+    0.9288313281444756
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 246,
+   "decisions": 50,
+   "success_step": 246,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.11684662723411,
+    23.735674552300495
+   ],
+   "goal_xy": [
+    35.564202342841426,
+    24.552416526915064
+   ],
+   "task": 2,
+   "seed": 202007,
+   "kind": "policy",
+   "start_xy": [
+    -0.6173755186536372,
+    0.3412601048072972
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 239,
+   "decisions": 48,
+   "success_step": 239,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.11413221791617,
+    23.538720830070385
+   ],
+   "goal_xy": [
+    36.967117239347736,
+    23.81634256860628
+   ],
+   "task": 2,
+   "seed": 202008,
+   "kind": "policy",
+   "start_xy": [
+    0.5106675782879606,
+    -0.04122744087176322
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 239,
+   "decisions": 48,
+   "success_step": 239,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.88063967508545,
+    23.299377182498176
+   ],
+   "goal_xy": [
+    36.33129710352161,
+    24.052242302492473
+   ],
+   "task": 2,
+   "seed": 202009,
+   "kind": "policy",
+   "start_xy": [
+    0.11477180599788883,
+    0.9211362381312564
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 247,
+   "decisions": 50,
+   "success_step": 247,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.881600523249716,
+    22.739571138295855
+   ],
+   "goal_xy": [
+    35.360878792126314,
+    23.563186078020262
+   ],
+   "task": 2,
+   "seed": 202010,
+   "kind": "policy",
+   "start_xy": [
+    -0.5928895020087777,
+    -0.1593373166113965
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 236,
+   "decisions": 48,
+   "success_step": 236,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.0524394230268,
+    23.575244629202736
+   ],
+   "goal_xy": [
+    36.31096242371553,
+    24.528982268532754
+   ],
+   "task": 2,
+   "seed": 202011,
+   "kind": "policy",
+   "start_xy": [
+    0.9867900875397646,
+    0.9993898843730478
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 237,
+   "decisions": 48,
+   "success_step": 237,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.199691896287916,
+    23.54798744173142
+   ],
+   "goal_xy": [
+    35.880579342135896,
+    24.339768443227516
+   ],
+   "task": 2,
+   "seed": 202012,
+   "kind": "policy",
+   "start_xy": [
+    0.7483075086985103,
+    0.22212431614930805
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 238,
+   "decisions": 48,
+   "success_step": 238,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.53333915184346,
+    22.837115703031756
+   ],
+   "goal_xy": [
+    35.223236581936575,
+    23.695766282893683
+   ],
+   "task": 2,
+   "seed": 202013,
+   "kind": "policy",
+   "start_xy": [
+    -0.16522762271319036,
+    -0.7403386016820652
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 243,
+   "decisions": 49,
+   "success_step": 243,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.51734369984037,
+    24.157547760907367
+   ],
+   "goal_xy": [
+    35.777420930428065,
+    24.817554274900562
+   ],
+   "task": 2,
+   "seed": 202014,
+   "kind": "policy",
+   "start_xy": [
+    0.2999169462447233,
+    0.09193012498884223
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 242,
+   "decisions": 49,
+   "success_step": 242,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.428166069927165,
+    23.680251028060134
+   ],
+   "goal_xy": [
+    35.695891868957425,
+    24.63077821833622
+   ],
+   "task": 2,
+   "seed": 202015,
+   "kind": "policy",
+   "start_xy": [
+    -0.08599080202695975,
+    0.06064989286839739
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 243,
+   "decisions": 49,
+   "success_step": 243,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.48367467441171,
+    23.900051081796565
+   ],
+   "goal_xy": [
+    35.87893916237121,
+    24.616358643950274
+   ],
+   "task": 2,
+   "seed": 202016,
+   "kind": "policy",
+   "start_xy": [
+    -0.009895083562187823,
+    -0.5484255990452489
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 238,
+   "decisions": 48,
+   "success_step": 238,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.92986003359776,
+    22.72198903486707
+   ],
+   "goal_xy": [
+    36.026848408885044,
+    23.710367242809763
+   ],
+   "task": 2,
+   "seed": 202017,
+   "kind": "policy",
+   "start_xy": [
+    -0.2229799098092342,
+    0.5156670911868231
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 259,
+   "decisions": 52,
+   "success_step": 259,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.98500523627166,
+    23.938077643582055
+   ],
+   "goal_xy": [
+    36.881189319764495,
+    24.37368091159818
+   ],
+   "task": 2,
+   "seed": 202018,
+   "kind": "policy",
+   "start_xy": [
+    0.326339584825583,
+    0.12430937544054688
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 244,
+   "decisions": 49,
+   "success_step": 244,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.17955938758964,
+    23.90839136740595
+   ],
+   "goal_xy": [
+    36.13478498527294,
+    24.834198907324154
+   ],
+   "task": 2,
+   "seed": 202019,
+   "kind": "policy",
+   "start_xy": [
+    -0.27109200367408226,
+    -0.8210799888722085
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 238,
+   "decisions": 48,
+   "success_step": 238,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.833081491249644,
+    22.745249806989936
+   ],
+   "goal_xy": [
+    35.939845537701586,
+    23.567458343549614
+   ],
+   "task": 2,
+   "seed": 202020,
+   "kind": "policy",
+   "start_xy": [
+    -0.0302223769133938,
+    -0.657053708502787
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 234,
+   "decisions": 47,
+   "success_step": 234,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.04541118422812,
+    23.02130587379027
+   ],
+   "goal_xy": [
+    35.921376970561084,
+    24.011276030720047
+   ],
+   "task": 2,
+   "seed": 202021,
+   "kind": "policy",
+   "start_xy": [
+    0.930764558056719,
+    0.0676031867672986
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 238,
+   "decisions": 48,
+   "success_step": 238,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.66150549678658,
+    23.015456187295626
+   ],
+   "goal_xy": [
+    35.566957785670205,
+    23.892813543653766
+   ],
+   "task": 2,
+   "seed": 202022,
+   "kind": "policy",
+   "start_xy": [
+    0.24425177511428697,
+    0.3375521398840069
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 241,
+   "decisions": 49,
+   "success_step": 241,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.69404871992624,
+    23.236555812521797
+   ],
+   "goal_xy": [
+    35.57158832936792,
+    24.151045890285555
+   ],
+   "task": 2,
+   "seed": 202023,
+   "kind": "policy",
+   "start_xy": [
+    -0.38668390041312906,
+    0.7880559507463973
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 236,
+   "decisions": 48,
+   "success_step": 236,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.5143702287279,
+    22.635101837285344
+   ],
+   "goal_xy": [
+    36.40021313478842,
+    23.579992992041703
+   ],
+   "task": 2,
+   "seed": 202024,
+   "kind": "policy",
+   "start_xy": [
+    0.016930172167869184,
+    0.94464178578757
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 242,
+   "decisions": 49,
+   "success_step": 242,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.598357145481756,
+    22.48073223793345
+   ],
+   "goal_xy": [
+    36.057273621900535,
+    23.246453521085773
+   ],
+   "task": 2,
+   "seed": 202025,
+   "kind": "policy",
+   "start_xy": [
+    -0.7928595565527108,
+    -0.03490273165487068
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 233,
+   "decisions": 47,
+   "success_step": 233,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.758698886368755,
+    22.840029880361516
+   ],
+   "goal_xy": [
+    36.70426500859929,
+    23.073562539090567
+   ],
+   "task": 2,
+   "seed": 202026,
+   "kind": "policy",
+   "start_xy": [
+    0.9239137545828362,
+    -0.1677012636511621
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 243,
+   "decisions": 49,
+   "success_step": 243,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.28092743323381,
+    23.74392993501814
+   ],
+   "goal_xy": [
+    35.991845421186056,
+    24.686568174068597
+   ],
+   "task": 2,
+   "seed": 202027,
+   "kind": "policy",
+   "start_xy": [
+    -0.2386299871729365,
+    0.3732391761920191
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 239,
+   "decisions": 48,
+   "success_step": 239,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.91717574363191,
+    23.19147894831804
+   ],
+   "goal_xy": [
+    36.858495330995176,
+    23.501164721893588
+   ],
+   "task": 2,
+   "seed": 202028,
+   "kind": "policy",
+   "start_xy": [
+    -0.014800706295766686,
+    -0.926679937302938
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 235,
+   "decisions": 47,
+   "success_step": 235,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.562534651722295,
+    22.307797984999134
+   ],
+   "goal_xy": [
+    35.46562597222867,
+    23.12277564319982
+   ],
+   "task": 2,
+   "seed": 202029,
+   "kind": "policy",
+   "start_xy": [
+    -0.13173776720142127,
+    0.7637465239870058
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 245,
+   "decisions": 49,
+   "success_step": 245,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    34.87107094140865,
+    23.624243194952637
+   ],
+   "goal_xy": [
+    35.25279493424348,
+    24.512982040754313
+   ],
+   "task": 2,
+   "seed": 202030,
+   "kind": "policy",
+   "start_xy": [
+    -0.7930572688548212,
+    -0.8167940355793724
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 234,
+   "decisions": 47,
+   "success_step": 234,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.02870103759773,
+    22.64710949327427
+   ],
+   "goal_xy": [
+    36.260571387652696,
+    23.475681591987655
+   ],
+   "task": 2,
+   "seed": 202031,
+   "kind": "policy",
+   "start_xy": [
+    0.41425321428874495,
+    0.8452013516264949
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 240,
+   "decisions": 48,
+   "success_step": 240,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.427545170871504,
+    23.29008020287012
+   ],
+   "goal_xy": [
+    36.70372548801791,
+    24.2510895692293
+   ],
+   "task": 2,
+   "seed": 202032,
+   "kind": "policy",
+   "start_xy": [
+    -0.11366772630571176,
+    -0.2187002674850267
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 243,
+   "decisions": 49,
+   "success_step": 243,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.1915367632857,
+    23.768409280178272
+   ],
+   "goal_xy": [
+    35.84066158941015,
+    24.63566945103568
+   ],
+   "task": 2,
+   "seed": 202033,
+   "kind": "policy",
+   "start_xy": [
+    -0.22607015565623745,
+    -0.1428899362404663
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 236,
+   "decisions": 48,
+   "success_step": 236,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.934941878750486,
+    23.530670806056925
+   ],
+   "goal_xy": [
+    35.3497860238842,
+    24.321098874639205
+   ],
+   "task": 2,
+   "seed": 202034,
+   "kind": "policy",
+   "start_xy": [
+    0.9350474903920318,
+    0.15166761433263565
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 244,
+   "decisions": 49,
+   "success_step": 244,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.93793359531829,
+    23.175147665654904
+   ],
+   "goal_xy": [
+    35.90263195606208,
+    24.110083128886647
+   ],
+   "task": 2,
+   "seed": 202035,
+   "kind": "policy",
+   "start_xy": [
+    -0.8360499096146863,
+    0.9580545488877088
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 244,
+   "decisions": 49,
+   "success_step": 244,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.19248258089924,
+    23.932867474244937
+   ],
+   "goal_xy": [
+    36.03072229244388,
+    24.777914763228708
+   ],
+   "task": 2,
+   "seed": 202036,
+   "kind": "policy",
+   "start_xy": [
+    -0.25581524015654544,
+    0.798243569794143
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 239,
+   "decisions": 48,
+   "success_step": 239,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.08318142658223,
+    22.382186634499526
+   ],
+   "goal_xy": [
+    36.31427193255026,
+    23.200152710795614
+   ],
+   "task": 2,
+   "seed": 202037,
+   "kind": "policy",
+   "start_xy": [
+    -0.8306699214448845,
+    0.5001400197863712
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 243,
+   "decisions": 49,
+   "success_step": 243,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.245620740766014,
+    23.668867292160527
+   ],
+   "goal_xy": [
+    35.127977280233935,
+    24.47563743085252
+   ],
+   "task": 2,
+   "seed": 202038,
+   "kind": "policy",
+   "start_xy": [
+    -0.26353558979398617,
+    -0.9994837859922281
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 238,
+   "decisions": 48,
+   "success_step": 238,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.43161128023133,
+    22.512169942073715
+   ],
+   "goal_xy": [
+    36.61772741838717,
+    23.408202349248874
+   ],
+   "task": 2,
+   "seed": 202039,
+   "kind": "policy",
+   "start_xy": [
+    -0.4704923276985751,
+    -0.732706260925589
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 220,
+   "decisions": 44,
+   "success_step": 220,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.36282209558729,
+    24.208007645121945
+   ],
+   "goal_xy": [
+    35.99265695964315,
+    24.95036782966897
+   ],
+   "task": 3,
+   "seed": 203000,
+   "kind": "policy",
+   "start_xy": [
+    20.923746714858616,
+    16.46606325198918
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 220,
+   "decisions": 44,
+   "success_step": 220,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.740050513621846,
+    23.78228351355352
+   ],
+   "goal_xy": [
+    36.39745548385731,
+    24.499840354590496
+   ],
+   "task": 3,
+   "seed": 203001,
+   "kind": "policy",
+   "start_xy": [
+    20.68235121817905,
+    16.07540117220629
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 236,
+   "decisions": 48,
+   "success_step": 236,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.92480776991918,
+    24.416001792115075
+   ],
+   "goal_xy": [
+    35.08145646206226,
+    24.93988175658119
+   ],
+   "task": 3,
+   "seed": 203002,
+   "kind": "policy",
+   "start_xy": [
+    19.701511569569437,
+    16.57671820932281
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 215,
+   "decisions": 43,
+   "success_step": 215,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.37476618841448,
+    23.305476026537963
+   ],
+   "goal_xy": [
+    36.79662298000788,
+    23.991163476852872
+   ],
+   "task": 3,
+   "seed": 203003,
+   "kind": "policy",
+   "start_xy": [
+    19.989363865733928,
+    16.472968958600394
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 213,
+   "decisions": 43,
+   "success_step": 213,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.61623360693436,
+    22.63350603983548
+   ],
+   "goal_xy": [
+    35.61638205860169,
+    23.621622245465915
+   ],
+   "task": 3,
+   "seed": 203004,
+   "kind": "policy",
+   "start_xy": [
+    20.350728653273332,
+    16.807187149278604
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 220,
+   "decisions": 44,
+   "success_step": 220,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.765981413391174,
+    22.896008389490934
+   ],
+   "goal_xy": [
+    36.55410288636833,
+    23.724211928943205
+   ],
+   "task": 3,
+   "seed": 203005,
+   "kind": "policy",
+   "start_xy": [
+    20.398464758865426,
+    15.06205763784208
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 212,
+   "decisions": 43,
+   "success_step": 212,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.12311661981364,
+    22.987658846705624
+   ],
+   "goal_xy": [
+    36.59957190484215,
+    23.712608056717198
+   ],
+   "task": 3,
+   "seed": 203006,
+   "kind": "policy",
+   "start_xy": [
+    20.245925409517938,
+    16.57171487377549
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 214,
+   "decisions": 43,
+   "success_step": 214,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.75644813107635,
+    22.78199752908106
+   ],
+   "goal_xy": [
+    35.615041049142015,
+    23.7325034481829
+   ],
+   "task": 3,
+   "seed": 203007,
+   "kind": "policy",
+   "start_xy": [
+    19.887776129570838,
+    16.922244002074425
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 219,
+   "decisions": 44,
+   "success_step": 219,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.467804101913515,
+    23.487272029944315
+   ],
+   "goal_xy": [
+    36.49848640709061,
+    24.329611454490106
+   ],
+   "task": 3,
+   "seed": 203008,
+   "kind": "policy",
+   "start_xy": [
+    20.79618151887805,
+    15.944202955094926
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 219,
+   "decisions": 44,
+   "success_step": 219,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.11348995691185,
+    22.817527829491677
+   ],
+   "goal_xy": [
+    36.42156188113679,
+    23.620388321598128
+   ],
+   "task": 3,
+   "seed": 203009,
+   "kind": "policy",
+   "start_xy": [
+    20.515446370392684,
+    15.28216123943194
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 229,
+   "decisions": 46,
+   "success_step": 229,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.06645798946025,
+    23.982694977953496
+   ],
+   "goal_xy": [
+    36.92887758637059,
+    24.46265511641185
+   ],
+   "task": 3,
+   "seed": 203010,
+   "kind": "policy",
+   "start_xy": [
+    20.32022304752265,
+    16.435438002847324
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 219,
+   "decisions": 44,
+   "success_step": 219,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.293096931088215,
+    22.97400578499052
+   ],
+   "goal_xy": [
+    36.922498754040035,
+    23.39507359843549
+   ],
+   "task": 3,
+   "seed": 203011,
+   "kind": "policy",
+   "start_xy": [
+    20.79906574944368,
+    15.29075514983571
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 216,
+   "decisions": 44,
+   "success_step": 216,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.91683240850715,
+    22.54029742990578
+   ],
+   "goal_xy": [
+    35.83421443691664,
+    23.466398280941082
+   ],
+   "task": 3,
+   "seed": 203012,
+   "kind": "policy",
+   "start_xy": [
+    20.474921593076605,
+    15.29985998275303
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 232,
+   "decisions": 47,
+   "success_step": 232,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.09076669990581,
+    23.748863074450043
+   ],
+   "goal_xy": [
+    36.368483833122504,
+    24.52086440437107
+   ],
+   "task": 3,
+   "seed": 203013,
+   "kind": "policy",
+   "start_xy": [
+    20.22215738573109,
+    15.949085920432836
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 213,
+   "decisions": 43,
+   "success_step": 213,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.386049938227615,
+    22.859099186220455
+   ],
+   "goal_xy": [
+    35.07546582711387,
+    23.773018853136065
+   ],
+   "task": 3,
+   "seed": 203014,
+   "kind": "policy",
+   "start_xy": [
+    20.566225158347827,
+    16.282284725251085
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 223,
+   "decisions": 45,
+   "success_step": 223,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.322035371125644,
+    23.802688790496294
+   ],
+   "goal_xy": [
+    35.97106070012851,
+    24.735135119222306
+   ],
+   "task": 3,
+   "seed": 203015,
+   "kind": "policy",
+   "start_xy": [
+    19.732088789611158,
+    15.39639721296403
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 222,
+   "decisions": 45,
+   "success_step": 222,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.94025951527544,
+    23.71373830943038
+   ],
+   "goal_xy": [
+    35.136519168559076,
+    24.30034495920567
+   ],
+   "task": 3,
+   "seed": 203016,
+   "kind": "policy",
+   "start_xy": [
+    20.023351854538802,
+    16.114048846270595
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 227,
+   "decisions": 46,
+   "success_step": 227,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.965880076894315,
+    23.560793855919584
+   ],
+   "goal_xy": [
+    36.13676547418901,
+    24.413076481593038
+   ],
+   "task": 3,
+   "seed": 203017,
+   "kind": "policy",
+   "start_xy": [
+    20.25926158173641,
+    16.237464235267982
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 215,
+   "decisions": 43,
+   "success_step": 215,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.88769967718878,
+    22.69203142422579
+   ],
+   "goal_xy": [
+    36.256167711821725,
+    23.606173205424998
+   ],
+   "task": 3,
+   "seed": 203018,
+   "kind": "policy",
+   "start_xy": [
+    20.707655585841003,
+    15.661654418520682
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 221,
+   "decisions": 45,
+   "success_step": 221,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.905572430411475,
+    24.12317350386631
+   ],
+   "goal_xy": [
+    35.150338328664134,
+    24.73533974091325
+   ],
+   "task": 3,
+   "seed": 203019,
+   "kind": "policy",
+   "start_xy": [
+    19.08027169365145,
+    16.931024261296145
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 222,
+   "decisions": 45,
+   "success_step": 222,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.004819284481385,
+    23.564155258254736
+   ],
+   "goal_xy": [
+    36.70628963817988,
+    24.25041590311439
+   ],
+   "task": 3,
+   "seed": 203020,
+   "kind": "policy",
+   "start_xy": [
+    20.974714082929736,
+    16.73813094357064
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 214,
+   "decisions": 43,
+   "success_step": 214,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.95347100521904,
+    23.286559176395127
+   ],
+   "goal_xy": [
+    36.24727861925716,
+    24.083384615255294
+   ],
+   "task": 3,
+   "seed": 203021,
+   "kind": "policy",
+   "start_xy": [
+    19.83675286331111,
+    16.489307445578476
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 216,
+   "decisions": 44,
+   "success_step": 216,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.11011463422193,
+    22.997153798905163
+   ],
+   "goal_xy": [
+    36.440349526221574,
+    23.776726677617983
+   ],
+   "task": 3,
+   "seed": 203022,
+   "kind": "policy",
+   "start_xy": [
+    19.97520933312139,
+    15.927199879553212
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 221,
+   "decisions": 45,
+   "success_step": 221,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.195629223736596,
+    23.58604102494337
+   ],
+   "goal_xy": [
+    35.72584937000087,
+    24.382753786928685
+   ],
+   "task": 3,
+   "seed": 203023,
+   "kind": "policy",
+   "start_xy": [
+    19.75647930506617,
+    15.875531784228405
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 225,
+   "decisions": 45,
+   "success_step": 225,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.867435209723325,
+    23.78604688015625
+   ],
+   "goal_xy": [
+    36.221029422833176,
+    24.573161960349395
+   ],
+   "task": 3,
+   "seed": 203024,
+   "kind": "policy",
+   "start_xy": [
+    20.49725279322973,
+    15.104531403146936
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 219,
+   "decisions": 44,
+   "success_step": 219,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.02001596015974,
+    23.40406156083618
+   ],
+   "goal_xy": [
+    36.55095395345065,
+    24.197990561583698
+   ],
+   "task": 3,
+   "seed": 203025,
+   "kind": "policy",
+   "start_xy": [
+    20.97089231221399,
+    15.619083633282042
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 224,
+   "decisions": 45,
+   "success_step": 224,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    34.999869990156725,
+    23.960129490649035
+   ],
+   "goal_xy": [
+    35.5582752131431,
+    24.696091110901612
+   ],
+   "task": 3,
+   "seed": 203026,
+   "kind": "policy",
+   "start_xy": [
+    20.38987547814965,
+    15.350729125249998
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 225,
+   "decisions": 45,
+   "success_step": 225,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.072661610084275,
+    23.488170848550308
+   ],
+   "goal_xy": [
+    35.841455945305725,
+    24.45943542379822
+   ],
+   "task": 3,
+   "seed": 203027,
+   "kind": "policy",
+   "start_xy": [
+    20.734388202943673,
+    15.006714392016736
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 217,
+   "decisions": 44,
+   "success_step": 217,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.98709022852714,
+    22.418061333743044
+   ],
+   "goal_xy": [
+    35.65601587432226,
+    23.238248707189193
+   ],
+   "task": 3,
+   "seed": 203028,
+   "kind": "policy",
+   "start_xy": [
+    20.69585343166684,
+    15.042231295467875
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 209,
+   "decisions": 42,
+   "success_step": 209,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.560053475736815,
+    22.281431939570208
+   ],
+   "goal_xy": [
+    36.29204744857256,
+    23.108126396520507
+   ],
+   "task": 3,
+   "seed": 203029,
+   "kind": "policy",
+   "start_xy": [
+    20.69829063133365,
+    16.412149090810498
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 220,
+   "decisions": 44,
+   "success_step": 220,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.349521751888545,
+    23.396851878274767
+   ],
+   "goal_xy": [
+    35.66672459788065,
+    24.190911714005942
+   ],
+   "task": 3,
+   "seed": 203030,
+   "kind": "policy",
+   "start_xy": [
+    20.860277136709435,
+    15.447389143017796
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 214,
+   "decisions": 43,
+   "success_step": 214,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.4467646585652,
+    22.430782845653564
+   ],
+   "goal_xy": [
+    35.58419277876357,
+    23.274878996810553
+   ],
+   "task": 3,
+   "seed": 203031,
+   "kind": "policy",
+   "start_xy": [
+    19.782612488111088,
+    15.636572755019333
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 216,
+   "decisions": 44,
+   "success_step": 216,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.40765215349145,
+    22.820908823069693
+   ],
+   "goal_xy": [
+    35.00135107723154,
+    23.59759054548249
+   ],
+   "task": 3,
+   "seed": 203032,
+   "kind": "policy",
+   "start_xy": [
+    19.868167011068756,
+    15.821324817301363
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 215,
+   "decisions": 43,
+   "success_step": 215,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.12364691565008,
+    22.94293420196471
+   ],
+   "goal_xy": [
+    36.63085949747044,
+    23.794220412780046
+   ],
+   "task": 3,
+   "seed": 203033,
+   "kind": "policy",
+   "start_xy": [
+    20.017384408550445,
+    16.132168735153762
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 235,
+   "decisions": 47,
+   "success_step": 235,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.25461251248186,
+    23.94884945647806
+   ],
+   "goal_xy": [
+    35.05472004591667,
+    24.92563083958002
+   ],
+   "task": 3,
+   "seed": 203034,
+   "kind": "policy",
+   "start_xy": [
+    20.044008922438294,
+    15.875798178722306
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 213,
+   "decisions": 43,
+   "success_step": 213,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.63969613039251,
+    22.646752290062256
+   ],
+   "goal_xy": [
+    35.741745992047974,
+    23.637668527554922
+   ],
+   "task": 3,
+   "seed": 203035,
+   "kind": "policy",
+   "start_xy": [
+    20.22120239443585,
+    16.84158166881649
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 218,
+   "decisions": 44,
+   "success_step": 218,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.89937755794112,
+    22.760661690179404
+   ],
+   "goal_xy": [
+    35.993991775441316,
+    23.55735296848426
+   ],
+   "task": 3,
+   "seed": 203036,
+   "kind": "policy",
+   "start_xy": [
+    20.31481316977508,
+    15.287738446880104
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 217,
+   "decisions": 44,
+   "success_step": 217,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.498588832904915,
+    22.61016438207705
+   ],
+   "goal_xy": [
+    35.899985109276045,
+    23.46022531266952
+   ],
+   "task": 3,
+   "seed": 203037,
+   "kind": "policy",
+   "start_xy": [
+    19.33853320318085,
+    15.874482764815326
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 223,
+   "decisions": 45,
+   "success_step": 223,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.77571931164081,
+    23.634017437525245
+   ],
+   "goal_xy": [
+    35.10068821848825,
+    24.128040685618902
+   ],
+   "task": 3,
+   "seed": 203038,
+   "kind": "policy",
+   "start_xy": [
+    19.505072706595715,
+    15.229856493785542
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 214,
+   "decisions": 43,
+   "success_step": 214,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.07749342511133,
+    22.699327984193758
+   ],
+   "goal_xy": [
+    36.36383115365863,
+    23.46250908495196
+   ],
+   "task": 3,
+   "seed": 203039,
+   "kind": "policy",
+   "start_xy": [
+    20.424311055578894,
+    16.21756725760228
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.3430768684193553,
+    21.209162461914126
+   ],
+   "goal_xy": [
+    35.95559190474382,
+    23.72219348316964
+   ],
+   "task": 4,
+   "seed": 204000,
+   "kind": "policy",
+   "start_xy": [
+    0.15391049561284742,
+    23.171818721451018
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 397,
+   "decisions": 80,
+   "success_step": 397,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.99057698834888,
+    23.406401479843208
+   ],
+   "goal_xy": [
+    35.16796393343913,
+    23.724598262024532
+   ],
+   "task": 4,
+   "seed": 204001,
+   "kind": "policy",
+   "start_xy": [
+    0.5938146124169306,
+    23.638809950079555
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.3430768632859806,
+    21.989759277118505
+   ],
+   "goal_xy": [
+    35.77140551782658,
+    23.729049190673567
+   ],
+   "task": 4,
+   "seed": 204002,
+   "kind": "policy",
+   "start_xy": [
+    -0.6172864619102043,
+    23.59364373566032
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.343154551410917,
+    22.01078982688103
+   ],
+   "goal_xy": [
+    35.18053655076724,
+    23.497089466089253
+   ],
+   "task": 4,
+   "seed": 204003,
+   "kind": "policy",
+   "start_xy": [
+    -0.5581255256286173,
+    24.347013016378433
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.3430768684193553,
+    21.191043992548103
+   ],
+   "goal_xy": [
+    36.08916369669895,
+    24.452804697228423
+   ],
+   "task": 4,
+   "seed": 204004,
+   "kind": "policy",
+   "start_xy": [
+    0.22000330351325248,
+    23.076617379694145
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.3430768684193553,
+    21.196517884311806
+   ],
+   "goal_xy": [
+    36.39985985146087,
+    24.13540372928459
+   ],
+   "task": 4,
+   "seed": 204005,
+   "kind": "policy",
+   "start_xy": [
+    0.8965227650517562,
+    23.02256738837172
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.3430768684193553,
+    21.22335334883543
+   ],
+   "goal_xy": [
+    35.65623502657812,
+    23.407693715894766
+   ],
+   "task": 4,
+   "seed": 204006,
+   "kind": "policy",
+   "start_xy": [
+    -0.9692443345840289,
+    24.84513295521156
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 396,
+   "decisions": 80,
+   "success_step": 396,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.30459000157688,
+    23.099138716803765
+   ],
+   "goal_xy": [
+    36.39654605113701,
+    24.08243367358053
+   ],
+   "task": 4,
+   "seed": 204007,
+   "kind": "policy",
+   "start_xy": [
+    0.8822743186869075,
+    23.257677348056582
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.3430768607188441,
+    21.96362917062827
+   ],
+   "goal_xy": [
+    35.64186530983145,
+    24.625644831022473
+   ],
+   "task": 4,
+   "seed": 204008,
+   "kind": "policy",
+   "start_xy": [
+    -0.5507278913598523,
+    24.171639706765628
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.343076865853565,
+    21.952056088653325
+   ],
+   "goal_xy": [
+    36.987889825277676,
+    23.774493006748845
+   ],
+   "task": 4,
+   "seed": 204009,
+   "kind": "policy",
+   "start_xy": [
+    -0.40027989133052055,
+    23.511945688334364
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.3430768709869403,
+    21.201572495971345
+   ],
+   "goal_xy": [
+    36.485912859415826,
+    23.492177474919828
+   ],
+   "task": 4,
+   "seed": 204010,
+   "kind": "policy",
+   "start_xy": [
+    -0.868195246510211,
+    23.12023307708326
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.3430768632859806,
+    21.944208091847383
+   ],
+   "goal_xy": [
+    36.41199102186522,
+    24.667215539654556
+   ],
+   "task": 4,
+   "seed": 204011,
+   "kind": "policy",
+   "start_xy": [
+    -0.8966165694510462,
+    24.005706197373534
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.3430768684193553,
+    21.210245750334053
+   ],
+   "goal_xy": [
+    35.8386453927754,
+    23.808207635802894
+   ],
+   "task": 4,
+   "seed": 204012,
+   "kind": "policy",
+   "start_xy": [
+    0.5421437835880105,
+    23.268058111200894
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 418,
+   "decisions": 84,
+   "success_step": 418,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.854505825628195,
+    24.263019750900206
+   ],
+   "goal_xy": [
+    35.07691779761366,
+    24.833888121103598
+   ],
+   "task": 4,
+   "seed": 204013,
+   "kind": "policy",
+   "start_xy": [
+    -0.3342745969181966,
+    24.882188499603345
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.3430768684193553,
+    21.22173757403039
+   ],
+   "goal_xy": [
+    35.32074132335696,
+    23.74817837805525
+   ],
+   "task": 4,
+   "seed": 204014,
+   "kind": "policy",
+   "start_xy": [
+    -0.8440338874096192,
+    23.08701753665925
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.3430768709869405,
+    21.191502776774403
+   ],
+   "goal_xy": [
+    36.97956775109192,
+    23.676310791912524
+   ],
+   "task": 4,
+   "seed": 204015,
+   "kind": "policy",
+   "start_xy": [
+    0.5508688317684369,
+    23.434279292872215
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.343076868418907,
+    21.198645910913655
+   ],
+   "goal_xy": [
+    35.40466489226501,
+    24.792577514692326
+   ],
+   "task": 4,
+   "seed": 204016,
+   "kind": "policy",
+   "start_xy": [
+    -0.9778067879966668,
+    23.30927427738382
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 395,
+   "decisions": 79,
+   "success_step": 395,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.89896375434942,
+    22.94712178822664
+   ],
+   "goal_xy": [
+    36.1243635597908,
+    23.78003992098087
+   ],
+   "task": 4,
+   "seed": 204017,
+   "kind": "policy",
+   "start_xy": [
+    0.7168381081872963,
+    23.556219392935294
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 410,
+   "decisions": 82,
+   "success_step": 410,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.64651798007792,
+    22.997968232714573
+   ],
+   "goal_xy": [
+    36.50407786291593,
+    23.84247504070881
+   ],
+   "task": 4,
+   "seed": 204018,
+   "kind": "policy",
+   "start_xy": [
+    0.40195815124595735,
+    24.226347742489533
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.3430768684193553,
+    21.22318192214385
+   ],
+   "goal_xy": [
+    35.724664878887175,
+    23.33092763749802
+   ],
+   "task": 4,
+   "seed": 204019,
+   "kind": "policy",
+   "start_xy": [
+    -0.5753118308464369,
+    24.53729640648698
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 412,
+   "decisions": 83,
+   "success_step": 412,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.05005219464754,
+    23.707307224726804
+   ],
+   "goal_xy": [
+    36.2586508738119,
+    24.477416187485296
+   ],
+   "task": 4,
+   "seed": 204020,
+   "kind": "policy",
+   "start_xy": [
+    0.8778410357715842,
+    23.733286202229333
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.343076865853117,
+    21.962304898008316
+   ],
+   "goal_xy": [
+    36.80498647838916,
+    23.38950959679241
+   ],
+   "task": 4,
+   "seed": 204021,
+   "kind": "policy",
+   "start_xy": [
+    -0.3161105105806019,
+    23.643170424207607
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.3430768684198042,
+    21.19512960236802
+   ],
+   "goal_xy": [
+    36.64948843344471,
+    23.943362963435902
+   ],
+   "task": 4,
+   "seed": 204022,
+   "kind": "policy",
+   "start_xy": [
+    0.05474496617039826,
+    23.182452111656723
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 399,
+   "decisions": 80,
+   "success_step": 399,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.84683504656018,
+    23.336416812140783
+   ],
+   "goal_xy": [
+    35.88206925725156,
+    24.24486822703867
+   ],
+   "task": 4,
+   "seed": 204023,
+   "kind": "policy",
+   "start_xy": [
+    0.8006549798753182,
+    24.28664678286992
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 452,
+   "decisions": 91,
+   "success_step": 452,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.15186933342373,
+    24.191431338157898
+   ],
+   "goal_xy": [
+    35.26783490233368,
+    24.642620508867687
+   ],
+   "task": 4,
+   "seed": 204024,
+   "kind": "policy",
+   "start_xy": [
+    0.36117949792474224,
+    24.638355402535787
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.343076868418907,
+    21.218475003783986
+   ],
+   "goal_xy": [
+    35.06414585933744,
+    24.246044366554944
+   ],
+   "task": 4,
+   "seed": 204025,
+   "kind": "policy",
+   "start_xy": [
+    -0.5831843197001809,
+    23.111110736673034
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.3430768684193553,
+    21.203084805740648
+   ],
+   "goal_xy": [
+    36.104422524866216,
+    23.854175602689473
+   ],
+   "task": 4,
+   "seed": 204026,
+   "kind": "policy",
+   "start_xy": [
+    -0.847456044048154,
+    24.75909254539613
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 398,
+   "decisions": 80,
+   "success_step": 398,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.82088609419827,
+    22.168526878878282
+   ],
+   "goal_xy": [
+    36.23904086796391,
+    23.01007692677464
+   ],
+   "task": 4,
+   "seed": 204027,
+   "kind": "policy",
+   "start_xy": [
+    0.4729397058744744,
+    23.955600366646024
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.3430768684193553,
+    21.172593017342088
+   ],
+   "goal_xy": [
+    36.82747027592537,
+    24.771201100302047
+   ],
+   "task": 4,
+   "seed": 204028,
+   "kind": "policy",
+   "start_xy": [
+    -0.6995217511915042,
+    24.54292270190493
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 390,
+   "decisions": 78,
+   "success_step": 390,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    35.64629252510298,
+    22.479168366570846
+   ],
+   "goal_xy": [
+    35.346548496979125,
+    23.411884823663797
+   ],
+   "task": 4,
+   "seed": 204029,
+   "kind": "policy",
+   "start_xy": [
+    -0.1320715135179964,
+    24.325247562596015
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.3430768709869405,
+    21.1899947664311
+   ],
+   "goal_xy": [
+    36.99993885797994,
+    23.77824224828488
+   ],
+   "task": 4,
+   "seed": 204030,
+   "kind": "policy",
+   "start_xy": [
+    -0.8103415403815306,
+    23.269247903542713
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.3430768632859806,
+    21.9519832742001
+   ],
+   "goal_xy": [
+    36.290511529889045,
+    24.677857277637383
+   ],
+   "task": 4,
+   "seed": 204031,
+   "kind": "policy",
+   "start_xy": [
+    0.8053327159807078,
+    23.145830397014965
+   ]
+  },
+  {
+   "success": true,
+   "env_steps": 394,
+   "decisions": 79,
+   "success_step": 394,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    36.24879393591728,
+    22.750194333527574
+   ],
+   "goal_xy": [
+    36.69406824761906,
+    23.469792940066455
+   ],
+   "task": 4,
+   "seed": 204032,
+   "kind": "policy",
+   "start_xy": [
+    0.8849471124399328,
+    23.686441966281603
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.343076868418907,
+    21.223199998498373
+   ],
+   "goal_xy": [
+    35.15934080607406,
+    24.02073623462798
+   ],
+   "task": 4,
+   "seed": 204033,
+   "kind": "policy",
+   "start_xy": [
+    -0.2739977267764113,
+    23.06680275777373
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.3430768684193553,
+    21.218145915894894
+   ],
+   "goal_xy": [
+    35.69839759330396,
+    23.562144863210545
+   ],
+   "task": 4,
+   "seed": 204034,
+   "kind": "policy",
+   "start_xy": [
+    -0.7942469901246478,
+    23.327417442231674
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.3430768684193553,
+    21.18486211546078
+   ],
+   "goal_xy": [
+    36.64189658087425,
+    24.440787974619784
+   ],
+   "task": 4,
+   "seed": 204035,
+   "kind": "policy",
+   "start_xy": [
+    -0.879614786238899,
+    24.76485770919431
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.3430768684193553,
+    21.174313467433585
+   ],
+   "goal_xy": [
+    36.40908643848695,
+    24.939370906090282
+   ],
+   "task": 4,
+   "seed": 204036,
+   "kind": "policy",
+   "start_xy": [
+    -0.33159306721173487,
+    23.471260316874584
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.3430768607188441,
+    21.972743736363086
+   ],
+   "goal_xy": [
+    35.28875322304995,
+    24.60427899856121
+   ],
+   "task": 4,
+   "seed": 204037,
+   "kind": "policy",
+   "start_xy": [
+    -0.32561585924586556,
+    24.10995428801372
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    6.083597049525359,
+    10.65692347820327
+   ],
+   "goal_xy": [
+    36.94384054672943,
+    24.959578384986514
+   ],
+   "task": 4,
+   "seed": 204038,
+   "kind": "policy",
+   "start_xy": [
+    0.557304779946632,
+    23.92822714975055
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    1.343076868418907,
+    21.205652154478603
+   ],
+   "goal_xy": [
+    35.2852785048419,
+    24.698275576175696
+   ],
+   "task": 4,
+   "seed": 204039,
+   "kind": "policy",
+   "start_xy": [
+    -0.6579103052872777,
+    23.034021891149877
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.65446302262576,
+    25.345484751682598
+   ],
+   "goal_xy": [
+    0.9738872096941451,
+    24.142299640288197
+   ],
+   "task": 5,
+   "seed": 205000,
+   "kind": "policy",
+   "start_xy": [
+    20.23950923162963,
+    15.50907168261759
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654462974713255,
+    25.345484671213367
+   ],
+   "goal_xy": [
+    0.9664824579516695,
+    24.16500557980107
+   ],
+   "task": 5,
+   "seed": 205001,
+   "kind": "policy",
+   "start_xy": [
+    20.571367113854507,
+    16.266049614577888
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654461569558684,
+    25.345482045181306
+   ],
+   "goal_xy": [
+    0.7360072730986595,
+    24.924289454868497
+   ],
+   "task": 5,
+   "seed": 205002,
+   "kind": "policy",
+   "start_xy": [
+    19.663264456929866,
+    16.19481287288131
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.65445231803588,
+    25.34546954883744
+   ],
+   "goal_xy": [
+    -0.4605353930855316,
+    23.49648063309249
+   ],
+   "task": 5,
+   "seed": 205003,
+   "kind": "policy",
+   "start_xy": [
+    20.749908060738925,
+    16.121350313265623
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.65446062236025,
+    25.345481567342443
+   ],
+   "goal_xy": [
+    0.6132465113802781,
+    23.807516267376524
+   ],
+   "task": 5,
+   "seed": 205004,
+   "kind": "policy",
+   "start_xy": [
+    20.090048039160326,
+    16.505821453682607
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654447884663348,
+    25.345462877189505
+   ],
+   "goal_xy": [
+    -0.9399582761294587,
+    23.626596713865474
+   ],
+   "task": 5,
+   "seed": 205005,
+   "kind": "policy",
+   "start_xy": [
+    19.24776948067814,
+    16.10351158208895
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654459831092453,
+    25.345480792353005
+   ],
+   "goal_xy": [
+    0.4984503187377163,
+    23.19898748542591
+   ],
+   "task": 5,
+   "seed": 205006,
+   "kind": "policy",
+   "start_xy": [
+    19.621433795572337,
+    15.168700615711057
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.65446101181353,
+    25.345482179266725
+   ],
+   "goal_xy": [
+    0.6710090139569216,
+    23.73733120819015
+   ],
+   "task": 5,
+   "seed": 205007,
+   "kind": "policy",
+   "start_xy": [
+    20.63151512398788,
+    15.187875780190097
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654457016365804,
+    25.345476083909727
+   ],
+   "goal_xy": [
+    0.11312224497277756,
+    24.20325566026387
+   ],
+   "task": 5,
+   "seed": 205008,
+   "kind": "policy",
+   "start_xy": [
+    19.753663801792452,
+    16.855410984182907
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654459932707148,
+    25.34548093466362
+   ],
+   "goal_xy": [
+    0.5120005626885529,
+    23.202787663017972
+   ],
+   "task": 5,
+   "seed": 205009,
+   "kind": "policy",
+   "start_xy": [
+    19.379634624544543,
+    15.7171617047282
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.65445475796134,
+    25.345472346886957
+   ],
+   "goal_xy": [
+    -0.18097029215746518,
+    24.875692829787422
+   ],
+   "task": 5,
+   "seed": 205010,
+   "kind": "policy",
+   "start_xy": [
+    20.805177245186368,
+    15.410098993982436
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654452572895522,
+    25.345469204110586
+   ],
+   "goal_xy": [
+    -0.4420907612380598,
+    24.806596298582036
+   ],
+   "task": 5,
+   "seed": 205011,
+   "kind": "policy",
+   "start_xy": [
+    19.217551786805068,
+    15.92822690873194
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654462651268673,
+    25.34548405747125
+   ],
+   "goal_xy": [
+    0.9133156694230937,
+    24.358592612873306
+   ],
+   "task": 5,
+   "seed": 205012,
+   "kind": "policy",
+   "start_xy": [
+    19.027902960974526,
+    16.49502114057573
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654454155098826,
+    25.345471819990163
+   ],
+   "goal_xy": [
+    -0.24925677169959948,
+    24.329307079821614
+   ],
+   "task": 5,
+   "seed": 205013,
+   "kind": "policy",
+   "start_xy": [
+    19.269464768145678,
+    15.283035724268785
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654459912847855,
+    25.345480697759438
+   ],
+   "goal_xy": [
+    0.5103930949550797,
+    23.55747865613879
+   ],
+   "task": 5,
+   "seed": 205014,
+   "kind": "policy",
+   "start_xy": [
+    20.76201595361272,
+    16.48164073399429
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.65445400671706,
+    25.345471172405144
+   ],
+   "goal_xy": [
+    -0.27438423273998946,
+    24.990971819595952
+   ],
+   "task": 5,
+   "seed": 205015,
+   "kind": "policy",
+   "start_xy": [
+    20.901284730869754,
+    15.879932292851382
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.65446176031347,
+    25.345482303762612
+   ],
+   "goal_xy": [
+    0.76482479670992,
+    24.936529509548826
+   ],
+   "task": 5,
+   "seed": 205016,
+   "kind": "policy",
+   "start_xy": [
+    19.152415625230866,
+    16.1491163757901
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654461198791918,
+    25.34548228756634
+   ],
+   "goal_xy": [
+    0.6975165337800628,
+    23.963724244253715
+   ],
+   "task": 5,
+   "seed": 205017,
+   "kind": "policy",
+   "start_xy": [
+    20.045556132608983,
+    16.69139573073616
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654462105661914,
+    25.345484038198343
+   ],
+   "goal_xy": [
+    0.8365143612150432,
+    23.302588884674645
+   ],
+   "task": 5,
+   "seed": 205018,
+   "kind": "policy",
+   "start_xy": [
+    19.631286311842057,
+    15.75438399668405
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654455324662738,
+    25.345474091056875
+   ],
+   "goal_xy": [
+    -0.10238630431876117,
+    23.32472502767386
+   ],
+   "task": 5,
+   "seed": 205019,
+   "kind": "policy",
+   "start_xy": [
+    20.97967333483838,
+    16.210501188301542
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654453548542016,
+    25.345470565011748
+   ],
+   "goal_xy": [
+    -0.3278926422279864,
+    24.909949350351436
+   ],
+   "task": 5,
+   "seed": 205020,
+   "kind": "policy",
+   "start_xy": [
+    20.58693864578844,
+    15.813465558170416
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.65444866356991,
+    25.34546410103809
+   ],
+   "goal_xy": [
+    -0.8585128989450941,
+    23.48087642095538
+   ],
+   "task": 5,
+   "seed": 205021,
+   "kind": "policy",
+   "start_xy": [
+    19.681257350754603,
+    15.669936746432747
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654454382886506,
+    25.345472362492924
+   ],
+   "goal_xy": [
+    -0.21839429273064215,
+    23.981244051237137
+   ],
+   "task": 5,
+   "seed": 205022,
+   "kind": "policy",
+   "start_xy": [
+    19.018497081047627,
+    16.47208973690891
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.65445905112256,
+    25.34547941550968
+   ],
+   "goal_xy": [
+    0.3889448808475624,
+    23.609698590201656
+   ],
+   "task": 5,
+   "seed": 205023,
+   "kind": "policy",
+   "start_xy": [
+    20.103866691126456,
+    16.73137635182425
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654459624364225,
+    25.345479676749314
+   ],
+   "goal_xy": [
+    0.46583677850036165,
+    24.454875675536975
+   ],
+   "task": 5,
+   "seed": 205024,
+   "kind": "policy",
+   "start_xy": [
+    19.42842066163191,
+    15.992442277508406
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654456907702627,
+    25.345475910133075
+   ],
+   "goal_xy": [
+    0.09852748428669988,
+    24.225495020511257
+   ],
+   "task": 5,
+   "seed": 205025,
+   "kind": "policy",
+   "start_xy": [
+    19.318952567612776,
+    16.928785273608412
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654462149907488,
+    25.345483197986
+   ],
+   "goal_xy": [
+    0.8331260954948803,
+    24.542853830431493
+   ],
+   "task": 5,
+   "seed": 205026,
+   "kind": "policy",
+   "start_xy": [
+    20.09081776734137,
+    15.292023503804645
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654452983775734,
+    25.345470475031156
+   ],
+   "goal_xy": [
+    -0.38402858165769027,
+    23.632968871485872
+   ],
+   "task": 5,
+   "seed": 205027,
+   "kind": "policy",
+   "start_xy": [
+    20.155766050885592,
+    16.348556174348953
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654455479838884,
+    25.345474012909765
+   ],
+   "goal_xy": [
+    -0.08332322093770106,
+    23.912341811685035
+   ],
+   "task": 5,
+   "seed": 205028,
+   "kind": "policy",
+   "start_xy": [
+    19.732288056155767,
+    15.087098916889301
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.65446145113396,
+    25.345481842651687
+   ],
+   "goal_xy": [
+    0.7182623215226001,
+    24.966721503953984
+   ],
+   "task": 5,
+   "seed": 205029,
+   "kind": "policy",
+   "start_xy": [
+    19.56533787343793,
+    15.346797147651726
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654461080844126,
+    25.345482546734043
+   ],
+   "goal_xy": [
+    0.6801295108999275,
+    23.306829265898337
+   ],
+   "task": 5,
+   "seed": 205030,
+   "kind": "policy",
+   "start_xy": [
+    20.568315153115087,
+    16.091480032388596
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654452607664933,
+    25.345470145042395
+   ],
+   "goal_xy": [
+    -0.42575293439963025,
+    23.125673268156305
+   ],
+   "task": 5,
+   "seed": 205031,
+   "kind": "policy",
+   "start_xy": [
+    20.04724595213099,
+    15.201568430584341
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.65445549706721,
+    25.345473674727085
+   ],
+   "goal_xy": [
+    -0.08433094895319426,
+    24.50281577623015
+   ],
+   "task": 5,
+   "seed": 205032,
+   "kind": "policy",
+   "start_xy": [
+    20.849185719224987,
+    16.46751631618433
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654457949721383,
+    25.34547725601467
+   ],
+   "goal_xy": [
+    0.234373443652254,
+    24.467251053438474
+   ],
+   "task": 5,
+   "seed": 205033,
+   "kind": "policy",
+   "start_xy": [
+    19.757537010708248,
+    15.985092006659503
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654451354414423,
+    25.34546755967889
+   ],
+   "goal_xy": [
+    -0.5786086593008488,
+    24.576834880604647
+   ],
+   "task": 5,
+   "seed": 205034,
+   "kind": "policy",
+   "start_xy": [
+    20.22433449196527,
+    15.027959295032536
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654448584723035,
+    25.345464090017735
+   ],
+   "goal_xy": [
+    -0.8626376301695331,
+    23.21937933217178
+   ],
+   "task": 5,
+   "seed": 205035,
+   "kind": "policy",
+   "start_xy": [
+    20.305613797188364,
+    15.069298500943269
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654457023191465,
+    25.34547641087659
+   ],
+   "goal_xy": [
+    0.11476943237417347,
+    23.671305664746274
+   ],
+   "task": 5,
+   "seed": 205036,
+   "kind": "policy",
+   "start_xy": [
+    19.170335952177084,
+    15.819909897666902
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654448268018097,
+    25.34546313574345
+   ],
+   "goal_xy": [
+    -0.9100019045714329,
+    24.306867519948796
+   ],
+   "task": 5,
+   "seed": 205037,
+   "kind": "policy",
+   "start_xy": [
+    20.303676193002516,
+    15.744494674194364
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.654448048201512,
+    25.345462495402387
+   ],
+   "goal_xy": [
+    -0.9424949872145911,
+    24.888904068238432
+   ],
+   "task": 5,
+   "seed": 205038,
+   "kind": "policy",
+   "start_xy": [
+    20.28725010785834,
+    16.68197280964234
+   ]
+  },
+  {
+   "success": false,
+   "env_steps": 1000,
+   "decisions": 200,
+   "success_step": null,
+   "teleports": 0,
+   "exits": [],
+   "first_teleport_decision": null,
+   "trapped": false,
+   "final_xy": [
+    18.65446073476854,
+    25.345480838701793
+   ],
+   "goal_xy": [
+    0.6144676479462146,
+    24.964289420465573
+   ],
+   "task": 5,
+   "seed": 205039,
+   "kind": "policy",
+   "start_xy": [
+    20.035215916529523,
+    15.41298025898144
+   ]
+  }
+ ],
+ "device": "cpu-fp32"
+}

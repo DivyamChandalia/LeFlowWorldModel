@@ -1,0 +1,3 @@
+/media/beegfs-new/users/divyam.c/personal/LeFlowWorldModel/home/.cache/stable-pretraining/runs/20261206/213657/96937f8a6188  (elbaf: epochs 0-4 kept; its partial epoch 5 dropped)
+/media/beegfs-new/users/divyam.c/personal/LeFlowWorldModel/home/.cache/stable-pretraining/runs/20261206/232616/b01421a923d0  (brook: epochs 5-9, resumed from the epoch-5 checkpoint)
+merged by hand 2026-12-07 (brook's script picked elbaf's file: elbaf's pod flushed it after brook's start marker); per-batch validation rows (empty epoch) of brook offset by 7580 in the step column, as one uninterrupted run would log them

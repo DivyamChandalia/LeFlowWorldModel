@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 REPO = "https://github.com/DivyamChandalia/LeFlowWorldModel"
 REV1_URL = f"{REPO}/blob/8a418ef3416762de4951982067dd34b96440bf98/paper/main.pdf"
-REV2_URL = f"{REPO}/blob/v2-experiments/paper/revision2.pdf"  # the branch's latest build
+REV2_URL = f"{REPO}/blob/main/paper/revision2.pdf"  # main's latest build
 TITLE = ["Training Self-Supervised Flow-Matching", "World Models with SIGReg"]
 INK, MUTED, LINK, RULE = "#1F1E1C", "#5F5D58", "#1F5FBF", "#D9D6CF"
 
