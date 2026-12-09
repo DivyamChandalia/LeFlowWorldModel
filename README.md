@@ -14,8 +14,8 @@ exits; the flow models sample sixteen, which split over the three exits, one of 
 view. Beside each maze: the view decoded from the model's imagined latent by a decoder trained on its frozen encoder; for
 the flow models, one sample per exit (1: the true exit), numbered in the maze.</em></p>
 
-**Paper:** [revision 2](paper/revision2.pdf) (scaling up) ·
-[revision 1](https://github.com/DivyamChandalia/LeFlowWorldModel/blob/8a418ef3416762de4951982067dd34b96440bf98/paper/main.pdf)
+**Paper:** [latest manuscript](paper/main.pdf) (revision 2, scaling up) ·
+[revision 1](paper/revision1.pdf)
 (initial ideation and small-scale testing)
 
 ## What this is
@@ -127,7 +127,7 @@ hardware and output.
 | policy evaluation (CPU) | `ac_wide.sh` | all six policies and both oracles on 500 random start-goal pairs |
 | figures | `gifs.sh`, `view.sh`, `drift.sh` | the GIFs (`view.sh`: pixel decoders and the camera views), the imagination stills, wall drift |
 
-**Paper.** `bash paper/build.sh` builds `paper/revision2.pdf` with Tectonic, installed into a repository-local conda
+**Paper.** `bash paper/build.sh` builds `paper/revision2.pdf` (and copies it to `paper/main.pdf`, the latest manuscript) with Tectonic, installed into a repository-local conda
 environment on first use. The figures are drawn by `paper/figs/v2/make_lambda_fig.py` (Fig. 4),
 `paper/figs/make_figs.py` (`fig_collapse_modes`, Fig. 3) and `fmjepa/teleport_gif_run.py v2/runs/teleport_gif
 --figs-only` (Fig. 1).
