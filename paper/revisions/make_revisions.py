@@ -18,12 +18,14 @@ INK, MUTED, LINK, RULE = "#1F1E1C", "#5F5D58", "#1F5FBF", "#D9D6CF"
 
 REVISIONS = [
     {"name": "Revision 1", "date": "30 November 2026", "url": REV1_URL, "link": "Open Revision 1 (PDF)",
+     "path": "paper/revision1.pdf",
      "subtitle": "Collapse Modes, a Recipe, Branching, and Endpoint Optimism in Planning",
      "text": ["Initial ideation and small-scale testing. The idea: replace LeWorldModel's deterministic predictor with "
               "a conditional flow-matching predictor, trained jointly with the encoder under SIGReg. Tested at small "
               "scale (112 px, one 4 GB GPU): the failure modes of this combination and a training recipe that avoids "
               "them, first evidence of branching predictions on a stochastic teleport maze, and planning on Push-T."]},
     {"name": "Revision 2", "date": "December 2026", "url": REV2_URL, "link": "Open Revision 2 (PDF)",
+     "path": "paper/revision2.pdf",
      "subtitle": "Failure Modes and Gains in a Stochastic Environment",
      "text": ["Scaling up: the same idea at LeWorldModel's scale, with its own data, training code and official "
               "checkpoint (one training seed per model).",
@@ -57,12 +59,16 @@ def main():
         line(t, 0.30, fontsize=15, color=INK, weight="bold")
     y -= 0.10 / Hh
     line("Divyam Chandalia", 0.30, fontsize=10.5, color=MUTED)
+    # GitHub's PDF viewer does not follow links inside a PDF: say how to reach the revisions from there
+    line("Viewing this on GitHub? Links inside a PDF do not open there: click \u201cpaper\u201d in the file path at the top of", 0.19,
+         fontsize=9.2, color=INK)
+    line("the GitHub page to open the folder, which lists both revisions with working links.", 0.30, fontsize=9.2, color=INK)
     fig.add_artist(plt.Line2D([L, R], [y, y], transform=fig.transFigure, color=RULE, lw=1.0))
     y -= 0.30 / Hh
     for rev in REVISIONS:
         line(f"{rev['name']}  ·  {rev['date']}", 0.30, fontsize=12.5, color=INK, weight="bold", url=rev["url"])
         line(rev["subtitle"], 0.28, fontsize=10.5, color=INK, style="italic")
-        line(f"{rev['link']}  →", 0.32, fontsize=10.5, color=LINK, url=rev["url"])
+        line(f"{rev['link']}  →   (in this repository: {rev['path']})", 0.32, fontsize=10.5, color=LINK, url=rev["url"])
         for para in rev["text"]:
             bullet = para.startswith("- ")
             body = para[2:] if bullet else para
