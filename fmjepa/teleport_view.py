@@ -12,10 +12,10 @@ decoder  one per encoder of fmjepa/teleport_gif.py's models (LeWM TA5_lewm_lam0.
 views    the clips, actions and rollouts of fmjepa/teleport_gif.py (same rule and seeds, K = 4; M_VIEW = 16 samples, LeWM's
          single prediction), now keeping the imagined latents. The real view is the episode replayed in the simulator and
          rendered as the training frames (shown once); the imagined view decodes the model's latent at each decision. LeWM:
-         its one future. Flow models: three samples, one per teleporter exit (a sample's exit: the exit it is at within
-         WIN decisions after the true teleport), the true exit on top (its sample closest to the true path),
+         its one future. Flow models: three samples, one per teleporter exit (a sample's exit: where its jump near the
+         true teleport lands, or where it is right after it if it does not jump; landing()), the true exit on top (its sample closest to the true path),
          numbered as in the maze (pick_views).
-outputs  paper/figs/v2/teleport/imagination_views4{,_ft}.gif (an early-teleport clip, then OGBench's clips; offline / fine-tuned,
+outputs  paper/figs/v2/teleport/imagination_views4b{,_ft}.gif (an early-teleport clip, then OGBench's clips; offline / fine-tuned,
          the README's is _ft),
          decoder_check.png (held-out frames and their reconstructions), OUT/view.json (decoder metrics, chosen samples),
          decoders in $FMJEPA_CKPT/decoder_<spec>.pt.
@@ -150,18 +150,52 @@ def decode(dec, z):
 
 
 EXIT_NAME = ("sealed trap", "exit (6,1)", "exit (6,10)")
-WIN = 3  # decisions after the true teleport in which a sample's position decides its exit
+WIN = 3  # decisions around the true teleport in which a sample's jump counts as its teleport
 M_VIEW = int(os.environ.get("VIEW_M", 2 if SMOKE else 16))  # flow samples per clip: enough to land on every exit
-EARLY_TELE, EARLY_AFTER, EARLY_SEED = 5, 25, 7  # the early-teleport clip: teleport within 5 decisions, >= 25 after it
+EARLY_TELE, EARLY_AFTER, EARLY_SEED = 5, 30, 7  # the early-teleport clip: teleport within 5 decisions, then 30 shown
+EARLY_CANDIDATES = 2 if SMOKE else 8  # early clips imagined; the one with clean samples on the most exits is shown
 
 
-def find_early_clip():
-    """the first GIF clip (the user, 2026-12-09: "add a sample where the teleport happens early on so that the distinct
-    possibilities are more pronounced"): (start, goal) cell pairs drawn in a fixed order (seed EARLY_SEED), the start
-    one or two cells from a teleporter, any open goal; the first episode of OGBench's teleport-taking oracle (as
-    teleport_gif.find_clips: unit vector to the BFS subgoal, each action held 5 env steps, OGBench's start noise and exit
-    from the episode seed) with exactly one teleport, within its first EARLY_TELE decisions, landing on an open exit,
-    that reaches the goal within T_MAX decisions with at least EARLY_AFTER decisions after the teleport"""
+def second_teleport(env, u, seed, s_ij, g_ij, acts, first):
+    """True if the oracle's actions after the teleport, replayed in the simulator from any of the three exits, lead into a
+    teleporter again (an exit next to a teleporter can send the agent through it a second time): a sample landing on
+    that exit would then show two outcomes in one view"""
+    for e in range(3):
+        np.random.seed(seed)
+        env.reset(seed=seed, options=dict(task_info=dict(init_ij=s_ij, goal_ij=g_ij)))
+        done = False
+        for a in acts[:first + 1]:  # up to and including the true teleport
+            for _ in range(te.REPEAT):
+                _, _, term, trunc, _ = env.step(a)
+                if term or trunc:
+                    done = True
+                    break
+            if done:
+                break
+        u.set_xy(te.EXIT_XY[e].copy())
+        for a in acts[first + 1:]:
+            for _ in range(te.REPEAT):
+                x0 = u.get_xy().copy()
+                _, _, term, trunc, _ = env.step(a)
+                if np.linalg.norm(u.get_xy() - x0) > 2.0:
+                    return True
+                if term or trunc:
+                    break
+            if term or trunc:
+                break
+    return False
+
+
+def find_early_clips(n_cand=EARLY_CANDIDATES):
+    """candidates for the first GIF clip (the user, 2026-12-09: "add a sample where the teleport happens early on so
+    that the distinct possibilities are more pronounced"; then: one clean view per exit): (start, goal) cell pairs in a
+    fixed order (seed EARLY_SEED), the start one or two cells from a teleporter that lies more than 6 units from every
+    exit (so every landing is a long, unambiguous jump), any open goal; an episode of OGBench's teleport-taking oracle
+    (as teleport_gif.find_clips: unit vector to the BFS subgoal, each action held 5 env steps, OGBench's start noise
+    and exit from the episode seed) qualifies if it teleports exactly once within its first EARLY_TELE decisions, onto
+    an open exit, and goes on for at least 20 decisions (shown up to EARLY_AFTER after the teleport, or to the goal),
+    and its shown actions after the teleport lead into no teleporter from any exit (second_teleport). The first
+    n_cand qualifying episodes are returned; main() keeps the one whose imagined samples land cleanly on the most exits"""
     import gymnasium
     import ogbench.locomaze  # noqa: F401  (registers pointmaze-teleport-v0)
     env = gymnasium.make("pointmaze-teleport-v0", max_episode_steps=te.MAX_STEPS)
@@ -169,26 +203,28 @@ def find_early_clip():
     maze = u.maze_map.copy()
     cells = [(i, j) for i in range(maze.shape[0]) for j in range(maze.shape[1])
              if maze[i, j] == 0 and (i, j) != tuple(te.SEALED_IJ) and (i, j) not in te.TELE_IN_IJ]
-    near = [c for c in cells if any(1 <= abs(c[0] - t[0]) + abs(c[1] - t[1]) <= 2 for t in te.TELE_IN_IJ)]
+    far = [t for t in te.TELE_IN_IJ if np.linalg.norm(te.EXIT_XY - te.ij_to_xy(t)[None], axis=1).min() > 6.0]
+    near = [c for c in cells if any(1 <= abs(c[0] - t[0]) + abs(c[1] - t[1]) <= 2 for t in far)]
     rng = np.random.default_rng(EARLY_SEED)
-    for attempt in range(5000):
+    out = []
+    for attempt in range(20000):
         s_ij, g_ij = near[rng.integers(len(near))], cells[rng.integers(len(cells))]
         seed = 400000 + attempt
         np.random.seed(seed)
         env.reset(seed=seed, options=dict(task_info=dict(init_ij=s_ij, goal_ij=g_ij)))
         start, goal = u.get_xy().copy(), np.asarray(u.cur_goal_xy, np.float64).copy()
-        acts, P, exits, first, ok = [], [], [], None, False
+        acts, P, tele = [], [], []  # tele: (decision, exit, distance of the entrance to the nearest exit)
         for k in range(tg.T_MAX):
+            if (not tele and k >= EARLY_TELE) or (tele and k > tele[0][0] + EARLY_AFTER):
+                break  # decided: no early teleport, or the shown window is complete
             a = te.oracle_action(maze, u.get_xy(), goal)
             done = False
             for _ in range(te.REPEAT):
                 x0 = u.get_xy().copy()
-                _, _, term, trunc, info = env.step(a)
+                _, _, term, trunc, _ = env.step(a)
                 if np.linalg.norm(u.get_xy() - x0) > 2.0:
-                    exits.append(int(np.linalg.norm(te.EXIT_XY - u.get_xy()[None], axis=1).argmin()))
-                    first = k if first is None else first
-                if info.get("success", 0.0) > 0:
-                    ok = True
+                    tele.append((k, int(np.linalg.norm(te.EXIT_XY - u.get_xy()[None], axis=1).argmin()),
+                                 float(np.linalg.norm(te.EXIT_XY - x0[None], axis=1).min())))
                 if term or trunc:
                     done = True
                     break
@@ -196,79 +232,120 @@ def find_early_clip():
             P.append(u.get_xy().copy())
             if done:
                 break
-        if (ok and len(exits) == 1 and exits[0] != 0 and first is not None and first < EARLY_TELE
-                and len(P) - first - 1 >= EARLY_AFTER):
-            return {"task": (tuple(int(x) for x in s_ij), tuple(int(x) for x in g_ij)), "seed": int(seed), "start": start,
-                    "goal": goal, "acts": np.array(acts), "truth": np.array(P), "exit": exits[0], "maze": np.asarray(maze),
-                    "tried": attempt + 1,
-                    "label": f"start {tuple(s_ij)}, goal {tuple(g_ij)}: teleport at decision {first + 1}"}
-    raise SystemExit("no episode passes the early-teleport rule")
+        if not tele or tele[0][0] >= EARLY_TELE or tele[0][1] == 0 or tele[0][2] <= 6.0:
+            continue
+        first, exit_ = tele[0][:2]
+        end = min(len(P), first + 1 + EARLY_AFTER)
+        if end - first - 1 < 20 or any(t_[0] < end for t_ in tele[1:]):
+            continue
+        acts, P = acts[:end], P[:end]
+        if second_teleport(env, u, seed, s_ij, g_ij, acts, first):
+            continue
+        out.append({"task": (tuple(int(x) for x in s_ij), tuple(int(x) for x in g_ij)), "seed": int(seed),
+                    "start": start, "goal": goal, "acts": np.array(acts), "truth": np.array(P), "exit": exit_,
+                    "maze": np.asarray(maze), "tried": attempt + 1, "early": True,
+                    "label": f"start {tuple(s_ij)}, goal {tuple(g_ij)}: teleport at decision {first + 1}"})
+        if len(out) == n_cand:
+            break
+    if not out:
+        raise SystemExit("no episode passes the early-teleport rule")
+    return out
+
+
+def trim_still(c, radius=1.5):
+    """end a clip where the true path stops making progress (the user, 2026-12-09: "frame 11 to 35 can be cut, it's
+    just the ball oscillating"): at the first decision from which every later true position stays within `radius`
+    units; truncates the true path, the real frames and every sample's positions and decoded frames"""
+    P = c["truth"]
+    end = len(P)
+    for k in range(len(P)):
+        if np.linalg.norm(P[k:] - P[k][None], axis=1).max() <= radius:
+            end = k + 1
+            break
+    if end >= len(P):
+        return
+    c["truth"], c["real"] = P[:end], c["real"][:end + 1]
+    for suf, d in c["samples"].items():
+        for lab in d:
+            d[lab] = d[lab][:, :end]
+            c["all_views"][suf][lab] = [v[:end + 1] for v in c["all_views"][suf][lab]]
+    print(f"{c['label']}: trimmed to {end} decisions (the true path is still after that)", flush=True)
 
 
 def landing(P, start, truth):
-    """each sample's exit at the true teleport: the first of the WIN decisions after the true jump at which the sample
-    is within 2.5 units of an exit centre (by position, not step length: an exit next to the teleporter is a short
-    step away), else None"""
+    """each sample's exit at the true teleport. A sample that jumps (a step > JUMP) within WIN decisions of the true
+    jump: the exit nearest to where that jump lands (a sample may jump a decision late, while still next to the
+    teleporter). A sample that does not: the exit it is at right after the true jump (an exit next to the teleporter is
+    a short step away). None if not within 2.5 units of an exit."""
     tr = np.concatenate([start[None], truth], 0)
     kt = int(np.flatnonzero(np.linalg.norm(np.diff(tr, axis=0), axis=1) > tg.JUMP)[0])
     Pf = np.concatenate([np.repeat(start[None, None], len(P), 0), P], 1)
+    d = np.linalg.norm(np.diff(Pf, axis=1), axis=-1)
+    lo, hi = max(0, kt - WIN), min(d.shape[1], kt + WIN + 1)
     out = []
     for s in range(len(P)):
-        lab = None
-        for k in range(kt + 1, min(kt + 1 + WIN, Pf.shape[1])):
-            dist = np.linalg.norm(te.EXIT_XY - Pf[s, k][None], axis=1)
-            if dist.min() <= 2.5:
-                lab = int(dist.argmin())
-                break
-        out.append(lab)
+        k = lo + int(d[s, lo:hi].argmax())
+        q = Pf[s, k + 1] if d[s, k] > tg.JUMP else Pf[s, min(kt + 1, Pf.shape[1] - 1)]
+        dist = np.linalg.norm(te.EXIT_XY - q[None], axis=1)
+        out.append(int(dist.argmin()) if dist.min() <= 2.5 else None)
     return out
 
 
 def pick_views(P, start, true_exit, truth):
-    """samples to show: [(sample, exit)]. LeWM (one sample): itself. Flow models: three, one per teleporter exit where a
-    sample lands there: on top the sample closest to the true path among those landing on the true exit (if none does,
-    the closest sample overall), then the closest sample on each other exit; filled up to three with the next closest
-    samples"""
+    """samples to show: [(sample, exit)]. LeWM (one sample): itself. Flow models: at most one per teleporter exit, only
+    samples whose imagined path jumps at most once (a second, spurious leap would show two outcomes in one view; zero
+    jumps: the short hop to the exit next to a teleporter), the true exit first (its sample closest to the true path),
+    then the other exits (each its sample closest to the true path); an exit with no such sample is not shown"""
     land = landing(P, start, truth)
     if len(P) == 1:
         return [(0, land[0])]
     md = np.linalg.norm(P - truth[None], axis=-1).mean(1)
-    order = list(np.argsort(md))
-    on_true = [s for s in order if land[s] == true_exit]
-    top = on_true[0] if on_true else order[0]
-    out, used = [(int(top), land[top])], {land[top]}
+    Pf = np.concatenate([np.repeat(start[None, None], len(P), 0), P], 1)
+    n_jumps = (np.linalg.norm(np.diff(Pf, axis=1), axis=-1) > tg.JUMP).sum(1)
+    clean = [s_ for s_ in np.argsort(md) if n_jumps[s_] <= 1 and land[s_] is not None]
+    out = []
     for e in [true_exit] + [x for x in range(3) if x != true_exit]:
-        if e in used:
-            continue
-        cand = [s for s in order if land[s] == e]
+        cand = [s_ for s_ in clean if land[s_] == e]
         if cand:
             out.append((int(cand[0]), e))
-            used.add(e)
-    for s in order:
-        if len(out) >= 3:
-            break
-        if int(s) not in [x for x, _ in out]:
-            out.append((int(s), land[s]))
-    return out[:3]
+    return out
 
 
 def make_gif(clips, suf, models, path, INK, plt):
-    """one real view, then each model's maze with its imagined views beside it (LeWM: its one future; flow models: one
-    sample per teleporter exit, the true exit on top, numbered as in the maze); one legend; the clips one after another,
-    then the GIF loops (as teleport_gif.make_gif)"""
+    """one compact row: the real view with the legend under it, then each model's maze with its imagined views stacked
+    beside it (LeWM: its one future; flow models: one sample per teleporter exit, the true exit on top, numbered and
+    drawn bold in the maze, the other samples faint); one status line; the clips one after another, then the GIF loops"""
     from matplotlib.animation import FuncAnimation, PillowWriter
+    from matplotlib.lines import Line2D
     hold, n = 15, len(clips)
-    fig = plt.figure(figsize=(13.6, 4.15))
-    ratios = [1.0] + [3.0, 1.0] * len(models)
-    gs = fig.add_gridspec(1, len(ratios), width_ratios=ratios, left=0.008, right=0.995, top=0.88, bottom=0.17,
-                          wspace=0.06)
-    ax_real = fig.add_subplot(gs[0].subgridspec(3, 1, hspace=0.32)[0])
+    mz = clips[0]["maze"]
+    asp = mz.shape[0] / mz.shape[1]  # maze height / width
+    unit = 1.0
+    fig = plt.figure(figsize=(unit * (1.15 + 3 * len(models)), unit * (3 * asp + 1.25) + 0.35))
+    # top row: the legend, then each model's maze; bottom row: every camera view at one size, side by side (the real
+    # view, then each model's imagined views under its maze), so all can be compared in one glance
+    gs = fig.add_gridspec(2, 1 + len(models), width_ratios=[1.15] + [3.0] * len(models),
+                          height_ratios=[3 * asp, 1.25], left=0.004, right=0.996, top=0.855, bottom=0.01,
+                          wspace=0.06, hspace=0.12)
+    ax_leg = fig.add_subplot(gs[0, 0])
+    ax_leg.axis("off")
+    ax_real = fig.add_subplot(gs[1, 0])
     axm, axv = [], []
     for k in range(len(models)):
-        axm.append(fig.add_subplot(gs[1 + 2 * k]))
-        sub = gs[2 + 2 * k].subgridspec(3, 1, hspace=0.32)
+        axm.append(fig.add_subplot(gs[0, 1 + k]))
+        sub = gs[1, 1 + k].subgridspec(1, 3, wspace=0.08)
         axv.append([fig.add_subplot(sub[r]) for r in range(3)])
+    hs = [Line2D([], [], color=INK, lw=1.6), Line2D([], [], color="#888", lw=1.6),
+          Line2D([], [], color="#888", lw=0.9, alpha=0.4),
+          Line2D([], [], color="#888", ls=(0, (1, 1.6)), marker="o", ms=4, mfc="none", markevery=[-1]),
+          Line2D([], [], color=tg.GOAL_COL, marker="*", ls="", ms=7, mec=INK, mew=0.5),
+          Line2D([], [], color="#8A5CC7", ls="--"), Line2D([], [], color="#8A5CC7", marker="o", ls="", alpha=0.4),
+          Line2D([], [], color="#C0392B", marker="o", ls="", alpha=0.4)]
+    ax_leg.legend(hs, ["true path", "shown samples (1-3)", "other samples", "jump, lands at ring", "goal", "teleporter",
+                       "open exit", "sealed trap"], loc="upper left", fontsize=6, frameon=False, handlelength=1.6,
+                  borderaxespad=0.1, labelspacing=0.5)
     st = {"ci": None, "ups": None}
+    short = {"LeWM": "LeWM", "seq-flow K=4": "seq-flow", "DF seq-flow K=4": "DF seq-flow"}
 
     def thumb(ax_, im, ttl, col, lw):
         ax_.cla()
@@ -281,41 +358,45 @@ def make_gif(clips, suf, models, path, INK, plt):
             sp.set_visible(True)
             sp.set_edgecolor(col)
             sp.set_linewidth(lw)
-        ax_.set_title(ttl, fontsize=7, color=col, pad=2)
+        ax_.set_title(ttl, fontsize=6.3, color=col, pad=1.5)
         return h_
 
     def show(ci):
         c = clips[ci]
-        st["ups"] = [(None, [], [(thumb(ax_real, c["real"], "real view", INK, 0.8), c["real"])])]
+        st["ups"] = [(None, [], [(thumb(ax_real, c["real"], "real view", INK, 1.0), c["real"])])]
         for k, (lab, _) in enumerate(models):
             col = tg.col_of(lab)
             a = axm[k]
             a.cla()
             Pg = c["samples"][suf][lab]
-            up = tg.panel(a, c["maze"], tg.title(lab, suf, len(Pg)), col, Pg, tg.trpath(c), c["goal"], INK, plt)
-            picks, views, marks = c["picks"][suf][lab], [], []
+            picks = c["picks"][suf][lab]
+            name = f"{short.get(lab, lab)}: " + ("one future" if len(Pg) == 1 else f"{len(Pg)} samples")
+            up = tg.panel(a, c["maze"], name, col, Pg, tg.trpath(c), c["goal"], INK, plt, al_samples=0.16,
+                          bold=tuple(s_ for s_, _ in picks) if len(Pg) > 1 else (), title_fs=8.5)
+            views, marks = [], []
+            slots = [1] if len(Pg) == 1 else list(range(len(picks)))  # LeWM's one view in the middle slot
             for r in range(3):
-                if r >= len(picks):
+                if r not in slots:
                     axv[k][r].set_visible(False)
-                    continue
+            for r, slot in enumerate(slots):
                 s_, e = picks[r]
                 im = c["views"][suf][lab][r]
                 if len(Pg) == 1:
-                    ttl = "imagined view"
+                    ttl = "imagined"
                 else:
-                    ttl = f"{r + 1}: " + ("no exit" if e is None else EXIT_NAME[e]) + (" (true)" if e == c["exit"] else "")
+                    where = "no exit" if e is None else ("true exit" if e == c["exit"] else
+                                                         ("trap" if e == 0 else EXIT_NAME[e].replace("exit ", "")))
+                    ttl = f"{r + 1}: {where}"
                     Pb = np.concatenate([c["start"][None], Pg[s_]], 0)
-                    mk = a.text(0, 0, str(r + 1), fontsize=6.5, color="white", ha="center", va="center", zorder=9,
-                                fontweight="bold", bbox=dict(boxstyle="circle,pad=0.18", fc=col, ec="white", lw=0.6))
+                    mk = a.text(0, 0, str(r + 1), fontsize=6, color="white", ha="center", va="center", zorder=9,
+                                fontweight="bold", bbox=dict(boxstyle="circle,pad=0.15", fc=col, ec="white", lw=0.5))
                     marks.append((mk, Pb))
-                views.append((thumb(axv[k][r], im, ttl, col, 1.5), im))
+                views.append((thumb(axv[k][slot], im, ttl, col, 1.4), im))
             st["ups"].append((up, marks, views))
         st["ci"] = ci
     show(0)
-    tg.legend(fig, INK, 7, fs=6.3, open_exit=True)
-    fig.text(0.5, 0.075, "numbers: the samples whose decoded views are shown, one per teleporter exit (the true exit "
-             "first); every view is decoded from the model's own latent", ha="center", fontsize=6.3, color=INK)
-    txt = fig.text(0.5, 0.985, "", ha="center", va="top", fontsize=8, color=INK)
+    stage = "after one round of fine-tuning" if suf else "before fine-tuning"
+    txt = fig.text(0.5, 0.985, "", ha="center", va="top", fontsize=8.5, color=INK)
     seq = [(ci, min(f, len(c["truth"]))) for ci, c in enumerate(clips) for f in range(len(c["truth"]) + 1 + hold)]
 
     def frame(k):
@@ -330,9 +411,12 @@ def make_gif(clips, suf, models, path, INK, plt):
             for h_, im in views:
                 h_.set_data(im[t])
         c = clips[ci]
-        txt.set_text(f"{c['label']} ({ci + 1}/{n}): OGBench oracle's actions, open loop, the same start frame for every "
-                     f"model: decision {t} / {len(c['truth'])}")
+        txt.set_text(f"{c['label']}  ({ci + 1}/{n})   ·   oracle's actions, open loop, models {stage}   ·   "
+                     f"decision {t} / {len(c['truth'])}")
         return []
+    if os.environ.get("VIEW_PREVIEW"):  # one still of the first clip, halfway, to check the layout
+        frame(next(k for k, (ci, t) in enumerate(seq) if ci == 0 and t >= len(clips[0]["truth"]) // 2))
+        fig.savefig(os.environ["VIEW_PREVIEW"] + f"{suf}.png", dpi=100)
     FuncAnimation(fig, frame, frames=len(seq), blit=False).save(str(path), writer=PillowWriter(fps=10), dpi=100)
     plt.close(fig)
 
@@ -355,7 +439,7 @@ def check_figure(rows, path, plt):
 def gifs(clips, fig_dir):
     plt, INK, _ = td.style()
     for suf, models in tg.SETS.items():
-        p = fig_dir / f"imagination_views4{suf}.gif"
+        p = fig_dir / f"imagination_views4b{suf}.gif"
         make_gif(clips, suf, models, p, INK, plt)
         print(f"wrote {p} ({p.stat().st_size / 1e6:.1f} MB)", flush=True)
 
@@ -371,6 +455,7 @@ def main():
         maze = np.asarray(td.make_env().maze_map)
         for c in clips:
             c["maze"] = maze
+            trim_still(c)
             for suf, d in c["samples"].items():
                 for lab, P in d.items():
                     c["picks"][suf][lab] = pick_views(P, c["start"], c["exit"], c["truth"])
@@ -385,7 +470,7 @@ def main():
     clips = tg.find_clips()
     for c in clips:
         c["label"] = f"OGBench task {c['task']}"
-    clips = [find_early_clip()] + clips
+    clips = find_early_clips() + clips
     for i, c in enumerate(clips):
         c["real"], xy = te.render_episode(c["task"], c["seed"], c["acts"])
         assert len(c["real"]) == len(c["truth"]) + 1 and np.allclose(xy[1:], c["truth"], atol=1e-3), (c["task"], len(c["real"]))
@@ -462,6 +547,24 @@ def main():
             print(f"[{lab}{suf}] {spec} | {time.time() - t1:.0f}s", flush=True)
             del wm
             torch.cuda.empty_cache()
+    early = [c for c in clips if c.get("early")]
+    if early:  # the early candidate whose flow models' samples land cleanly on the most exits (the first among ties)
+        def score(c):
+            return sum(len(c["picks"][suf][lab]) for suf in c["picks"] for lab in c["picks"][suf]
+                       if len(c["samples"][suf][lab]) > 1)
+        for c in early:
+            print(f"early candidate {c['label']} (seed {c['seed']}): clean exits shown {score(c)} of "
+                  f"{3 * sum(1 for suf in c['picks'] for lab in c['picks'][suf] if len(c['samples'][suf][lab]) > 1)}",
+                  flush=True)
+        best = max(early, key=score)
+        clips = [best] + [c for c in clips if not c.get("early")]
+        print(f"early clip: {best['label']} (seed {best['seed']})", flush=True)
+    for c in clips:  # end each clip where the true path stops making progress, then re-pick on what is shown
+        trim_still(c)
+        for suf, d in c["samples"].items():
+            for lab, P in d.items():
+                c["picks"][suf][lab] = pick_views(P, c["start"], c["exit"], c["truth"])
+                c["views"][suf][lab] = [c["all_views"][suf][lab][s_] for s_, _ in c["picks"][suf][lab]]
     plt, INK, _ = td.style()
     if len(check) > 1:
         check_figure(check, fig_dir / "decoder_check.png", plt)

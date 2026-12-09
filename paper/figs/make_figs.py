@@ -56,13 +56,13 @@ def fig_collapse_modes():
         v = [max(res[k]["probe"][key], 0) for k in rr]
         ax[0].bar(x + (j - .5) * .36, v, .34, color=[INK2, MUTED][j], label=lab)
     ax[0].set_xticks(x, list(rr), fontsize=6)
-    ax[0].set(ylabel="state probe $R^2$", title="(a) state probe", ylim=(0, 1.05))
+    ax[0].set(ylabel="state probe $R^2$ (↑)", title="(a) state probe", ylim=(0, 1.05))
     ax[0].legend(loc="upper center", bbox_to_anchor=(.5, -.42), ncol=1, fontsize=5.8)
     ax[0].grid(axis="x", visible=False)
     c1 = [res[k]["rollout"]["h1"]["copy_ratio"] for k in rr]
     sa = [res[k]["rollout"]["h1"]["shufA_ratio"] for k in rr]
-    ax[1].bar(x - .18, c1, .34, color=MUTED, label="error / copy-last error")
-    ax[1].bar(x + .18, sa, .34, color=VIO, label="shuffled-action / true-action error")
+    ax[1].bar(x - .18, c1, .34, color=MUTED, label="error / copy-last error (↓, < 1 beats copying)")
+    ax[1].bar(x + .18, sa, .34, color=VIO, label="shuffled / true-action error (↑, > 1 uses the action)")
     ax[1].axhline(1, color=INK2, lw=.6, ls=":")
     for i in range(3):
         ax[1].text(x[i] - .18, c1[i] + .03, f"{c1[i]:.2f}", ha="center", fontsize=5.4, color=INK2)

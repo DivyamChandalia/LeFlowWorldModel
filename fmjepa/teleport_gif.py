@@ -142,16 +142,19 @@ def arc(p, q, n=40):
     return (1 - u) ** 2 * p + 2 * (1 - u) * u * c + u ** 2 * q
 
 
-def panel(a, maze, title, col, Pg, tr, goal, INK, plt):
+def panel(a, maze, title, col, Pg, tr, goal, INK, plt, al_samples=None, bold=(), title_fs=9):
     """one model's imagination on the maze with the goal; returns update(t) drawing decisions 0..t. Walking is a solid
     line; a jump (teleport, or an imagined leap) breaks it and shows as a dotted arc to a ring where it lands, drawn
-    from the decision it happens"""
+    from the decision it happens. al_samples: opacity of the samples (default 0.45, or 0.8 for one); bold: samples drawn
+    thicker and opaque (fmjepa/teleport_view.py: the ones whose views are shown)"""
     td.draw_maze(a, maze, plt)
     a.plot([goal[0]], [goal[1]], marker="*", ms=15, color=GOAL_COL, mec=INK, mew=0.7, zorder=7, ls="")
-    a.set_title(title, fontsize=9)
+    a.set_title(title, fontsize=title_fs)
     S = Pg.shape[0]
     Pf = np.concatenate([np.repeat(tr[None, :1], S, 0), Pg], 1)  # every sample starts at the true start
-    paths = [(tr, INK, 1.6, 1.0, 3)] + [(Pf[s_], col, 0.9, 0.45 if S > 1 else 0.8, 2) for s_ in range(S)]
+    al0 = al_samples if al_samples is not None else (0.45 if S > 1 else 0.8)
+    paths = [(tr, INK, 1.6, 1.0, 3)] + [(Pf[s_], col, 1.6, 0.95, 2.5) if s_ in bold else (Pf[s_], col, 0.9, al0, 2)
+                                        for s_ in range(S)]
     items = []
     for P, c, lw, al, z in paths:
         Q, idx, jumps = broken(P)

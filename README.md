@@ -4,7 +4,7 @@ Flow-matching world models trained end-to-end from pixels with SIGReg: a stochas
 [LeWorldModel](https://github.com/lucas-maes/le-wm) (LeWM).
 
 <p align="center">
-  <img src="paper/figs/v2/teleport/imagination_views4_ft.gif" width="100%" alt="LeWM, seq-flow and DF seq-flow imagining OGBench's teleport maze, with the real and the imagined camera view">
+  <img src="paper/figs/v2/teleport/imagination_views4b_ft.gif" width="100%" alt="LeWM, seq-flow and DF seq-flow imagining OGBench's teleport maze, with the real and the imagined camera view">
 </p>
 
 <p align="center"><em>Imagination in OGBench's teleport maze, each model after one round of fine-tuning on real experience:
@@ -14,7 +14,7 @@ exits; the flow models sample sixteen, which split over the three exits, one of 
 view. Beside each maze: the view decoded from the model's imagined latent by a decoder trained on its frozen encoder; for
 the flow models, one sample per exit (1: the true exit), numbered in the maze.</em></p>
 
-**Paper:** [revision 2](paper/revision2.pdf) (scaling up, this branch) ·
+**Paper:** [revision 2](paper/revision2.pdf) (scaling up) ·
 [revision 1](https://github.com/DivyamChandalia/LeFlowWorldModel/blob/8a418ef3416762de4951982067dd34b96440bf98/paper/main.pdf)
 (initial ideation and small-scale testing)
 

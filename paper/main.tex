@@ -228,9 +228,16 @@ training mode \cite{wu2021rethinking}.
 \section{Failure modes}
 \label{sec:failure}
 
-Training on \cref{eq:ours} can reach a low prediction loss with a useless or degraded model in three ways
-(\cref{tab:failure}). Only R1 shows in the logged loss, as a saturated \SIGReg{} statistic; R2 and R3 show only in
-simple measurements on held-out frames, and R3 even lowers the prediction loss.
+Training on \cref{eq:ours} can fail in three ways (\cref{tab:failure}). R1, global collapse, is the familiar one: the
+latents become constant, and it shows directly in the logged loss as a saturated \SIGReg{} statistic. R2 and R3 are the
+ones to watch for, because the logged loss gives no warning while the model gets worse: the \SIGReg{} statistic stays
+low, and in R3 the prediction loss keeps falling too. With too large a \SIGReg{} weight
+(R2) the latents are well spread, so the \SIGReg{} statistic stays low, but they carry little of the state and the
+predictor ignores the actions. With too small a weight (R3) the prediction loss and the \SIGReg{} statistic both keep
+falling while the encoder drops details of the state: each coordinate keeps its spread, but the latents use fewer
+directions (dimensional collapse). R1 and R3 differ in degree: in R1 every direction collapses and the loss shows it; in
+R3 only some do, and only the effective rank or a probe shows it. R1 and R2 are opposites: R2's latents are spread over
+many directions (high effective rank) but are not grounded in the dynamics.
 
 \paragraph{Evidence} R1 and R3 appear at LeWM's scale, R2 in a small-scale study (112\,px, one run each). R1:
 seq-flow on Push-T with the \SIGReg{} weight lowered to $\lambda=0.001$ or 0.0001 (3,000 steps, one run each) collapses
@@ -245,16 +252,17 @@ factor of only 1.01 (\cref{fig:collapse}).
 \centering\small
 \caption{Failure modes of joint flow-matching and \SIGReg{} training.}
 \label{tab:failure}
-\setlength{\tabcolsep}{6pt}\begin{tabular}{@{}llL{4.2cm}L{4.6cm}L{4.0cm}@{}}
+\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}llL{4.0cm}L{1.6cm}L{4.4cm}L{2.9cm}@{}}
 \toprule
-& Mode & Symptom & Detected by & Avoided by \\
+& Mode & Symptom & In the logged loss? & Detected by & Avoided by \\
 \midrule
-R1 & Global collapse & latents become constant & latent standard deviation; \SIGReg{} statistic saturates &
+R1 & Global collapse & latents become constant & yes: \SIGReg{} statistic saturates & latent standard deviation (falls to 0) &
 \SIGReg{} weight not too small \\
-R2 & Content-free latents & latents carry little state, and the prediction ignores the action & state-probe $R^2$; error
-relative to copying the last latent & \SIGReg{} weight not too large \\
-R3 & Dimensional collapse & latents use few directions, and part of the state is encoded weakly or lost & effective rank of the latents;
-state probe per factor & \SIGReg{} weight not too small \\
+R2 & Content-free latents & latents spread but carry little state; the prediction ignores the action & no: \SIGReg{} statistic stays low & state-probe
+$R^2$ ($\uparrow$); error relative to copying the last latent ($\downarrow$); action-shuffle error ratio ($\uparrow$) &
+\SIGReg{} weight not too large \\
+R3 & Dimensional collapse & latents use fewer directions; details of the state are lost & no: both losses keep falling &
+effective rank of the latents ($\uparrow$); state probe per factor ($\uparrow$) & \SIGReg{} weight not too small \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -297,8 +305,8 @@ lowering $\lambda$ from 0.13 to 0.01 lowers the effective rank of the 192-dimens
 coordinate keeps a standard deviation of about 1: the latents keep their spread but use fewer directions, which is
 dimensional collapse \cite{jing2022dimensional}. What remains is what is easiest to encode: the agent position is encoded
 better (probe $R^2$ 0.78 to 0.98) and the block position stays at 0.95--0.99, but the block angle is lost (0.92 to 0.59),
-and its error after 5 predicted steps doubles (21$^\circ$ to 43$^\circ$). The prediction loss favours this: it ends at
-0.006 at $\lambda=0.01$ against 0.027 at 0.13, while the \SIGReg{} statistic rises only from 1.2 to 5.1. It persists
+and its error after 5 predicted steps doubles (21$^\circ$ to 43$^\circ$). The logged losses do not show it: at $\lambda=0.01$ both keep falling through training (prediction loss 0.43 to
+0.006, \SIGReg{} statistic 40.5 to 5.1), and the prediction loss ends lower than at 0.13 (0.027). It persists
 through full training and appears with DF too (\cref{fig:lambda}): at $\lambda=0.04$ both models end 10 epochs with an
 effective rank of 66--67 against 97--98 at $\lambda=0.11$, the block angle is less linearly decodable ($R^2$ 0.67--0.69 against 0.85--0.89; 0.97 against 0.99 with the kernel
 probe), and its error after 5 predicted steps is about twice as large (9$^\circ$ against 4--5$^\circ$). R1 is the limit: at $\lambda=0.001$ the latents collapse globally (\cref{fig:r1}). At the other end the agent position is encoded less well as $\lambda$ grows (towards R2).
@@ -320,7 +328,7 @@ teleport LeWM, the best of its screen over 0.02--0.13 by state-probe score.
 \label{tab:pusht}
 \begin{tabular}{@{}lcc@{}}
 \toprule
-& state probe $R^2$ & planning success \\
+& state probe $R^2$ $\uparrow$ & planning success $\uparrow$ \\
 \midrule
 LeWM (official) & 0.994 & 83.4\% \\
 seq-flow & 0.992 & 82.8\% \\
@@ -338,8 +346,8 @@ DF seq-flow & 0.994 & 83.4\% \\
 & \multicolumn{2}{c}{predicted teleport outcome} & \multicolumn{2}{c}{route choice} &
 \multicolumn{3}{c}{policy on 500 random pairs, before $\to$ after fine-tuning} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-8}
-& on a real exit & exit shares (trap / open / open) & predicted trap rate & route value error & real success &
-success, teleporter on route & ends in the trap \\
+& on a real exit $\uparrow$ & exit shares (trap / open / open) & predicted trap rate & route value error $\downarrow$ &
+real success $\uparrow$ & success, teleporter on route $\uparrow$ & ends in the trap $\downarrow$ \\
 \midrule
 truth & 100\% & 0.35 / 0.33 / 0.33 & 51\% & -- & -- & -- & -- \\
 oracle avoiding teleporters & -- & -- & -- & -- & 96.4\% & 97.5\% & 0\% \\

@@ -16,7 +16,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 REPO = Path(__file__).resolve().parents[3]
 LAMS = ("0.0001", "0.001", "0.01", "0.11")
 COLS = ("#F2A77D", "#EB6834", "#B9471F", "#6E2A12")  # one hue (seq-flow), light -> dark with lambda
-STYLES = (":", "--", "-", "-")  # the two collapsing runs overlap: told apart by line style
+STYLES = ("none", "--", "-", "-")  # the two collapsing runs overlap: 0.0001 as open markers drawn on top
+MARK = ("o", None, None, None)
+ORDER = (1, 0, 2, 3)  # draw 0.001 before 0.0001
 INK, MUTED, GRID = "#52514E", "#898781", "#E6E4DF"
 plt.rcParams.update({"font.size": 7.5, "axes.titlesize": 7.5, "axes.labelsize": 7.5, "legend.fontsize": 6.5,
                      "axes.edgecolor": MUTED, "axes.labelcolor": INK, "text.color": INK, "xtick.color": INK,
@@ -35,18 +37,22 @@ for lam in LAMS:
     runs[lam] = (rec, res)
 
 fig, ax = plt.subplots(1, 2, figsize=(3.4, 1.9))
-for lam, col, ls in zip(LAMS, COLS, STYLES):
+handles = {}
+for k in ORDER:
+    lam, col, ls, mk = LAMS[k], COLS[k], STYLES[k], MARK[k]
     if lam not in runs:
         continue
     rec = runs[lam][0]
     it = [r["it"] for r in rec]
-    ax[0].plot(it, [r["z_std"] for r in rec], color=col, ls=ls, label=f"$\\lambda$ = {lam}")
-    ax[1].plot(it, [r["sigreg"] for r in rec], color=col, ls=ls)
-ax[0].set(xlabel="training step", ylabel="latent std per dimension", title="(a) latent spread", ylim=(0, None))
-ax[1].set(xlabel="training step", ylabel="SIGReg statistic", title="(b) SIGReg statistic", yscale="log")
+    kw = dict(color=col, ls=ls, marker=mk, ms=3.2, mfc="none", mew=0.9, markevery=2, zorder=3 if mk else 2)
+    handles[k], = ax[0].plot(it, [r["z_std"] for r in rec], label=f"$\\lambda$ = {lam}", **kw)
+    ax[1].plot(it, [r["sigreg"] for r in rec], **kw)
+ax[0].set(xlabel="training step", ylabel="latent std (↑; 1 healthy)", title="(a) latent spread", ylim=(0, None))
+ax[1].set(xlabel="training step", ylabel="SIGReg statistic (↓)", title="(b) SIGReg statistic", yscale="log")
 for a in ax:
     a.set_xticks([0, 1000, 2000, 3000], ["0", "1k", "2k", "3k"])
-fig.legend(*ax[0].get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(0.5, 0.02), ncol=4,
+hs = [handles[k] for k in range(len(LAMS)) if k in handles]
+fig.legend(hs, [h.get_label() for h in hs], loc="upper center", bbox_to_anchor=(0.5, 0.02), ncol=4,
            handlelength=1.6, columnspacing=1.0)
 fig.tight_layout(w_pad=1.0)
 for ext in ("pdf", "png"):

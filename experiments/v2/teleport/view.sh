@@ -3,7 +3,7 @@
 # (fmjepa/teleport_view.py; the user, 2026-12-08: "train a decoder head on the frozen encoders and then add that below
 # the maze to show what the agent sees in imagination", on a 2080 Ti). ONE GPU job (2080 Ti, float32 via FMJEPA_FP32=1):
 # smoke check at tiny sizes first (stop on failure), then the full run.
-# Outputs: paper/figs/v2/teleport/imagination_views4{,_ft}.gif, decoder_check.png, v2/runs/teleport_view/view.json.
+# Outputs: paper/figs/v2/teleport/imagination_views4b{,_ft}.gif, decoder_check.png, v2/runs/teleport_view/view.json.
 # usage: bash experiments/v2/teleport/view.sh LOGNAME
 set -uo pipefail
 cd "$(dirname "$0")/../../.."
@@ -27,7 +27,7 @@ export FMJEPA_FS=1 FMJEPA_TELEPORT_DATA=pointmaze_teleport_ar5_train OMP_NUM_THR
 S=v2/tmp/view_smoke_$1
 rm -rf "$S"
 if env SMOKE=1 python -u fmjepa/teleport_view_run.py "$S" > "$LOG/smoke.log" 2>&1 \
-   && ls "$S"/figs/imagination_views4_ft.gif > /dev/null 2>&1; then
+   && ls "$S"/figs/imagination_views4b_ft.gif > /dev/null 2>&1; then
   grep -h "clip \|decoder data\|held-out\|shown sample\|wrote" "$LOG/smoke.log"
   echo "smoke check passed in $(( ($(date +%s) - t0) / 60 )) min"
   rm -rf "$S"

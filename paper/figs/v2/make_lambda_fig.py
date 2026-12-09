@@ -34,8 +34,8 @@ for pre, _, col, mk in ARMS:
         ep = [p[0] for p in pts]
         ax[0].plot(ep, [float(p[1]["effective_rank"]) for p in pts], color=col, ls=ls, marker=mk, ms=2.5)
         ax[1].plot(ep, [float(p[1]["probe_angle_R2"]) for p in pts], color=col, ls=ls, marker=mk, ms=2.5)
-ax[0].set(title="(a) effective rank (of 192)", ylim=(40, 105))
-ax[1].set(title="(b) block angle, linear probe $R^2$", ylim=(0.35, 0.95))
+ax[0].set(title="(a) effective rank of 192 (↑)", ylim=(40, 105))
+ax[1].set(title="(b) block angle, probe $R^2$ (↑)", ylim=(0.35, 0.95))
 for a in ax:
     a.set_xlabel("epoch")
     a.set_xticks([2.5, 5, 7.5, 10], ["2.5", "5", "7.5", "10"])
