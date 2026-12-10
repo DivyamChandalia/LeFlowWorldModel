@@ -1,0 +1,387 @@
+{
+ "B": 128,
+ "D": 192,
+ "kappa": 30.871581833967262,
+ "floor": 1.0524641555400427,
+ "saturation": 51.46209001341203,
+ "rank": [
+  {
+   "r": 1,
+   "sigreg_mc": 21.941329210996628,
+   "se": 0.09838912684671476,
+   "exact": 21.94310837534632,
+   "exact_population": 21.20724058563777,
+   "quadratic": 31.44665039413668,
+   "quad_scale_term": 0.0,
+   "quad_anisotropy_term": 30.394186238596635,
+   "participation_ratio": 1.0
+  },
+  {
+   "r": 2,
+   "sigreg_mc": 13.915652468800545,
+   "se": 0.06822232269632326,
+   "exact": 13.78249282022321,
+   "exact_population": 12.924573439931386,
+   "quadratic": 16.16999134227659,
+   "quad_scale_term": 0.0,
+   "quad_anisotropy_term": 15.117527186736547,
+   "participation_ratio": 2.0
+  },
+  {
+   "r": 4,
+   "sigreg_mc": 8.165312297642231,
+   "se": 0.044325675298946314,
+   "exact": 8.002506847720786,
+   "exact_population": 7.054634498493827,
+   "quadratic": 8.531661816346546,
+   "quad_scale_term": 0.0,
+   "quad_anisotropy_term": 7.479197660806501,
+   "participation_ratio": 4.0
+  },
+  {
+   "r": 8,
+   "sigreg_mc": 4.642678797245026,
+   "se": 0.02389620303367317,
+   "exact": 4.503406469975418,
+   "exact_population": 3.507386841023588,
+   "quadratic": 4.712497053381522,
+   "quad_scale_term": 0.0,
+   "quad_anisotropy_term": 3.6600328978414796,
+   "participation_ratio": 8.0
+  },
+  {
+   "r": 16,
+   "sigreg_mc": 2.809312868863344,
+   "se": 0.013148581494184151,
+   "exact": 2.753254164211541,
+   "exact_population": 1.7310112834743174,
+   "quadratic": 2.8029146718990114,
+   "quad_scale_term": 0.0,
+   "quad_anisotropy_term": 1.7504505163589685,
+   "participation_ratio": 16.0
+  },
+  {
+   "r": 32,
+   "sigreg_mc": 1.846044186502695,
+   "se": 0.010663965745861674,
+   "exact": 1.8338010511292167,
+   "exact_population": 0.7943335921616718,
+   "quadratic": 1.8481234811577556,
+   "quad_scale_term": 0.0,
+   "quad_anisotropy_term": 0.795659325617713,
+   "participation_ratio": 32.0
+  },
+  {
+   "r": 48,
+   "sigreg_mc": 1.5272787678986788,
+   "se": 0.005946943200714527,
+   "exact": 1.5214462887293942,
+   "exact_population": 0.47603449658033437,
+   "quadratic": 1.5298597509106706,
+   "quad_scale_term": 0.0,
+   "quad_anisotropy_term": 0.47739559537062776,
+   "participation_ratio": 48.0
+  },
+  {
+   "r": 64,
+   "sigreg_mc": 1.3820260129868984,
+   "se": 0.0070487693312144,
+   "exact": 1.3662253628239702,
+   "exact_population": 0.31850546394225704,
+   "quadratic": 1.370727885787128,
+   "quad_scale_term": 0.0,
+   "quad_anisotropy_term": 0.31826373024708515,
+   "participation_ratio": 64.0
+  },
+  {
+   "r": 96,
+   "sigreg_mc": 1.2101081553846598,
+   "se": 0.0050478627105015736,
+   "exact": 1.2113385100498058,
+   "exact_population": 0.16132755780638255,
+   "quadratic": 1.2115960206635852,
+   "quad_scale_term": 0.0,
+   "quad_anisotropy_term": 0.15913186512354258,
+   "participation_ratio": 96.0
+  },
+  {
+   "r": 128,
+   "sigreg_mc": 1.140840170904994,
+   "se": 0.0042934110849976,
+   "exact": 1.1313815876151523,
+   "exact_population": 0.08047910448192372,
+   "quadratic": 1.132030088101814,
+   "quad_scale_term": 0.0,
+   "quad_anisotropy_term": 0.07956593256177129,
+   "participation_ratio": 128.0
+  },
+  {
+   "r": 160,
+   "sigreg_mc": 1.0791539270430803,
+   "se": 0.0035928821325509324,
+   "exact": 1.0852475010099403,
+   "exact_population": 0.03345396324268764,
+   "quadratic": 1.0842905285647513,
+   "quad_scale_term": 0.0,
+   "quad_anisotropy_term": 0.03182637302470851,
+   "participation_ratio": 160.0
+  },
+  {
+   "r": 192,
+   "sigreg_mc": 1.05979966185987,
+   "se": 0.00384881181452765,
+   "exact": 1.0524641555400427,
+   "exact_population": 3.688182563384937e-31,
+   "quadratic": 1.0524641555400427,
+   "quad_scale_term": 0.0,
+   "quad_anisotropy_term": 0.0,
+   "participation_ratio": 192.0
+  }
+ ],
+ "scale": [
+  {
+   "scale": 0.0,
+   "sigreg_mc": 51.46208953857422,
+   "se": 0.0,
+   "exact": 51.46209001341203,
+   "exact_population": 51.46209001341203,
+   "quadratic": 16.488255072523675,
+   "quad_scale_term": 15.435790916983631,
+   "quad_anisotropy_term": 0.0,
+   "participation_ratio": 0.0
+  },
+  {
+   "scale": 0.001,
+   "sigreg_mc": 51.267119109630585,
+   "se": 0.0001298588943917766,
+   "exact": 51.267010818713864,
+   "exact_population": 51.26458231814714,
+   "quadratic": 16.457398926480625,
+   "quad_scale_term": 15.404934770940582,
+   "quad_anisotropy_term": 0.0,
+   "participation_ratio": 192.0
+  },
+  {
+   "scale": 0.01,
+   "sigreg_mc": 49.54631811380386,
+   "se": 0.0011341259636993173,
+   "exact": 49.54515748894116,
+   "exact_population": 49.52116900776268,
+   "quadratic": 16.1810828332757,
+   "quad_scale_term": 15.128618677735657,
+   "quad_anisotropy_term": 6.469916770448068e-21,
+   "participation_ratio": 191.99999999999997
+  },
+  {
+   "scale": 0.05,
+   "sigreg_mc": 42.57322841882706,
+   "se": 0.005024055303465257,
+   "exact": 42.57774312715729,
+   "exact_population": 42.46396663231539,
+   "quadratic": 14.98326545811777,
+   "quad_scale_term": 13.930801302577727,
+   "quad_anisotropy_term": 0.0,
+   "participation_ratio": 192.00000000000003
+  },
+  {
+   "scale": 0.1,
+   "sigreg_mc": 35.240871250629425,
+   "se": 0.008437942566755844,
+   "exact": 35.23345108530455,
+   "exact_population": 35.01959556314148,
+   "quadratic": 13.555454798296786,
+   "quad_scale_term": 12.502990642756743,
+   "quad_anisotropy_term": 0.0,
+   "participation_ratio": 192.00000000000003
+  },
+  {
+   "scale": 0.25,
+   "sigreg_mc": 19.80768832564354,
+   "se": 0.011387977221765693,
+   "exact": 19.806042566311397,
+   "exact_population": 19.352510835770175,
+   "quadratic": 9.735096546343335,
+   "quad_scale_term": 8.682632390803292,
+   "quad_anisotropy_term": 0.0,
+   "participation_ratio": 192.0
+  },
+  {
+   "scale": 0.5,
+   "sigreg_mc": 6.974997371435165,
+   "se": 0.01124725635765639,
+   "exact": 6.993945692815167,
+   "exact_population": 6.266689825930255,
+   "quadratic": 4.9114118847859505,
+   "quad_scale_term": 3.858947729245908,
+   "quad_anisotropy_term": 0.0,
+   "participation_ratio": 192.0
+  },
+  {
+   "scale": 0.75,
+   "sigreg_mc": 2.1196275651454926,
+   "se": 0.00631794500930257,
+   "exact": 2.120623929325296,
+   "exact_population": 1.2062846609802782,
+   "quadratic": 2.01720108785152,
+   "quad_scale_term": 0.964736932311477,
+   "quad_anisotropy_term": 0.0,
+   "participation_ratio": 192.0
+  },
+  {
+   "scale": 0.9,
+   "sigreg_mc": 1.1712919902056456,
+   "se": 0.004115920179024285,
+   "exact": 1.1698211461888386,
+   "exact_population": 0.16815082470436638,
+   "quadratic": 1.2068220647098789,
+   "quad_scale_term": 0.15435790916983624,
+   "quad_anisotropy_term": 0.0,
+   "participation_ratio": 192.0
+  },
+  {
+   "scale": 1.0,
+   "sigreg_mc": 1.050977822393179,
+   "se": 0.0042430848854742185,
+   "exact": 1.0524641555400427,
+   "exact_population": 3.688182563384937e-31,
+   "quadratic": 1.0524641555400427,
+   "quad_scale_term": 0.0,
+   "quad_anisotropy_term": 0.0,
+   "participation_ratio": 192.0
+  },
+  {
+   "scale": 1.1,
+   "sigreg_mc": 1.238820532336831,
+   "se": 0.003994277176609027,
+   "exact": 1.2407388526324592,
+   "exact_population": 0.14232021321483485,
+   "quadratic": 1.2068220647098793,
+   "quad_scale_term": 0.15435790916983658,
+   "quad_anisotropy_term": 0.0,
+   "participation_ratio": 192.0
+  },
+  {
+   "scale": 1.25,
+   "sigreg_mc": 1.942383050918579,
+   "se": 0.005136863596642143,
+   "exact": 1.9530479210607643,
+   "exact_population": 0.7932307556609945,
+   "quadratic": 2.01720108785152,
+   "quad_scale_term": 0.964736932311477,
+   "quad_anisotropy_term": 0.0,
+   "participation_ratio": 192.0
+  },
+  {
+   "scale": 1.5,
+   "sigreg_mc": 3.8987981900572777,
+   "se": 0.009559485628352968,
+   "exact": 3.911057010188265,
+   "exact_population": 2.66470484150301,
+   "quadratic": 4.9114118847859505,
+   "quad_scale_term": 3.858947729245908,
+   "quad_anisotropy_term": 0.0,
+   "participation_ratio": 192.0
+  },
+  {
+   "scale": 2.0,
+   "sigreg_mc": 9.289618849754333,
+   "se": 0.01520342922262907,
+   "exact": 9.259899524614838,
+   "exact_population": 7.881231463593696,
+   "quadratic": 16.488255072523675,
+   "quad_scale_term": 15.435790916983631,
+   "quad_anisotropy_term": 0.0,
+   "participation_ratio": 192.0
+  },
+  {
+   "scale": 4.0,
+   "sigreg_mc": 31.901133030653,
+   "se": 0.02553483612904214,
+   "exact": 31.88383411476677,
+   "exact_population": 30.219710563251084,
+   "quadratic": 139.9745824083927,
+   "quad_scale_term": 138.92211825285267,
+   "quad_anisotropy_term": 0.0,
+   "participation_ratio": 192.0
+  }
+ ],
+ "decay": [
+  {
+   "power": 0.0,
+   "sigreg_mc": 1.0494168363511562,
+   "se": 0.003889489225651801,
+   "exact": 1.0524641555400427,
+   "exact_population": 3.688182563384937e-31,
+   "quadratic": 1.0524641555400427,
+   "quad_scale_term": 0.0,
+   "quad_anisotropy_term": 0.0,
+   "participation_ratio": 192.0
+  },
+  {
+   "power": 0.25,
+   "sigreg_mc": 1.060523608699441,
+   "se": 0.003454563060850855,
+   "exact": 1.0655711674853667,
+   "exact_population": 0.013448271292260628,
+   "quadratic": 1.066558442234042,
+   "quad_scale_term": 0.0,
+   "quad_anisotropy_term": 0.014094286693999251,
+   "participation_ratio": 176.37820723456247
+  },
+  {
+   "power": 0.5,
+   "sigreg_mc": 1.1473338510841131,
+   "se": 0.004312347211583758,
+   "exact": 1.1422330263981442,
+   "exact_population": 0.09154129730147968,
+   "quadratic": 1.1514030790994523,
+   "quad_scale_term": 0.0,
+   "quad_anisotropy_term": 0.09893892355940961,
+   "participation_ratio": 118.3912300173417
+  },
+  {
+   "power": 1.0,
+   "sigreg_mc": 2.0903478618711233,
+   "se": 0.01089445216620093,
+   "exact": 2.0774289426131727,
+   "exact_population": 1.0428697053542677,
+   "quadratic": 2.3636365880355905,
+   "quad_scale_term": 7.610432497233737e-31,
+   "quad_anisotropy_term": 1.3111724324955483,
+   "participation_ratio": 20.78026851529721
+  },
+  {
+   "power": 1.5,
+   "sigreg_mc": 5.05254877358675,
+   "se": 0.03339065532438213,
+   "exact": 5.051348989217287,
+   "exact_population": 4.067385506013434,
+   "quadratic": 6.921826836605407,
+   "quad_scale_term": 7.610432497233737e-31,
+   "quad_anisotropy_term": 5.869362681065365,
+   "participation_ratio": 5.068150575509002
+  },
+  {
+   "power": 2.0,
+   "sigreg_mc": 8.962948635220528,
+   "se": 0.04792315388963944,
+   "exact": 8.964868444270149,
+   "exact_population": 8.044111778199005,
+   "quadratic": 13.192217474100207,
+   "quad_scale_term": 7.610432497233737e-31,
+   "quad_anisotropy_term": 12.139753318560166,
+   "participation_ratio": 2.484234761720818
+  },
+  {
+   "power": 3.0,
+   "sigreg_mc": 14.8103888630867,
+   "se": 0.06262936984894234,
+   "exact": 14.893595749992631,
+   "exact_population": 14.062221621936784,
+   "quadratic": 22.405565904107885,
+   "quad_scale_term": 0.0,
+   "quad_anisotropy_term": 21.353101748567845,
+   "participation_ratio": 1.4202764181714091
+  }
+ ]
+}

@@ -21,7 +21,9 @@ outputs paper/figs/v2/teleport/imagination_goal{,_ft}.gif (offline / corrected: 
         imagination_goal_compare), OUT/clip.json (per clip: task, seed, actions, true path, every model's decoded
         samples, share of imagined positions inside a wall, closest approach to the goal).
 SMOKE=1: smaller probe, 2 samples, outputs under OUT.
-usage: teleport_gif.py OUT [--figs-only]   (--figs-only: redraw from OUT/clip.json, CPU)"""
+usage: teleport_gif.py OUT [--figs-only | --paper-only | --paper-seed]   (redraw every figure / only the paper's still
+from OUT/clip.json, CPU; --paper-seed: redraw the paper still's flow samples with the noise seed chosen by paper_seed's
+rule, GPU)"""
 import json
 import os
 import sys
@@ -102,11 +104,11 @@ def find_clips():
 
 
 @torch.no_grad()
-def rollout(wm, probe, z0, A, n_s, T):
-    """z0 (1, H, D), A (1, T+H-1, 10) normalised actions -> decoded positions (n_s, T, 2)"""
+def rollout(wm, probe, z0, A, n_s, T, seed=SEED):
+    """z0 (1, H, D), A (1, T+H-1, 10) normalised actions -> decoded positions (n_s, T, 2); seed: the noise generator's"""
     zh = z0.repeat_interleave(n_s, 0)
     At = torch.from_numpy(A.astype(np.float32)).to(DEV).repeat_interleave(n_s, 0)
-    g = torch.Generator(device=DEV).manual_seed(SEED)
+    g = torch.Generator(device=DEV).manual_seed(seed)
     P = []
     for h in range(T):
         noise = torch.randn(len(zh), H, zh.shape[-1], device=DEV, generator=g)
@@ -142,18 +144,20 @@ def arc(p, q, n=40):
     return (1 - u) ** 2 * p + 2 * (1 - u) * u * c + u ** 2 * q
 
 
-def panel(a, maze, title, col, Pg, tr, goal, INK, plt, al_samples=None, bold=(), title_fs=9):
+def panel(a, maze, title, col, Pg, tr, goal, INK, plt, al_samples=None, bold=(), title_fs=9, truth_below=False):
     """one model's imagination on the maze with the goal; returns update(t) drawing decisions 0..t. Walking is a solid
     line; a jump (teleport, or an imagined leap) breaks it and shows as a dotted arc to a ring where it lands, drawn
     from the decision it happens. al_samples: opacity of the samples (default 0.45, or 0.8 for one); bold: samples drawn
-    thicker and opaque (fmjepa/teleport_view.py: the ones whose views are shown)"""
+    thicker and opaque (fmjepa/teleport_view.py: the ones whose views are shown); truth_below: the true path drawn
+    wider and under the samples, so samples that follow it (and reach the goal) stay visible (the paper still)"""
     td.draw_maze(a, maze, plt)
-    a.plot([goal[0]], [goal[1]], marker="*", ms=15, color=GOAL_COL, mec=INK, mew=0.7, zorder=7, ls="")
+    a.plot([goal[0]], [goal[1]], marker="*", ms=15, color=GOAL_COL, mec=INK, mew=0.7, zorder=4.5 if truth_below else 7,
+           ls="")
     a.set_title(title, fontsize=title_fs)
     S = Pg.shape[0]
     Pf = np.concatenate([np.repeat(tr[None, :1], S, 0), Pg], 1)  # every sample starts at the true start
     al0 = al_samples if al_samples is not None else (0.45 if S > 1 else 0.8)
-    paths = [(tr, INK, 1.6, 1.0, 3)] + [(Pf[s_], col, 1.6, 0.95, 2.5) if s_ in bold else (Pf[s_], col, 0.9, al0, 2)
+    paths = [(tr, INK, 2.4, 1.0, 1.5) if truth_below else (tr, INK, 1.6, 1.0, 3)] + [(Pf[s_], col, 1.6, 0.95, 2.5) if s_ in bold else (Pf[s_], col, 0.9, al0, 2)
                                         for s_ in range(S)]
     items = []
     for P, c, lw, al, z in paths:
@@ -194,7 +198,7 @@ def legend(fig, INK, ncol, fs=6.5, open_exit=False):
         hs.append(Line2D([], [], color="#8A5CC7", marker="o", ls="", alpha=0.4))
         labs.append("open exit")
     hs.append(Line2D([], [], color="#C0392B", marker="o", ls="", alpha=0.4))
-    labs.append("sealed trap exit")
+    labs.append("trap exit")
     fig.legend(hs, labs, loc="lower center", ncol=ncol, fontsize=fs, bbox_to_anchor=(0.5, 0.005),
                handlelength=1.5, columnspacing=1.0, handletextpad=0.5)
 
@@ -249,6 +253,26 @@ def make_gif(clips, suf, models, path, INK, plt):
     plt.close(fig)
 
 
+def paper_still(clips, fig_dir, plt, INK):
+    """compact still for the paper: two tasks (rows) x the offline models (columns), drawn at its printed size (6.3 in
+    wide, so the text prints at its font size): model names as column headers, tasks as row labels, one legend"""
+    pc = [c for c in clips if c["task"] in PAPER_TASKS]
+    models = SETS[""]
+    fig, ax = plt.subplots(len(pc), len(models), figsize=(6.3, 1.65 * len(pc) + 0.5), squeeze=False)
+    for r, c in enumerate(pc):
+        for k, (lab, _) in enumerate(models):
+            Pg = c["samples"][""][lab]
+            panel(ax[r, k], c["maze"], lab.split(" K=")[0] if r == 0 else "", col_of(lab), Pg, trpath(c), c["goal"],
+                  INK, plt, truth_below=True)(len(c["truth"]))
+        ax[r, 0].text(-0.03, 0.5, f"task {c['task']}", transform=ax[r, 0].transAxes, rotation=90, ha="right",
+                      va="center", fontsize=9, color=INK)
+    legend(fig, INK, 4, fs=7.5, open_exit=True)
+    fig.tight_layout(rect=(0.01, 0.12, 1, 1), w_pad=0.4, h_pad=0.4)
+    for ext in ("pdf", "png"):
+        fig.savefig(fig_dir / f"imagination_goal_paper.{ext}")
+    plt.close(fig)
+
+
 def figures(clips, fig_dir):
     """clips: [{task, start, goal, truth, maze, samples: {suffix: {label: (S, T, 2)}}}]"""
     plt, INK, _ = td.style()
@@ -267,20 +291,7 @@ def figures(clips, fig_dir):
         for ext in ("pdf", "png"):
             fig.savefig(fig_dir / f"imagination_goal{suf}.{ext}")
         plt.close(fig)
-    # compact still for the paper: two tasks (rows) x the offline models, one legend
-    pc = [c for c in clips if c["task"] in PAPER_TASKS]
-    models = SETS[""]
-    fig, ax = plt.subplots(len(pc), len(models), figsize=(3.3 * len(models), 2.75 * len(pc)), squeeze=False)
-    for r, c in enumerate(pc):
-        for k, (lab, _) in enumerate(models):
-            Pg = c["samples"][""][lab]
-            panel(ax[r, k], c["maze"], f"task {c['task']}: {td.TITLE[lab]}", col_of(lab), Pg, trpath(c), c["goal"], INK,
-                  plt)(len(c["truth"]))
-    legend(fig, INK, 7, open_exit=True)
-    fig.tight_layout(rect=(0, 0.05, 1, 1))
-    for ext in ("pdf", "png"):
-        fig.savefig(fig_dir / f"imagination_goal_paper.{ext}")
-    plt.close(fig)
+    paper_still(clips, fig_dir, plt, INK)
     # offline above, corrected below, one figure per task (the first also as imagination_goal_compare)
     for i, c in enumerate(clips):
         fig, ax = plt.subplots(2, 3, figsize=(10.2, 6.8))
@@ -298,20 +309,131 @@ def figures(clips, fig_dir):
         plt.close(fig)
 
 
+PAPER_SEEDS = 4 if SMOKE else 100  # noise seeds tried for the paper still, from SEED on
+
+
+def load_clips(path, maze):
+    return [{"task": c["task"], "seed": c["seed"], "start": np.array(c["start"]), "goal": np.array(c["goal"]),
+             "truth": np.array(c["truth"]), "acts": np.array(c["actions"]), "maze": maze,
+             "samples": {s_: {lab: np.array(P) for lab, P in d.items()} for s_, d in c["samples"].items()}}
+            for c in json.loads(path.read_text())["clips"]]
+
+
+def exits_landed(P, start):
+    """samples (S, T, 2) -> the set of exits some sample's jump lands on (landing point within pe.VALID_R of it)"""
+    got = set()
+    for s_ in range(len(P)):
+        for _, _, q in broken(np.concatenate([np.asarray(start)[None], P[s_]], 0))[2]:
+            d = np.linalg.norm(pe.EXIT_XY - q[None], axis=1)
+            if d.min() <= pe.VALID_R:
+                got.add(int(d.argmin()))
+    return got
+
+
+def paper_seed(out, fig_dir):
+    """the paper still's noise seed (the user, 2026-12-10: "cherry pick a noise sample that ends up at goal", then "make
+    it so that all exits are sampled"). Rule, fixed here before any rollout: the first seed from SEED on with which each
+    flow model (offline set), in each paper task, has at least one of its M samples that reaches the goal (within
+    ac.GOAL_R of it, as clip.json's reaches_goal) and samples landing on each of the three exits (a jump, as broken(),
+    whose landing point is within pe.VALID_R of the exit, as the paper's "on a real exit"). Same
+    clips, start frames, oracle actions, K and M as clip.json; only the noise seed changes (LeWM is deterministic: its
+    rollout is kept). Reports how many of the PAPER_SEEDS seeds tried pass, and checks that seed SEED reproduces
+    clip.json's samples. Writes OUT/clip_paper.json, every seed's samples to OUT/paper_seed_draws.npz (a later rule can be
+    applied on the CPU) and the paper still."""
+    maze = np.asarray(td.make_env().maze_map)
+    clips = [c for c in load_clips(out / "clip.json", maze) if c["task"] in PAPER_TASKS]
+    frames, sxy, gxy, _ = te.render_starts([(c["task"], c["seed"]) for c in clips])
+    for i, c in enumerate(clips):
+        assert np.allclose(sxy[i], c["start"], atol=1e-5) and np.allclose(gxy[i], c["goal"], atol=1e-5), c["task"]
+    data = LeWMTeleport(H, workers=0)
+    tr_px = data._h5()["pixels"]
+    with h5py.File(data.ds.h5_path, "r") as f:
+        tr_xy = f["state"][:, :2].astype(np.float64)
+    fit_rows = np.sort(np.random.default_rng(0).choice(data.train_starts, ac.N_FIT, replace=False))  # as main()
+    Yfit = torch.from_numpy(tr_xy[fit_rows]).to(DEV)
+    mu, sd = data.act_mean.numpy()[0], data.act_std.numpy()[0]
+    a_zero = (np.zeros(10) - mu) / sd
+    fr = torch.from_numpy(frames).to(DEV).permute(0, 3, 1, 2)
+    seeds = list(range(SEED, SEED + PAPER_SEEDS))
+    draws, ok, cover = {}, {}, {}  # (lab, task, seed) -> samples (M, T, 2) / passes the rule / exits landed on
+    for lab, spec in SETS[""]:
+        if lab == "LeWM":
+            continue
+        t1 = time.time()
+        wm = ac.load_wm(spec, data)
+        wm.m.K_pred = K
+        krr = pe.KRR().fit(pe.encode_rows(wm, tr_px, fit_rows), Yfit, np.random.default_rng(1))
+        probe = ac.FastProbe(krr)
+        with torch.no_grad(), torch.autocast(**AMP):
+            z0 = wm.encode(to_img(fr, DEV, size=112)).float()
+        for i, c in enumerate(clips):
+            A = np.concatenate([np.repeat(a_zero[None], H - 1, 0),
+                                (np.tile(np.clip(c["acts"], -1, 1), (1, te.REPEAT)) - mu) / sd], 0)[None]
+            for sd_ in seeds:
+                P = rollout(wm, probe, z0[i:i + 1, None].repeat(1, H, 1), A, M, len(c["truth"]), seed=sd_)
+                draws[lab, c["task"], sd_] = P
+                goal = bool((np.linalg.norm(P - c["goal"], axis=-1).min(1) <= ac.GOAL_R).any())
+                ex = exits_landed(P, c["start"])
+                cover[lab, c["task"], sd_] = ex
+                ok[lab, c["task"], sd_] = goal and ex == {0, 1, 2}
+            ref = c["samples"][""][lab]
+            if not SMOKE:
+                print(f"[{lab}] task {c['task']}: seed {SEED} vs clip.json, max |diff| "
+                      f"{np.abs(draws[lab, c['task'], SEED] - ref).max():.2e}", flush=True)
+            print(f"[{lab}] task {c['task']}: seeds with a goal-reaching sample and all three exits "
+                  f"{sum(ok[lab, c['task'], x] for x in seeds)} / {len(seeds)}; with all three exits "
+                  f"{sum(cover[lab, c['task'], x] == {0, 1, 2} for x in seeds)}", flush=True)
+        print(f"[{lab}] {spec} | {time.time() - t1:.0f}s", flush=True)
+        del wm
+        torch.cuda.empty_cache()
+    flows = [lab for lab, _ in SETS[""] if lab != "LeWM"]
+    passing = [x for x in seeds if all(ok[lab, c["task"], x] for lab in flows for c in clips)]
+    print(f"seeds passing the rule: {len(passing)} / {len(seeds)}; first: {passing[0] if passing else None}", flush=True)
+    if not passing and not SMOKE:
+        raise SystemExit("no seed passes the rule")
+    chosen = passing[0] if passing else seeds[0]  # SMOKE (2 samples, 4 seeds) checks the pipeline, not the rule
+    np.savez_compressed(out / "paper_seed_draws.npz", **{f"{lab}|{t}|{x}": P for (lab, t, x), P in draws.items()})
+    for c in clips:
+        for lab in flows:
+            c["samples"][""][lab] = draws[lab, c["task"], chosen]
+    (out / "clip_paper.json").write_text(json.dumps({
+        "rule": paper_seed.__doc__.split("Rule, fixed")[1].split("Reports")[0].strip(), "K": K, "M": M,
+        "seeds_tried": [seeds[0], seeds[-1]], "seeds_passing": passing, "noise_seed": chosen,
+        "exits_landed": {f"{lab}|{c['task']}": sorted(cover[lab, c["task"], chosen]) for lab in flows for c in clips},
+        "clips": [{"task": c["task"], "seed": c["seed"], "start": c["start"].tolist(), "goal": c["goal"].tolist(),
+                   "actions": c["acts"].tolist(), "truth": c["truth"].tolist(),
+                   "samples": {"": {lab: P.tolist() for lab, P in c["samples"][""].items()}}} for c in clips]},
+        indent=1))
+    plt, INK, _ = td.style()
+    paper_still(clips, fig_dir, plt, INK)
+    print(f"noise seed {chosen}: wrote {out / 'clip_paper.json'} and {fig_dir}/imagination_goal_paper.{{pdf,png}}",
+          flush=True)
+
+
 def main():
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
     fig_dir = out / "figs" if SMOKE else REPO / "paper/figs/v2/teleport"
     fig_dir.mkdir(parents=True, exist_ok=True)
-    if "--figs-only" in sys.argv:  # redraw every GIF / still from OUT/clip.json (no models, no GPU)
+    if "--figs-only" in sys.argv or "--paper-only" in sys.argv:  # redraw from OUT/clip.json (no models, no GPU);
+        # --paper-only: the paper's still only
         maze = np.asarray(td.make_env().maze_map)
         clips = [{"task": c["task"], "start": np.array(c["start"]), "goal": np.array(c["goal"]),
                   "truth": np.array(c["truth"]), "maze": maze,
                   "samples": {s_: {lab: np.array(P) for lab, P in d.items()} for s_, d in c["samples"].items()}}
                  for c in json.loads((out / "clip.json").read_text())["clips"]]
-        figures(clips, fig_dir)
+        if "--paper-only" in sys.argv:  # the paper still: from clip_paper.json (its chosen noise seed) when it exists
+            plt, INK, _ = td.style()
+            if (out / "clip_paper.json").exists():
+                clips = load_clips(out / "clip_paper.json", maze)
+            paper_still(clips, fig_dir, plt, INK)
+        else:
+            figures(clips, fig_dir)
         print(f"figures redrawn from {out / 'clip.json'} -> {sorted(p.name for p in fig_dir.glob('imagination_goal*'))}",
               flush=True)
+        return
+    if "--paper-seed" in sys.argv:
+        paper_seed(out, fig_dir)
         return
     t0 = time.time()
     torch.manual_seed(0)

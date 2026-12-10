@@ -718,6 +718,8 @@ def train_loss_shared(model, img, act, sigreg, lam, B, T):
         pred = enc_sw_loss
     elif not (model.pred_indep and (model.pred_loss in ("v", "vsg") or model.epic)):
         pred = (uh.float() - tgt.float()).pow(2).mean()
+        if getattr(model, "stash_residual", False):  # lambda_theory.py: the prediction loss split over directions
+            model.stash_out = (uh.detach().float(), tgt.detach().float())
     if model.pred_mse > 0:
         # LeWM's prediction MSE on the predictor's mean output (the shared flow at s=0 from pure noise), no
         # stop-grad on either side
@@ -993,6 +995,10 @@ def main():
     ap.add_argument("--K_enc", type=int, default=2)
     ap.add_argument("--K_pred", type=int, default=4)
     ap.add_argument("--eval_every", type=int, default=2000)
+    ap.add_argument("--eval_at", default="", help="comma-separated extra evaluation steps (e.g. log-spaced)")
+    ap.add_argument("--theory_eval", action="store_true",
+                    help="at every evaluation also run lambda_theory.measure (spectrum, per-direction loss, SIGReg "
+                         "decomposition, gradient signal/noise) -> theory.jsonl")
     ap.add_argument("--save", action="store_true")
     ap.add_argument("--data", default="pusht", choices=["pusht", "antmaze", "pointmaze", "teleport", "lewm_pusht", "lewm_teleport"])
     ap.add_argument("--epochs", type=float, default=0.0,
@@ -1022,6 +1028,8 @@ def main():
     ap.add_argument("--seq_act_ada", action="store_true", help="seq head: each history token AdaLN-conditioned on its own action (LeWM-style)")
     ap.add_argument("--act_lr_mult", type=float, default=1.0, help="lr multiplier for the action pathway (action encoder + flow cond MLP)")
     ap.add_argument("--s_dist", default="uniform", help="predictor noise-level sampling: uniform | logn:<mean>")
+    ap.add_argument("--sigreg_proj", type=int, default=1024,
+                    help="random projections per SIGReg call (LeWM: 1024); more = less gradient noise, same expectation")
     args = ap.parse_args()
     if not 0 <= args.history_mask_prob <= 1:
         ap.error("--history_mask_prob must be between zero and one")
@@ -1032,6 +1040,11 @@ def main():
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cudnn.allow_tf32 = True
     dev = "cuda"
+    if float(os.environ.get("FMJEPA_PREALLOC_GB", 0)) > 0:
+        # reserve working memory in the caching allocator at once (split later for real tensors), so a VRAM holder
+        # started at the beginning of a packed job cannot take what this run still needs while it compiles
+        _r = torch.empty(int(float(os.environ["FMJEPA_PREALLOC_GB"]) * 2 ** 30), dtype=torch.uint8, device=dev)
+        del _r
     out = RUNS / args.name
     out.mkdir(parents=True, exist_ok=True)
     data = make_data(args.data, args.H)  # windows of H+1 frames, H actions
@@ -1062,7 +1075,7 @@ def main():
     model.mse_detach = args.mse_detach
     model.mse_uncert = args.mse_uncert
     print(f"params {sum(p.numel() for p in model.parameters()) / 1e6:.2f}M", flush=True)
-    sigreg = SIGReg(knots=17, num_proj=1024).to(dev)
+    sigreg = SIGReg(knots=17, num_proj=args.sigreg_proj).to(dev)
     model.act_ada = args.seq_act_ada
     if args.act_lr_mult != 1.0:
         act_names = [n for n, _ in model.named_parameters() if n.startswith("action_encoder.") or n.startswith("pred_flow.cond.")]
@@ -1096,6 +1109,25 @@ def main():
         start_it = rs["it"]
         print(f"resumed from {resume} at step {start_it}", flush=True)
     log = open(out / "log.jsonl", "a" if start_it else "w")
+    eval_at = {int(x) for x in args.eval_at.split(",") if x.strip()}
+
+    def theory_log(step):
+        import lambda_theory
+        try:
+            th = lambda_theory.measure(model, data, dev, sigreg, args.lam, args.bs, args.H + 1, train_loss, recalib_bn)
+        except Exception as e:  # a measurement must never stop the training run
+            th = {"error": repr(e)}
+            model.stash_residual = False
+            model.train()
+        with open(out / "theory.jsonl", "a") as ft:
+            ft.write(json.dumps({"it": step, **th}) + "\n")
+        if "error" in th:
+            print(f"it {step} theory measurement failed: {th['error']}", flush=True)
+        else:
+            print(f"it {step} theory: PR {th['participation_ratio']:.1f} active {th['n_active']} mu {th['mu_k_median']:.3f} "
+                  f"(pred {th['mu_pred']:.3f}) lam_wf {th['lam_wf']:.3f} SIGReg real {th['sigreg_real']:.3f} "
+                  f"gaussC {th['sigreg_gauss_same_cov']:.3f} gaussI {th['sigreg_gauss_identity']:.3f} | grad pred "
+                  f"{th['grad']['pred_rms']:.3g} sigreg noise {th['grad']['sigreg_noise']:.3g}", flush=True)
     try:
         it_data = data.loader(args.bs, args.seed, skip=start_it)
     except TypeError:  # loaders without resume support (112 px caches)
@@ -1152,11 +1184,13 @@ def main():
             vrec = {"it": it, **val_loss(model, data, sigreg, args.lam, args.bs, T, dev, args.seed)}
             log.write(json.dumps(vrec) + "\n")
             log.flush()
-        if (it + 1) % args.eval_every == 0 and it + 1 < args.steps:
+        if ((it + 1) % args.eval_every == 0 or it + 1 in eval_at) and it + 1 < args.steps:
             ev = evaluate(model, data, dev)
             with open(out / "eval.jsonl", "a") as fe:
                 fe.write(json.dumps({"it": it + 1, **ev}) + "\n")
             print(f"it {it + 1} " + summarize(ev), flush=True)
+            if args.theory_eval:
+                theory_log(it + 1)
     res = evaluate(model, data, dev)  # recalibrates BN stats in place, so the saved model carries them
     if args.save:
         CKPT.mkdir(parents=True, exist_ok=True)
@@ -1165,6 +1199,8 @@ def main():
     res["train_sec"] = time.time() - t0
     (out / "result.json").write_text(json.dumps(res, indent=1))
     print("FINAL " + summarize(res), flush=True)
+    if args.theory_eval:  # after the checkpoint is saved (the loss pass moves the BN running statistics)
+        theory_log(min(it + 1, args.steps))
 
 
 if __name__ == "__main__":

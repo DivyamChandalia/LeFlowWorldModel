@@ -51,12 +51,12 @@ one exit is a sealed cell from which the goal can never be reached.
 | predicted landings on a real exit | 0% | 96% | 96% |
 | predicted trap rate through the teleporter (true 51%) | 0% | 53% | 56% |
 | error of predicted route success | 0.134 | 0.022 | 0.028 |
-| policy success on 500 random start-goal pairs, before → after fine-tuning | 40.4 → 61.8% | 47.2 → 76.2% | 37.8 → 83.0% |
+| success of a policy trained in the world model, before → after its fine-tuning (500 random start-goal pairs) | 40.4 → 61.8% | 47.2 → 76.2% | 37.8 → 83.0% |
 | the same, on the 160 pairs with a teleporter on the shortest route | 21.9 → 22.5% | 28.1 → 41.9% | 16.9 → 55.0% |
 
 - Only the flow models predict the random outcome, at its true frequencies, and foresee the trap.
 - Goal-conditioned policies trained only inside each model are similar before fine-tuning.
-- After one round of fine-tuning on real episodes, the flow models' policies beat LeWM's (paired p < 10⁻⁴). The gain is
+- We fine-tune each world model once on real episodes and train a new policy from scratch inside it: the flow models' policies beat LeWM's (paired p < 10⁻⁴). The gain is
   largest where the teleporter is the risk: DF reaches 55% there, against 39% for an oracle that takes the teleporter.
 - For reference, the oracle that avoids the teleporters succeeds on 96% of the pairs.
 
